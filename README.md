@@ -73,7 +73,7 @@ Steam 이식 방법은 [docs/PORTING_STEAM.md](docs/PORTING_STEAM.md), 시드가
 ## 배포된 DLL 설치 (Game Pass 27.2.1 전용)
 
 1. 게임 폴더 `Football Manager 27\Content`에 BepInEx(IL2CPP)가 있어야 합니다.
-2. 설치된 `BepInEx\plugins\FM27Meta\FM27Meta.dll`을 백업한 뒤 배포본의 `FM27Meta.dll`로 덮어씁니다. 배포본 DLL의 SHA-256은 `836466677788905c01beca2c30d7be2843b0e80fb1ff3652edff0b83538f81e5`입니다(이 저장소에는 DLL이 들어 있지 않습니다. 배포 위치는 릴리스 페이지를 보십시오).
+2. 설치된 `BepInEx\plugins\FM27Meta\FM27Meta.dll`을 백업한 뒤 배포본의 `FM27Meta.dll`로 덮어씁니다. 배포본 DLL의 SHA-256은 `836466677788905c01beca2c30d7be2843b0e80fb1ff3652edff0b83538f81e5`입니다(이 저장소에는 DLL이 들어 있지 않습니다. 배포본은 따로 배포되며, 소스에서 직접 빌드할 수도 있습니다: [docs/BUILD.md](docs/BUILD.md). 직접 빌드한 DLL은 경로 차이로 해시가 배포본과 다르지만 사이트 표는 같습니다).
 3. 게임을 켜서 `BepInEx\LogOutput.log`에 `FM27Meta: installed 159/159 sites [v9.3-pre4test-otbelite-o8-r5c-2721]`가 있는지 확인합니다.
 4. 게임 안에서 F8을 누르면 켜고 끄는 창이 열립니다. 같은 설정이 `BepInEx\config\local.fm27.meta.cfg`에 있습니다.
 5. 되돌리기: `FM27Meta.dll`을 지우거나 이름을 바꿉니다(게임은 원래대로 돌아갑니다).

@@ -1,16 +1,17 @@
 # DETERMINISM.md - 같은 시드가 갈라지는 문제 ("시드 갈리는 문제")
 
-> **English summary.** FM simulates several matches at once on different threads and re-simulates a match for highlights. All FM27Meta caves share ONE global cfg memory block.
+> **English summary.** FM simulates several matches at once on different threads (and LIKELY re-simulates a match for highlights). All FM27Meta caves share ONE global cfg memory block.
 > Any per-player or per-match state kept in that global block leaks between concurrent matches, so results depend on thread timing: the same finished match shows different
-> highlights each time, and in the lab the same seed gave different results in different sessions. We hit this four times (listed below, all fixed in r5b/r5c).
+> highlights each time, and in the lab the same seed gave different results in different sessions. We hit this four times (listed below, all fixed in r5b/r5c). Whether the in-game highlight symptom is fully gone in r5c is still being checked in game.
 > A port must not re-introduce it. Read this file before changing or porting any cave. Grades: CONFIRMED = reproduced and fixed in our own logs; UNVERIFIED = suspected, not shown to be a cause.
 
 ## 1. 증상 (CONFIRMED)
 - 사용자 쪽: 이미 끝난 같은 경기를 열 때마다 하이라이트가 다르게 나옵니다.
 - 실험실: 같은 시드로 돌려도 세션이 다르면 결과가 달랐습니다.
+- r5c에서 4건을 모두 고친 뒤 하이라이트 증상이 완전히 사라졌는지는 아직 게임 안에서 확인 중입니다. 다른 원인이 남아 있을 수 있습니다(6절 참고).
 
 ## 2. 원인의 종류 (CONFIRMED)
-FM은 여러 경기를 서로 다른 스레드에서 동시에 시뮬레이션하고, 하이라이트를 위해 경기를 다시 계산하기도 합니다.
+FM은 여러 경기를 서로 다른 스레드에서 동시에 시뮬레이션합니다(CONFIRMED). 하이라이트를 볼 때 경기를 다시 계산하는 것으로 보입니다(LIKELY, 하이라이트가 볼 때마다 달라진 증상에서 추정).
 FM27Meta의 모든 동굴(cave)은 하나의 전역 cfg 메모리 블록을 같이 씁니다. 선수별 또는 경기별 상태를 이 전역 블록에 두면 동시에 돌아가는 다른 경기로 새어 나가고,
 결과가 스레드 타이밍에 따라 달라집니다.
 
