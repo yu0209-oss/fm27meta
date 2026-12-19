@@ -196,6 +196,8 @@ python tools/port/steam_search.py --dll NEW --sites SPEC --context data/site_con
 
 저장소에 넣지 않은 것: `stage4~7.py`, `lib272.py`(27.1 -> 27.2 때의 이전 파이프라인, 위 도구가 대체함), `unitest2721*.py`, `clobber2721.py`(우리 실험실 호스트에 의존), `sitemap_final.py`, `verify2721.py`의 나머지(우리 27.2.1 산출물에 의존).
 
+옛 방법(참고): 1129g(81곳)를 Steam 27.1.1로 옮길 때 쓴 첫 도구 모음이 [`tools/port/legacy_steam_2711/`](../tools/port/legacy_steam_2711/README.md)에 있습니다. 함수를 반자동으로 짝짓고 동굴을 저장 틀로 감싸 keystone으로 다시 어셈블하는 다른 방법이며, 주소와 사이트 집합은 낡았습니다(참고용).
+
 ## 9. 이식 체크리스트
 - [ ] 0단계 자기 대응 시험이 `159/159`.
 - [ ] 필드 오프셋 `0x154FC`, `0x14EB0`, `0x14A14`(그리고 쓰는 선수 필드)가 `SAME` 또는 밀림 값이 확정됨.
