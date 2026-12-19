@@ -2,7 +2,7 @@
 
 > **English summary.** FM simulates several matches at once on different threads (and LIKELY re-simulates a match for highlights). All FM27Meta caves share ONE global cfg memory block.
 > Any per-player or per-match state kept in that global block leaks between concurrent matches, so results depend on thread timing: the same finished match shows different
-> highlights each time, and in the lab the same seed gave different results in different sessions. We hit this four times (listed below, all fixed in r5b/r5c). Whether the in-game highlight symptom is fully gone in r5c is still being checked in game.
+> highlights each time, and in the lab the same seed gave different results in different sessions. We hit this several times (listed below). A second class found by the 송메시 team (2026-11-30): the game COPIES a match and re-computes it (substitution / tactic change); state our caves accumulate across ticks in per-match blocks does not follow the copy. r5c still has such cross-tick state (section 8). Whether the in-game highlight symptom is fully gone in r5c is still being checked in game.
 > A port must not re-introduce it. Read this file before changing or porting any cave. Grades: CONFIRMED = reproduced and fixed in our own logs; UNVERIFIED = suspected, not shown to be a cause.
 
 ## 1. 증상 (CONFIRMED)
@@ -24,6 +24,12 @@ FM27Meta의 모든 동굴(cave)은 하나의 전역 cfg 메모리 블록을 같�
 4. **`mb_get`이 틱을 `[match+0x154EC]`에서 읽었습니다.** 이 칸은 뒤처지는 필드라서 "새 경기" 판정이 틀리고 낡은 상태가 살아남았습니다.
    고침(r5b): 실제 틱 `[match+0x154FC]`를 읽습니다.
 
+5. **경기 이벤트마다 설정을 다시 적용함 (2026-11-28 배포, CONFIRMED).** 플러그인이 `EventFmxRequestInstantResult` / MatchStart / QuickMatch(하이라이트 요청 때도 발생)마다 `ResetDefaults()+Apply()+ResetCounters()`를 불러, 다른 스레드가 경기를 계산하는 도중에 패치가 꺼졌다 켜졌습니다. 결과 화면, 하이라이트, 점수판이 모두 달랐고 가끔 크래시도 났습니다.
+   고침: 설정은 저장 파일을 불러올 때, 값이 바뀐 키만 씁니다. 처음 적용한 뒤에는 카운터나 경기별 블록을 리셋하지 않습니다. (6절의 열린 위험도 같은 계열입니다.)
+6. **객체 주소로 해시를 만듦 (CONFIRMED).** 선수 객체 주소(`shr rcx,4`)를 섞어 쓴 해시는 스레드·객체마다 달라집니다. 틱 + 표 인덱스처럼 경기 안 값만 쓰십시오.
+7. **엔진이 아직 채우지 않은 캐시를 읽음 (CONFIRMED, 27.1 오프셋).** 다시 쓰는 객체에서 판단력·패스·활동량 캐시(27.1: 0x228C / 0x21C0 / 0x2170)가 그 시점에 비어 있을 수 있습니다. 원래 능력치 바이트(27.1: mp+0x4A1 / 0x496 / 0x4AC)를 1..100 범위 검사와 함께 읽었습니다. 오프셋은 버전마다 다르니 다시 확인하십시오.
+8. **마스터 스위치가 모든 활성 칸을 리셋하지 않음 (CONFIRMED).** 마스터를 꺼도 6개 활성 칸이 켜진 채 남았습니다. 마스터는 모든 활성 칸을 덮어써야 합니다.
+
 ## 4. `mb_get`이 하는 일 (r5c, CONFIRMED)
 1. match+0x154FC의 4바이트 틱을 r9d로 읽습니다.
 2. 저장된 포인터가 이 경기인 블록을 찾습니다.
@@ -35,12 +41,24 @@ FM27Meta의 모든 동굴(cave)은 하나의 전역 cfg 메모리 블록을 같�
 **Steam에서는 다른 무엇보다 먼저** `tools/port/fields_check.py`로 0x154FC, 0x14EB0, 0x14A14를 확인하십시오.
 틱 오프셋이 틀리면 위의 모든 묶음이 소리 없이 깨집니다(블록이 영영 안 지워지거나, 호출마다 지워짐). 오류도 크래시도 나지 않습니다.
 
+## 4-1. 경기 복사 (송메시 팀 발견, 2026-11-30, Steam 27.1.1에서 정적 분석 + 유니콘 재현)
+- 게임은 **교체나 전술 변경 때 경기를 새로 복사해서 다시 계산**합니다(송메시 팀 분석, 우리 Game Pass 27.2.1에서는 아직 확인 중). 경기별 블록은 게임 객체가 아니라서 복사를 따라가지 않습니다. 복사된 쪽은 빈 블록에서 시작합니다.
+- 그 결과 두 계산이 갈라집니다. 송메시 팀의 유니콘 재현: 같은 장면을 두 계산에 넣으면 **교체 전 195/195 같음, 교체 뒤 0/105**. 화면(하이라이트)의 골과 기록의 골이 갈라지는 증상(화면 2골, 기록 1골)과 맞았습니다.
+- 당시 원인은 경기 내내 쌓는 값이었습니다: 파울·PK 주사위 번호와 PK 개수(P12Q0~3), 골키퍼 소통 값(RCT1·RCT2). 이 조각들은 지금 r5c에 없습니다.
+- 송메시 팀의 임시 고침: `mb_get`의 비우는 조건을 "틱이 거꾸로 가면"에서 "틱이 바뀌면"으로(`44 3b 4f 08 7d 14` → `... 74 14`, jge → je). 105/105가 같아졌지만, 틱을 넘겨 기억하는 기능(상한, 몇 틱짜리 창)은 모두 사라집니다.
+- 더 나은 길(송메시 팀 제안): 값을 쌓지 말고 **복사를 따라가는 게임 객체 안의 값(엔진 틱, 선수의 엔진 상태)에서 그때그때 계산**하십시오.
+- 같은 글에서 짚은 다른 후보: 패스 후보 해시(P6S1·P6S2)가 수신자 대신 후보 구조체(r13)의 +0x50을 읽었고, 그 스택 칸이 초기화되지 않았으면 계산마다 달라질 수 있습니다(LIKELY 후보, 확인 안 됨).
+- 우리의 반복 시험(같은 시드 여러 번)으로는 이 문제가 보이지 않습니다. 복사가 결정적이면 매번 똑같이 갈라지기 때문입니다. 7절의 시험 5(복사 불변성)를 쓰십시오.
+
 ## 5. 동굴을 만들거나 옮길 때 지킬 규칙 (체크리스트)
 - [ ] 선수별/경기별 상태를 전역 cfg 블록에 두지 않습니다. 상태는 경기별 블록(`mb_get`, 경기 포인터로 구분)이나 스택에만 둡니다.
 - [ ] 전역 칸에 둘 수 있는 것은 플러그인이 쓴 설정 값과, 판단에 읽히지 않는 `lock inc` 카운터뿐입니다. 로그 링은 기본으로 꺼 둡니다.
 - [ ] 바깥 무작위 요소 금지: rdtsc, 시간, 자체 난수, 스레드 번호를 쓰지 않습니다. (하지 말아야 할 예: 다른 모드가 판단마다 자기 `Random`을 쓰는 것.)
 - [ ] 엔진 필드를 잠시 덮어쓰는 동굴은 자기 스택 프레임에 저장하고 복구합니다. 전역에 저장하지 않습니다.
 - [ ] 끈 상태(off)는 원래 엔진과 비트 단위로 같아야 합니다.
+- [ ] 해시·키에 객체 주소(선수·경기 포인터)를 섞지 않습니다. 경기 안 값(틱, 표 인덱스, 등번호, 팀 방향)만 씁니다.
+- [ ] 엔진 캐시는 그 시점에 채워져 있는지 확인하고 읽습니다. 의심되면 원래 능력치 바이트를 범위 검사와 함께 읽습니다.
+- [ ] **복사 불변성**: 어느 틱에서든 경기별 블록이 빈 상태로 시작해도 결과가 같아야 합니다. 틱을 넘겨 남는 상태는 게임 객체에서 다시 계산할 수 있어야 합니다.
 - [ ] 경기 시작 때 플러그인이 초기화해 주리라 기대하지 않습니다. 우리 실험실은 `ResetCounters`를 부르지 않고, 게임은 경기를 동시에 돌립니다.
 
 ## 6. 알려진 열린 위험 (UNVERIFIED, 원인으로 확인된 적 없음. 이 패턴을 따라 하지 말 것)
@@ -48,13 +66,24 @@ FM27Meta의 모든 동굴(cave)은 하나의 전역 cfg 메모리 블록을 같�
 cfg 블록이 기본값을 가지고 있는 순간이 있을 수 있습니다. 더 안전한 이식은 최종 값을 한 번에 쓰는 것입니다(기본값을 쓰고 다시 값을 쓰는 두 단계 없이).
 우리는 이것을 아직 고치지 않았고, 실제로 결과를 갈랐다는 증거도 없습니다.
 
-## 7. 이식하는 사람이 돌려야 하는 시험 4가지 (모두 통과해야 배포)
+## 6-1. r5c에 남아 있는 틱 간 상태 (2026-12-19 정적 확인, 복사에 민감한지는 시험 중)
+`mb_get` 블록에 틱을 넘겨 남는 상태가 아직 있습니다. 4-1절 문제에 걸릴 수 있습니다(UNVERIFIED, 시험 중).
+| 동굴 (묶음) | 블록 칸 | 내용 |
+|---|---|---|
+| KA_ANCH (ROLE / PMB 앵커 해제) | +0x1F20 선수별 패스 플래그(F9F_PASS가 켜고 나중에 소비), +0x2020 선수별 해제 틱(이후 틱의 경사에 씀) | 해제 뒤 몇 초에 걸친 경사 |
+| FEXE / FBT / FCODE (DRB 드리블 페인트) | +0x1900 선수별 32바이트 기록(만료 틱 포함) | 페인트 뒤 몇 틱 동안의 효과 |
+| B8B_KICK / B8B_RX3_A / B8B_RX3_B (PMB 동료 반응) | +0x2140 받을 선수 **객체 포인터**, +0x214C 킥 틱, +0x2154 팀 | 패스 뒤 몇 틱 동안의 반응 |
+| P3B / P3T | +0x100+idx | 같은 호출 안에서 쓰고 읽는 것으로 보임(LIKELY) |
+이식할 때 이 동굴들을 그대로 옮기면 같은 위험도 옮겨 갑니다. 해결되면 이 절을 갱신합니다.
+
+## 7. 이식하는 사람이 돌려야 하는 시험 5가지 (모두 통과해야 배포)
 저장소에는 이 시험을 돌리는 실험실 호스트가 들어 있지 않습니다(`GroupsTest`는 묶음 로직만 검사합니다). 그래서 절차로 적습니다.
 자기 쪽 시뮬레이터(또는 게임)가 있으면 아래 절차를 그대로 쓰십시오.
 
 1. **같은 시드 두 번.** 같은 시드로 한 세션 안에서 두 번, 게임을 다시 켜서 또 한 번 돌립니다. 점수, xG, 슛, 유효슛, 마지막 틱이 모두 같아야 합니다.
 2. **동시 대 단독.** 경기 두 개를 동시에 돌린 결과와 각각 혼자 돌린 결과가 같아야 합니다.
 3. **끔 대 원래 엔진.** 모든 묶음을 끈 결과가 플러그인 없는 원래 엔진과 같아야 합니다.
-4. **게임 안에서.** 끝난 경기 하나의 하이라이트를 3번 열어서 사건이 같아야 합니다.
+4. **게임 안에서.** 끝난 경기 하나의 하이라이트를 3번 열어서 사건이 같아야 합니다. 교체 1번과 전술 변경 1번이 들어간 경기로 하십시오.
+5. **복사 불변성.** 시험용 스위치로 경기 중 한 틱(T)에서 그 경기의 블록을 비운 결과와 비우지 않은 결과가 같아야 합니다(T를 두세 개 바꿔서). 다르면 그 동굴은 경기 복사에 민감합니다. 묶음을 하나씩 꺼서 어느 동굴인지 찾으십시오.
 
 하나라도 다르면 위 5절 체크리스트부터 의심하고, 4절의 틱/경기 포인터 오프셋(0x154FC, 0x14EB0, 0x14A14)이 Steam 빌드에서 맞는지 다시 확인하십시오.
