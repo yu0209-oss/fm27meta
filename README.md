@@ -2,7 +2,7 @@
 
 > **English summary.** FM27Meta is a BepInEx (IL2CPP) plugin for Football Manager 27. It patches the match engine in memory (code caves written over 159 sites of `game_plugin.dll`)
 > so that player attributes show more clearly on the pitch. It has 35 groups, each switchable in the F8 window or in the cfg file; off = the original engine for that part.
-> The released build **r5c** supports one game build only: **Game Pass 27.2.1** (`game_plugin.dll` SHA-256 `5a94c363ea67130d56b714f8cc0f34c593d00fba64554df90834574c89980302`).
+> The released build **r5d** supports one game build only: **Game Pass 27.2.1** (`game_plugin.dll` SHA-256 `5a94c363ea67130d56b714f8cc0f34c593d00fba64554df90834574c89980302`).
 > It checks the original bytes at every site and refuses to install on any other build. **The Steam build is NOT supported yet**: this repository is published so that someone can port it.
 > No game files are included (no `game_plugin.dll`, no disassembly, no dumps). License: MIT.
 > Porting guide: [docs/PORTING_STEAM.md](docs/PORTING_STEAM.md). Build: [docs/BUILD.md](docs/BUILD.md).
@@ -39,7 +39,7 @@ FM27Meta는 경기 엔진(경기 중 선수의 판단과 움직임을 정하는 
 | 14 | 속력·가속·점프 반영 | PHY | 속력과 가속 차이가 더 드러나고, 점프 높이에 근력과 민첩성이 섞입니다. |
 | 15 | 체력 바닥 때 느려짐 | CAP | 지친 선수는 역할 위치와 속도를 유지하지 못하고 느려집니다. |
 | 16 | 베컴형 얼리 크로스 | B1 | 크로스·테크닉·패스·시야가 높은 측면 미드필더가 깊은 위치에서 일찍 크로스합니다. |
-| 17 | 역할별 서는 위치 | ROLE | 역할과 지시가 선수의 서는 위치(높이·폭)를 정하고, 받으러 뛰기와 마크가 따라갑니다. |
+| 17 | 역할별 서는 위치 | ROLE | 역할과 지시가 선수의 서는 높이(앞뒤)를 정하고, 받으러 뛰기와 마크가 따라갑니다. 좌우(폭) 위치는 원래 엔진 그대로입니다. |
 | 18 | 미드필더 중거리 자제 | MID | 중거리 슛이 선택됐지만 앞이 비어 있으면 공을 몰고 가고, 막혀 있으면 패스·크로스·드리블을 다시 고릅니다. |
 | 19 | 빈자리 침투 | RB1 | 2선 선수가 내려온 스트라이커가 비운 자리를 달릴 목표로 더 자주 고릅니다. |
 | 20 | 전술 이해도 부담 완화 | TFAM | 전술 이해도가 낮아도 기술 능력치(퍼스트 터치, 테크닉, 침착성, 태클)가 깎이지 않습니다. |
@@ -59,13 +59,13 @@ FM27Meta는 경기 엔진(경기 중 선수의 판단과 움직임을 정하는 
 | 34 | 열린 공간 드리블 | CTR5 | 앞이 열려 있으면 공을 멀리 밀고 달립니다(터치 약 1.4 m에서 3 m). |
 | 35 | 공 없는 몸싸움 파울 없애기 | OFK | 공에서 4 m 넘게 떨어진 선수를 밀거나 다리를 거는 동작 자체가 나오지 않습니다. |
 
-효과 측정값과 알려진 한계는 [docs/RELEASE_NOTES_r5c.md](docs/RELEASE_NOTES_r5c.md)를 보십시오. 시험판이며 효과를 확인하지 못한 묶음이 많습니다.
+효과 측정값과 알려진 한계는 [docs/RELEASE_NOTES_r5d.md](docs/RELEASE_NOTES_r5d.md)를 보십시오(이전 판 r5c: [docs/RELEASE_NOTES_r5c.md](docs/RELEASE_NOTES_r5c.md)). 시험판이며 효과를 확인하지 못한 묶음이 많습니다.
 
 ## 지원 빌드와 Steam 상태
 
 | 빌드 | 상태 |
 |---|---|
-| Game Pass 27.2.1 (`game_plugin.dll` SHA-256 `5a94c363ea67130d56b714f8cc0f34c593d00fba64554df90834574c89980302`) | 지원 (r5c: 159곳 모두 원래 바이트 확인 후 설치) |
+| Game Pass 27.2.1 (`game_plugin.dll` SHA-256 `5a94c363ea67130d56b714f8cc0f34c593d00fba64554df90834574c89980302`) | 지원 (r5d: 159곳 모두 원래 바이트 확인 후 설치) |
 | Steam (모든 버전) | **아직 지원하지 않음.** 지금 Steam에서는 159곳이 모두 어긋나서 아무것도 설치하지 않고 스스로 꺼집니다. 이 저장소는 이식할 사람을 위한 것입니다. |
 
 Steam 이식 방법은 [docs/PORTING_STEAM.md](docs/PORTING_STEAM.md), 시드가 갈리는 문제는 [docs/DETERMINISM.md](docs/DETERMINISM.md)에 있습니다.
@@ -73,8 +73,8 @@ Steam 이식 방법은 [docs/PORTING_STEAM.md](docs/PORTING_STEAM.md), 시드가
 ## 배포된 DLL 설치 (Game Pass 27.2.1 전용)
 
 1. 게임 폴더 `Football Manager 27\Content`에 BepInEx(IL2CPP)가 있어야 합니다.
-2. 설치된 `BepInEx\plugins\FM27Meta\FM27Meta.dll`을 백업한 뒤 배포본의 `FM27Meta.dll`로 덮어씁니다. 배포본 DLL의 SHA-256은 `836466677788905c01beca2c30d7be2843b0e80fb1ff3652edff0b83538f81e5`입니다(이 저장소에는 DLL이 들어 있지 않습니다. 배포본은 따로 배포되며, 소스에서 직접 빌드할 수도 있습니다: [docs/BUILD.md](docs/BUILD.md). 직접 빌드한 DLL은 경로 차이로 해시가 배포본과 다르지만 사이트 표는 같습니다).
-3. 게임을 켜서 `BepInEx\LogOutput.log`에 `FM27Meta: installed 159/159 sites [v9.3-pre4test-otbelite-o8-r5c-2721]`가 있는지 확인합니다.
+2. 설치된 `BepInEx\plugins\FM27Meta\FM27Meta.dll`을 백업한 뒤 배포본의 `FM27Meta.dll`로 덮어씁니다. 배포본 DLL의 SHA-256은 `5dc01dd4af457582488a494b7e036555c7ff5aebb2b9b55f5b7bcb35814eb1d1` (r5d)입니다(이 저장소에는 DLL이 들어 있지 않습니다. 배포본은 따로 배포되며, 소스에서 직접 빌드할 수도 있습니다: [docs/BUILD.md](docs/BUILD.md). 직접 빌드한 DLL은 경로 차이로 해시가 배포본과 다르지만 사이트 표는 같습니다).
+3. 게임을 켜서 `BepInEx\LogOutput.log`에 `FM27Meta: installed 159/159 sites [v9.3-pre4test-otbelite-o8-r5d-2721]`가 있는지 확인합니다.
 4. 게임 안에서 F8을 누르면 켜고 끄는 창이 열립니다. 같은 설정이 `BepInEx\config\local.fm27.meta.cfg`에 있습니다.
 5. 되돌리기: `FM27Meta.dll`을 지우거나 이름을 바꿉니다(게임은 원래대로 돌아갑니다).
 
@@ -86,10 +86,10 @@ Steam 이식 방법은 [docs/PORTING_STEAM.md](docs/PORTING_STEAM.md), 시드가
 |---|---|
 | `src/` | 플러그인 소스 (C#). `PatchKit.cs`에 Sites 표(Rva, Back, Orig, cave)와 동굴 바이트가 있습니다. `*.g.cs`는 `tools/gen`이 만든 파일입니다. |
 | `test/` | `GroupsTest`: 묶음 표와 켜고 끄기 논리를 검사하는 작은 콘솔 프로그램(경기 시뮬레이션은 하지 않습니다). |
-| `data/` | `patch_plugin_r5c.json`(159곳의 사이트 사양과 동굴), `site_groups.json`, `group_class.json`, `site_context.json`(사이트 주변 정규화 해시). |
+| `data/` | `patch_plugin_r5d.json`(159곳의 사이트 사양과 동굴, 현재 판), `patch_plugin_r5c.json`(이전 판; r5d와 사이트는 같고 17번 동굴 한 곳의 2바이트와 설정 기본값만 다름), `site_groups.json`, `group_class.json`, `site_context.json`(사이트 주변 정규화 해시). |
 | `tools/gen/` | `Groups.g.cs`, `SiteGroups.g.cs`를 만드는 스크립트와 입력 JSON. |
 | `tools/port/` | 이식 도구(함수 짝짓기, 사이트 대응, 동굴 점검, 자기 대응 시험). |
-| `docs/` | `PORTING_STEAM.md`, `DETERMINISM.md`, `BUILD.md`, `RELEASE_NOTES_r5c.md`. |
+| `docs/` | `PORTING_STEAM.md`, `DETERMINISM.md`, `BUILD.md`, `RELEASE_NOTES_r5d.md`, `RELEASE_NOTES_r5c.md`. |
 
 ## 라이선스
 

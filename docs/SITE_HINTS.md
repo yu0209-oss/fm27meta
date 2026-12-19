@@ -13,7 +13,7 @@ Files (put the four `.py` tools next to `pelib.py` / `site_context.py` in `tools
 ## How a porter uses it (3 commands)
 ```
 python tools/port/hint_search.py --dll STEAM/game_plugin.dll --hints data/site_hints.json --out W/hint_candidates.json --work W   # 1.5 min scan + 2-3 min search on 12 cores
-python tools/port/steam_search.py --dll STEAM/game_plugin.dll --sites data/patch_plugin_r5c.json --context data/site_context.json --out W/steam_candidates.json
+python tools/port/steam_search.py --dll STEAM/game_plugin.dll --sites data/patch_plugin_r5d.json --context data/site_context.json --out W/steam_candidates.json
 python tools/port/verify_sites.py --dll STEAM/game_plugin.dll --sites <your spec filled with the new rva / orig bytes>
 ```
 `hint_candidates.json` has per site `grade` and `candidates` (top 3: `func_rva`, `site_rva`, `score`, `margin`, plus `fscore`, `ascore`, `local`, `pos_margin`). Take CONFIDENT as a strong lead (check with 3), LIKELY as a lead to inspect by hand, UNSURE only as a place to start looking. Where `steam_search` MATCH and a hint_search CONFIDENT agree, that is the strongest evidence you can get without the GP dll. If the player struct of your build is shifted against GP 27.2.1, pass `--shift-delta N` (band `--shift-lo/--shift-hi`, hint coordinates, default 0xE08..0x23E0).

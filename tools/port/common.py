@@ -11,7 +11,7 @@ def add_common(ap, need_new=True, need_sites=False):
     ap.add_argument('--old-dll', required=True, help='game_plugin.dll the Sites table was written for (Game Pass 27.2.1, sha256 5a94c363...)')
     if need_new: ap.add_argument('--new-dll', required=True, help='game_plugin.dll to port to (your Steam build)')
     ap.add_argument('--work', required=True, help='folder for intermediate files (s1_old.pkl, s1_new.pkl, s2_match.pkl, s3_diff.pkl, sites_map_raw.json, ...)')
-    if need_sites: ap.add_argument('--sites', required=True, help='patch spec json (data/patch_plugin_r5c.json: sites, code_arrays, set_addrs, ...)')
+    if need_sites: ap.add_argument('--sites', required=True, help='patch spec json (data/patch_plugin_r5d.json: sites, code_arrays, set_addrs, ...)')
     ap.add_argument('--shift-delta', type=lambda x: int(x, 0), default=0,
                     help='player-struct displacement shift found by s3_census.py (27.2 -> 27.2.1 was 0x20: old disp - 0x20). 0 = no shift assumed')
     ap.add_argument('--shift-lo', type=lambda x: int(x, 0), default=0xE28, help='lowest old displacement of the shifted band')

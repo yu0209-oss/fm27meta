@@ -6,7 +6,7 @@ Needs the Game Pass 27.2.1 game_plugin.dll (the dll the site table was written f
 immediate / constant values, mnemonic names, string literals and import names. hint_search.py (porter side) reads it together with the porter's own dll.
 
 usage:
-  python site_hints.py --dll GP_27.2.1/game_plugin.dll --sites data/patch_plugin_r5c.json --out data/site_hints.json [--work WORKDIR] [--procs 12]
+  python site_hints.py --dll GP_27.2.1/game_plugin.dll --sites data/patch_plugin_r5d.json --out data/site_hints.json [--work WORKDIR] [--procs 12]
   (the first run scans all ~141k functions, ~1-2 min on 12 cores; --work keeps the scan cache so a second run takes seconds)
 
 What is stored per site ("sites") and per containing function ("functions"; see REPORT.md for the full field list):
@@ -78,7 +78,7 @@ def rec_out(img, tab, r):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--dll', required=True, help='Game Pass 27.2.1 game_plugin.dll')
-    ap.add_argument('--sites', required=True, help='patch spec json (data/patch_plugin_r5c.json)')
+    ap.add_argument('--sites', required=True, help='patch spec json (data/patch_plugin_r5d.json)')
     ap.add_argument('--out', required=True)
     ap.add_argument('--work', default=None, help='folder for the scan cache (keep it off the system drive)')
     ap.add_argument('--procs', type=int, default=os.cpu_count() or 4)

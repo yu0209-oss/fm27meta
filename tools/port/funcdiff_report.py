@@ -1,5 +1,5 @@
 """funcdiff_report.py - the paired functions that contain a patch site and changed in more than layout (disp / frame / register), with examples.
-usage: python funcdiff_report.py --old-dll OLD --new-dll NEW --work WORK --sites data/patch_plugin_r5c.json [--sec1 0x48CE000]
+usage: python funcdiff_report.py --old-dll OLD --new-dll NEW --work WORK --sites data/patch_plugin_r5d.json [--sec1 0x48CE000]
 writes WORK/out/match_changed_funcs.json / .csv and prints the 60 most changed.
 """
 import pickle, collections, sys, json, csv, argparse

@@ -1,5 +1,5 @@
 """funcdiff_real.py - first-section paired functions whose change is more than a constant displacement shift: logic items (del/ins/op/imm/const), call changes.
-usage: python funcdiff_real.py --old-dll OLD --new-dll NEW --work WORK --sites data/patch_plugin_r5c.json --shift-delta 0x20 [--sec1 0x48CE000]
+usage: python funcdiff_real.py --old-dll OLD --new-dll NEW --work WORK --sites data/patch_plugin_r5d.json --shift-delta 0x20 [--sec1 0x48CE000]
 --shift-delta: the displacement shift found by s3_census.py (items that only shift by it count as 'shift', not as logic). writes WORK/out/funcdiff_engine_all.json / _real.csv.
 """
 import pickle, collections, sys, json, csv, argparse

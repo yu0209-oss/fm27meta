@@ -1,6 +1,6 @@
-# PORTING_STEAM.md - FM27Meta r5c를 Steam 빌드로 이식하기
+# PORTING_STEAM.md - FM27Meta r5d를 Steam 빌드로 이식하기
 
-> **English summary.** r5c is written for the Game Pass 27.2.1 `game_plugin.dll` (SHA-256 `5a94c363...`). On the Steam build every one of the 159 sites mismatches, so nothing is installed. The code layout of
+> **English summary.** r5d (same 159 sites as r5c) is written for the Game Pass 27.2.1 `game_plugin.dll` (SHA-256 `5a94c363...`). On the Steam build every one of the 159 sites mismatches, so nothing is installed. The code layout of
 > two builds of the same game version is different and the shift is **not** a constant, so an offset added to every RVA does not work. The method that worked for our 27.2 -> 27.2.1 port is function pairing
 > (capstone-normalised hashes of every `.pdata` function plus call graph), then per site: paired function, context match, original bytes; then remap every address a cave uses, check struct offsets,
 > emulate every cave, check the original bytes N/N, and test in game. `tools/port` has the tools (the pairing and site map are tested here: old = new = the GP dll gives 159/159 sites identical).
@@ -25,7 +25,7 @@
 
 ## 2. 알아 둘 규모
 
-`data/patch_plugin_r5c.json`의 159곳 중:
+`data/patch_plugin_r5d.json`의 159곳 중:
 - 원래 바이트(`Orig`)가 실행 영역 전체에서 **한 번만** 나오는 곳은 88곳뿐입니다(71곳은 여러 번 나옴, `verify_sites.py` 결과).
 - 24곳은 훔친 명령에 call/jmp(rel32)가 있고, 13곳은 rip 상대 피연산자가 있습니다. 이런 바이트는 배치가 바뀌면 달라지므로 그대로 검색하면 못 찾습니다.
 - 18곳은 `Alt`(다른 되돌아올 곳)를 씁니다. `Back`/`Alt`는 훔친 구간의 길이로 정해지므로 새 DLL에서 다시 계산해야 합니다.
@@ -38,14 +38,14 @@
 |---|---|
 | Steam `game_plugin.dll` | 이식할 대상. 사용자가 가진 파일을 읽기만 합니다. SHA-256을 기록해 두십시오. |
 | Game Pass 27.2.1 `game_plugin.dll` (SHA-256 `5a94c363ea67130d56b714f8cc0f34c593d00fba64554df90834574c89980302`) | **있으면 함수 짝짓기가 가능합니다(5절, 신뢰할 수 있는 방법).** 이 파일은 저장소에 없습니다. 자기가 정상적으로 설치한 Game Pass 판에서만 쓰고, 파일 자체를 주고받지 마십시오. |
-| `data/patch_plugin_r5c.json` | GP RVA, 원래 바이트, 동굴 바이트, `set_addrs`. GP DLL이 없어도 이 파일은 있습니다. |
+| `data/patch_plugin_r5d.json` | GP RVA, 원래 바이트, 동굴 바이트, `set_addrs`. GP DLL이 없어도 이 파일은 있습니다. |
 | `data/site_context.json` | 사이트 주변 명령의 정규화 해시(코드 바이트는 없음). GP DLL이 없을 때 후보를 가려내는 데 씁니다. |
 | Python 3.11 + `pefile capstone numpy` | `tools/port` 실행. |
 | 디스크 수 GB | `--work` 폴더(DLL당 약 200 MB pkl 등). |
 
 ## 4. 절차 (Game Pass DLL이 있을 때)
 
-아래 `OLD`는 GP 27.2.1 DLL, `NEW`는 Steam DLL, `W`는 작업 폴더, `SPEC`은 `data/patch_plugin_r5c.json`입니다. 모든 도구는 `--old-dll`, `--new-dll`, `--work`를 받습니다.
+아래 `OLD`는 GP 27.2.1 DLL, `NEW`는 Steam DLL, `W`는 작업 폴더, `SPEC`은 `data/patch_plugin_r5d.json`입니다. 모든 도구는 `--old-dll`, `--new-dll`, `--work`를 받습니다.
 
 ### 0단계. 도구가 이 환경에서 도는지 먼저 확인 (자기 대응 시험)
 ```
@@ -143,7 +143,7 @@ python tools/port/verify_sites.py --dll NEW --sites NEW_SPEC.json
 
 ## 6. Game Pass DLL이 없는 경우 (대체 방법, 덜 믿을 만함)
 
-`data/patch_plugin_r5c.json`(사이트의 GP RVA, 원래 바이트, 동굴)과 `data/site_context.json`(사이트 주변 정규화 해시, 함수 해시)은 GP DLL 없이도 있습니다. 그러나 **함수 짝짓기는 두 DLL이 모두 필요**하므로 이 방법은 쓸 수 없습니다. 대신:
+`data/patch_plugin_r5d.json`(사이트의 GP RVA, 원래 바이트, 동굴)과 `data/site_context.json`(사이트 주변 정규화 해시, 함수 해시)은 GP DLL 없이도 있습니다. 그러나 **함수 짝짓기는 두 DLL이 모두 필요**하므로 이 방법은 쓸 수 없습니다. 대신:
 ```
 python tools/port/steam_search.py --dll NEW --sites SPEC --context data/site_context.json --out W/steam_candidates.json
 ```
@@ -176,7 +176,7 @@ Steam 빌드가 다른 컴파일(레지스터 배정, 스택 틀이 다름)이�
 - **B**: 따로 읽는 레지스터가 1개. 새 빌드에서 그 값을 가진 레지스터를 찾아야 함.
 - **C**: 따로 읽는 레지스터 2개 이상, 또는 호스트 `[rsp+x]`를 읽고 씀. 저장 틀 어댑터나 손 이식이 필요.
 
-r5c: 사이트 A 37 / B 52 / C 70. 묶음 단위(묶음의 모든 사이트가 그 등급 이하): **A는 PHY(17곳)뿐**, B는 DOWN, DUEL, JKY, OTB, PKN, RB1, 나머지는 C입니다. 등급은 레지스터·스택 의존만 본 것이고, 사이트 위치 찾기와 구조체 오프셋 확인은 따로 해야 합니다.
+r5c·r5d(사이트 같음): 사이트 A 37 / B 52 / C 70. 묶음 단위(묶음의 모든 사이트가 그 등급 이하): **A는 PHY(17곳)뿐**, B는 DOWN, DUEL, JKY, OTB, PKN, RB1, 나머지는 C입니다. 등급은 레지스터·스택 의존만 본 것이고, 사이트 위치 찾기와 구조체 오프셋 확인은 따로 해야 합니다.
 
 가능하면 Game Pass 27.2.1을 정상적으로 설치해 가진 사람이 자기 파일로 5절 방법을 돌리는 편이 훨씬 안전합니다. **게임 파일(`game_plugin.dll` 등)을 주고받거나 올리지 마십시오.** 공개해도 되는 것은 이 저장소처럼 주소, 짧은 원래 바이트 서명, 해시뿐입니다.
 

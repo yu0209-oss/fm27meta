@@ -1,7 +1,7 @@
 """verify_sites.py - static check of a site table against a dll (no emulation): original bytes N/N, how often each Orig occurs in the code sections (unique = a signature search can find it),
 overlapping sites, stolen branch/call targets, and the Back/Alt/placeholder shape of every cave.
 usage: python verify_sites.py --dll game_plugin.dll --sites SPEC.json [--out report.json]
-Exit code 0 only when every site's Orig bytes are found at its Rva.  Run it on the Game Pass dll with data/patch_plugin_r5c.json: 159/159.
+Exit code 0 only when every site's Orig bytes are found at its Rva.  Run it on the Game Pass dll with data/patch_plugin_r5d.json: 159/159.
 Run it on your Steam dll with a spec whose sites you ported (sites_map_raw.json -> new Rva / Orig): N/N is the gate before any in-game test.
 """
 import sys, json, re, collections, argparse

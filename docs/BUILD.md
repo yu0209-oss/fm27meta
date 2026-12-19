@@ -32,13 +32,13 @@ dotnet build src/FM27Meta.csproj -c Release -o <출력 폴더> "-p:BepInExDir=<.
 ```
 python tools/port/extract_meta_patch.py --output my_patch.json
 ```
-이 명령은 `src/PatchKit.cs` 등에서 사이트, 동굴 바이트, 기본값을 정규식으로 뽑습니다. `data/patch_plugin_r5c.json`과 `source_sha256`을 뺀 모든 항목이 같아야 합니다.
+이 명령은 `src/PatchKit.cs` 등에서 사이트, 동굴 바이트, 기본값을 정규식으로 뽑습니다. `data/patch_plugin_r5d.json`과 `source_sha256`을 뺀 모든 항목이 같아야 합니다.
 `--verify-dll game_plugin.dll`을 주면 모든 사이트의 `Orig`가 그 DLL에 있는지도 확인합니다.
 
-### 이 저장소의 빌드 확인 결과 (r5c 소스)
+### 이 저장소의 빌드 확인 결과 (r5d 소스)
 - 빌드 경고 0, 오류 0.
-- 추출한 사양이 `data/patch_plugin_r5c.json`과 같습니다(159곳, 동굴 161개, `source_sha256`만 다름: 주석에서 로컬 폴더 이름을 지웠기 때문).
-- 배포본 DLL(`836466677788905c...`)과 바이트까지 같지는 않습니다. 다른 폴더에서 같은 소스를 두 번 빌드해도 해시가 달랐으므로 이것은 빌드 경로 차이입니다.
+- 추출한 사양이 `data/patch_plugin_r5d.json`과 같습니다(159곳, 동굴 161개, `source_sha256`만 다름: 주석에서 로컬 폴더 이름을 지웠기 때문).
+- 배포본 DLL(`5dc01dd4af457582...`)과 바이트까지 같지는 않습니다. 다른 폴더에서 같은 소스를 두 번 빌드해도 해시가 달랐으므로 이것은 빌드 경로 차이입니다.
 
 ## 2. 묶음 표 시험 (`test/GroupsTest.csproj`, net8.0)
 ```

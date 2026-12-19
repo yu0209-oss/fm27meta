@@ -101,8 +101,8 @@
   "ROLE": {
    "name_ko": "역할별 서는 위치",
    "name_en": "Role positions",
-   "desc_ko": "경기에서 보이는 변화: 롤·듀티에 따라 선수가 서는 기준 위치(높이·폭)가 달라지고, 공 받으러 가는 움직임과 마킹도 따라갑니다. 가짜 9번은 패스 뒤 12초 동안 내려가 있던 기준점이 풀려 다시 앞으로 올라갈 수 있습니다.\n언제 작동: 경기 내내.\n능력치: 없음(전술의 롤·듀티).\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다.",
-   "desc_en": "What you see: Role and duty decide where players stand (height and width); receiving runs and marking follow. A false nine's dropped anchor is released 12 s after a pass so he can step up again.\nWhen: Throughout the match.\nAttributes: None (tactical role and duty).\nMeasured: No separate number.\nOff: Back to the original engine."
+   "desc_ko": "경기에서 보이는 변화: 롤·듀티에 따라 선수가 서는 기준 위치의 높이(앞뒤 거리)가 달라지고, 공 받으러 가는 움직임과 마킹도 따라갑니다. 가짜 9번은 패스 뒤 12초 동안 내려가 있던 기준점이 풀려 다시 앞으로 올라갈 수 있습니다. 좌우(폭) 위치는 원래 엔진 그대로입니다.\n언제 작동: 경기 내내.\n능력치: 없음(전술의 롤·듀티).\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다.",
+   "desc_en": "What you see: Role and duty decide how high or deep players stand (height); receiving runs and marking follow. A false nine's dropped anchor is released 12 s after a pass so he can step up again. Left-right (width) positions are the original engine's.\nWhen: Throughout the match.\nAttributes: None (tactical role and duty).\nMeasured: No separate number.\nOff: Back to the original engine."
   },
   "MID": {
    "name_ko": "미드필더 중거리 자제",

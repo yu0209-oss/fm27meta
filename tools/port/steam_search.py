@@ -1,7 +1,7 @@
 """steam_search.py - fallback when you do NOT have the old (Game Pass) dll: find each site of the spec in a new dll by a masked search of its original bytes, then
 confirm the candidate with the context hashes of data/site_context.json.
 
-usage: python steam_search.py --dll steam_game_plugin.dll --sites data/patch_plugin_r5c.json --context data/site_context.json --out steam_candidates.json
+usage: python steam_search.py --dll steam_game_plugin.dll --sites data/patch_plugin_r5d.json --context data/site_context.json --out steam_candidates.json
 
 Masking: rel32 of call / jmp / jcc and the disp32 of rip-relative operands are wildcards (they change with the code layout); every other byte must match.
 Per site the result is one of

@@ -1,5 +1,5 @@
 """sitemap.py - map the sites of a patch spec (old dll RVAs) to the new dll by function pairing + instruction alignment, with a register-sensitive window check.
-usage: python sitemap.py --old-dll OLD --new-dll NEW --work WORK --sites data/patch_plugin_r5c.json [--shift-delta 0x20]
+usage: python sitemap.py --old-dll OLD --new-dll NEW --work WORK --sites data/patch_plugin_r5d.json [--shift-delta 0x20]
 reads WORK/s1_old.pkl s1_new.pkl s2_match.pkl, writes WORK/sites_map_raw.json. Status per site: OK / CHECK (look at it by hand) / FUNC_UNPAIRED / SITE_UNALIGNED / SITE_LEN_DIFF / ...
 """
 import sys, os, json, collections, argparse

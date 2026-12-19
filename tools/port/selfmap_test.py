@@ -1,6 +1,6 @@
 """selfmap_test.py - smoke test of the porting pipeline: old dll = new dll, so every site must map onto itself.
 
-usage: python selfmap_test.py --dll game_plugin.dll --sites data/patch_plugin_r5c.json --work WORKDIR [--procs 12]
+usage: python selfmap_test.py --dll game_plugin.dll --sites data/patch_plugin_r5d.json --work WORKDIR [--procs 12]
 
 Runs s1_hash (once per side), s2_pair and sitemap, then checks for every site: status OK, Rva / Back / Alt equal to the old ones and the original bytes at the mapped Rva equal to Orig.
 Exit code 0 only if all sites (159 for the r5c spec) are identical. Needs ~3 GB of free disk space and ~10 GB RAM in WORKDIR's drive / the machine; the dll is only read.
