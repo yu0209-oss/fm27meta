@@ -1,0 +1,4447 @@
+{
+ "version": "27.2 v2 (109 sites)",
+ "semantics": "체크=켜짐(기본 설정), 체크 해제=off_cells를 적용. 묶음 여러 개를 끄면 off_cells를 합친다(patch.bits는 마스크를 합쳐 지움).",
+ "all_off_identical_to_vanilla_lab": {
+  "matches": 10,
+  "differing": 0
+ },
+ "groups": [
+  {
+   "id": "FT",
+   "name": "퍼스트 터치·공 받기",
+   "change": "공을 받을 때 첫 터치 능력치가 반영됩니다. 빠른 공일수록 받기 어렵고, 첫 터치가 나쁜 선수는 공이 발에서 더 멀리 튕깁니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.bits",
+     "op": "clear_bits",
+     "mask": 60,
+     "mask_hex": "0x3C",
+     "value_if_other_bits_default": 2304,
+     "note": "patch.bits는 한 칸을 비트로 나눠 쓴다. 이 묶음 비트만 지운다(다른 묶음 비트는 그대로)."
+    }
+   ],
+   "sites": [
+    "P2L",
+    "P3R",
+    "P3B",
+    "P3T"
+   ],
+   "shared_sites_with_other_groups": [
+    "P3R",
+    "P3B",
+    "P3T"
+   ],
+   "other_groups_in_same_caves": [
+    "PM"
+   ],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "`patch.bits`의 비트 0x3C(0x4 = P2L 패스 속도, 0x38 = 받기 판정 3조각)를 지운다. 받기 판정 동굴(P3R/P3B/P3T) 안에 패스 마스터(PM)의 받기 보조(36300)가 같이 들어 있어, 이 묶음만 꺼도 그 사이트는 PM 몫이 남는다(PM도 꺼야 완전히 원래 코드). P2L(사이트 P2L, 0x438271B)은 PM 몫이 없어 이 묶음을 끄면 원래 코드다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "P2L"
+    ],
+    "declared_only_off_leaves_other_group_part": [
+     "P3R",
+     "P3B",
+     "P3T"
+    ],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_FT",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 3.2,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "VIS",
+   "name": "패스 시야·패스 가치 평가",
+   "change": "시야가 높은 선수는 더 먼 패스 선택지를 보고, 패스 선택의 가치 평가가 판단력에 따라 달라집니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.bits",
+     "op": "clear_bits",
+     "mask": 2304,
+     "mask_hex": "0x900",
+     "value_if_other_bits_default": 60,
+     "note": "patch.bits는 한 칸을 비트로 나눠 쓴다. 이 묶음 비트만 지운다(다른 묶음 비트는 그대로)."
+    }
+   ],
+   "sites": [
+    "P5E",
+    "P6D"
+   ],
+   "shared_sites_with_other_groups": [
+    "P5E"
+   ],
+   "other_groups_in_same_caves": [
+    "PM"
+   ],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "`patch.bits`의 비트 0x900을 지운다. P5E 동굴에는 PM의 패스 평가 조각(36100)이 같이 들어 있어 PM이 켜져 있으면 그 몫이 남는다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "P6D"
+    ],
+    "declared_only_off_leaves_other_group_part": [
+     "P5E"
+    ],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_VIS",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 2.6,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "PM",
+   "name": "패스 마스터형 선수(시야·패스 특수 유형)",
+   "change": "시야·패스·테크닉·판단력·예측력이 모두 높은 소수의 선수만 해당합니다. 이런 선수는 좋은 패스를 더 잘 찾고, 받을 때 몸을 더 잘 돌리고, 압박을 벗어나고, 패스 실행 오차가 줄어듭니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.36000",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.36100",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.36300",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.36400",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.36480",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.36580",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.36780",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "C1_B8C_FIN",
+    "C1_B8C_PRE",
+    "C1_POST",
+    "C1_B9BA",
+    "C2_P3R_2",
+    "C2_P3B_2",
+    "C2_P3T_2",
+    "C2_RX4_1",
+    "C2_RX4_2",
+    "C2_TURN_27",
+    "C2_ANG1",
+    "C2_ANG2",
+    "C2_PACE_27",
+    "C4_SDV",
+    "C4_TK",
+    "C4_FT",
+    "C4_TA",
+    "C4_TB",
+    "C4_W8",
+    "C4_DW",
+    "C4_1T",
+    "C5_BYPASS",
+    "C5_P2S",
+    "C5_TERMB",
+    "C5_ERRB",
+    "C5_ERRA",
+    "C7A_TICK",
+    "C7A_COPY"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [
+    "P18E",
+    "P18V",
+    "P18X",
+    "P3B",
+    "P3R",
+    "P3T",
+    "P5E",
+    "RCT1",
+    "RCT2"
+   ],
+   "note": "7개 칸(36000/36100/36300/36400/36480/36580/36780)을 모두 0으로 둬야 한다. 36000 하나만 0으로 하면 C6 게이트 아래 일부만 꺼진다. 36400(C3)은 27.2 이식본에 사이트가 없어 효과가 없다. PM 조각은 FT·VIS·XK·FL(P3R/P3B/P3T/P5E/P18E/P18V/P18X)와 REACT(RCT1/RCT2) 동굴 안에도 들어 있다(그 사이트에서는 PM 칸만 끄면 PM 몫이 빠진다). 베컴형(B1)의 C7a OR(36794)은 PM의 C7A 사이트(36780)에 기대므로 PM을 끄면 B1의 그 한 줄이 헛돈다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "C1_B8C_FIN",
+     "C1_B8C_PRE",
+     "C1_POST",
+     "C1_B9BA",
+     "C2_P3R_2",
+     "C2_P3B_2",
+     "C2_P3T_2",
+     "C2_RX4_1",
+     "C2_RX4_2",
+     "C2_TURN_27",
+     "C2_ANG1",
+     "C2_ANG2",
+     "C2_PACE_27",
+     "C4_SDV",
+     "C4_TK",
+     "C4_FT",
+     "C4_TA",
+     "C4_TB",
+     "C4_W8",
+     "C4_DW",
+     "C4_1T",
+     "C5_BYPASS",
+     "C5_P2S",
+     "C5_TERMB",
+     "C5_ERRB",
+     "C5_ERRA",
+     "C7A_TICK",
+     "C7A_COPY"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_PM",
+    "matches": 5,
+    "differs_from_on": 2,
+    "goals_per_match": 1.8,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "SHOT",
+   "name": "슈팅 정확도·구석 조준",
+   "change": "결정력·침착함이 슈팅 실행 오차와 구석 조준에 반영됩니다. 페널티 박스 안(16.5 × 40.3 m)에서만 작동하고, 박스 밖에서는 박스 선에서 1.5 m 안에 0이 됩니다(직접 프리킥·페널티 제외). 정중앙으로 차던 원래 엔진의 슛은 구석 쪽으로 바로잡습니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.4B40",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.9100",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "SA",
+    "SIM"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "4B40(슈팅 실행 오차)과 9100(구석 조준)을 0으로 한다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "SA",
+     "SIM"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_SHOT",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 1.8,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "GK",
+   "name": "키퍼 사이드 발리·빠른 배급",
+   "change": "골키퍼가 손으로 던지거나 차는 배급을 사이드 발리·빠른 배급으로 합니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.4B00",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.9520",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "GKKA",
+    "GKKB",
+    "GKKC",
+    "GKV"
+   ],
+   "shared_sites_with_other_groups": [
+    "GKKA"
+   ],
+   "other_groups_in_same_caves": [
+    "FL"
+   ],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "4B00(KA/KB/KC)과 9520(GKV)을 0으로 한다. 동굴(GKKA)이 플레어 칸(B800)도 읽지만 4B00=0이면 통째로 건너뛴다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "GKKA",
+     "GKKB",
+     "GKKC",
+     "GKV"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_GK",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 3.2,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "PK",
+   "name": "페널티킥",
+   "change": "페널티킥의 공 속도·조준·오차가 페널티 능력치를 따릅니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.9C00",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "PK"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "9C00=0.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "PK"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_PK",
+    "matches": 5,
+    "differs_from_on": 0,
+    "goals_per_match": 3.0,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "XK",
+   "name": "크로스 킥 기술(구질 선택·실행)",
+   "change": "크로스 능력치가 높은 선수는 날카로운 구질의 크로스를 더 자주 차고, 크로스의 실행 정확도가 능력치에 따라 달라집니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.2040",
+     "op": "set",
+     "value": 0,
+     "on_value": 262592
+    },
+    {
+     "key": "patch.f.2088",
+     "op": "set",
+     "value": 0.0,
+     "on_value": 0.800000011920929
+    }
+   ],
+   "sites": [
+    "P18E",
+    "P18V",
+    "P18X",
+    "P18B0",
+    "P18B1"
+   ],
+   "shared_sites_with_other_groups": [
+    "P18E",
+    "P18V",
+    "P18X"
+   ],
+   "other_groups_in_same_caves": [
+    "FL",
+    "PM"
+   ],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "2040(구질 클래스 비트집합)=0, 2088=0(경계 보정). P18E/V/X 동굴에는 PM(36580)과 FL(B800)도 같이 들어 있어, 그 사이트는 세 묶음을 모두 꺼야 원래 코드다. 랜덤 상태 검사는 구질 선택 분기(bt 2040)에 닿지 못해 이 묶음의 동작 차이를 직접 보지 못했다 — 코드(bt [2040])와 랩으로 확인한다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "P18B0",
+     "P18B1"
+    ],
+    "declared_only_off_leaves_other_group_part": [
+     "P18E",
+     "P18V",
+     "P18X"
+    ],
+    "all_influencing_off_equals_original": false
+   },
+   "lab": {
+    "arm": "off_XK",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 2.2,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "XR",
+   "name": "크로스 정확도·속도 램프",
+   "change": "크로스 능력치에 따라 크로스의 정확도와 공 속도가 부드럽게 변합니다(능력치 12~20 구간).",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3F400",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.3F440",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "XRAMP_E",
+    "XRAMP_V"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "3F400(정확도 램프)=0, 3F440(속도 램프)=0.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "XRAMP_E",
+     "XRAMP_V"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_XR",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 3.8,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "FL",
+   "name": "플레어·아웃프런트·크로스 회전",
+   "change": "플레어가 높은 선수는 바깥발 크로스·휘어 감는 크로스를 더 자주 차고, 크로스에 옆회전·탑스핀 낙하가 걸립니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.B800",
+     "op": "set",
+     "value": 0,
+     "on_value": 27
+    },
+    {
+     "key": "patch.i.DF00",
+     "op": "set",
+     "value": 85,
+     "on_value": 60
+    },
+    {
+     "key": "patch.i.DF04",
+     "op": "set",
+     "value": 25,
+     "on_value": 25
+    },
+    {
+     "key": "patch.i.BBA0",
+     "op": "set",
+     "value": 0,
+     "on_value": 7
+    }
+   ],
+   "sites": [
+    "FLM",
+    "FLC",
+    "RAB",
+    "OUTF",
+    "XSG"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [
+    "GKKA",
+    "P18E",
+    "P18V",
+    "P18X"
+   ],
+   "note": "B800(플레어 비트집합)=0, DF00=85, DF04=25(RAB/OUTF의 기본값으로 되돌림), BBA0=0(XSG). P18E/V/X와 GKKA 동굴 안에 이 묶음의 일부(B800)가 들어 있다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "RAB",
+     "OUTF",
+     "XSG",
+     "FLM",
+     "FLC"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_FL",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 3.6,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "FOOT",
+   "name": "약발 처리(주발 선호·주발 창)",
+   "change": "선수가 주발을 더 선호하고, 약발 상황이면 주발로 처리할 수 있는 선택지를 고릅니다. 약발 능력치 차이가 더 드러납니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.7F50",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.F400",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "FW1",
+    "FW2",
+    "FW3",
+    "FW4",
+    "FW5",
+    "FW6",
+    "FW7",
+    "FW8",
+    "FW9",
+    "FW10",
+    "FW11_Y",
+    "FW11_Z",
+    "FW12",
+    "FLSEL"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "7F50(FW1-12, FW11_Y/Z)=0, F400(FLSEL)=0.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "FW1",
+     "FW2",
+     "FW3",
+     "FW4",
+     "FW5",
+     "FW6",
+     "FW7",
+     "FW8",
+     "FW9",
+     "FW10",
+     "FW11_Y",
+     "FW11_Z",
+     "FW12",
+     "FLSEL"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_FOOT",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 3.0,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "REACT",
+   "name": "수비 반응 지연 단축",
+   "change": "공 사건(킥·바운스)에 대한 필드 선수의 반응이 빨라지고, 예측력·판단력·집중력이 높을수록 더 빨리 반응합니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.4020",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "RCT1",
+    "RCT2"
+   ],
+   "shared_sites_with_other_groups": [
+    "RCT1",
+    "RCT2"
+   ],
+   "other_groups_in_same_caves": [
+    "CROWD",
+    "PM"
+   ],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "4020=0. RCT1/RCT2 동굴에는 PM의 칸(36100 계열)도 읽는 부분이 있다(REACT만 꺼도 원래 코드). (v9: the caves also hold the CROWD correction cells 3F800/3F840.)",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "RCT1",
+     "RCT2"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_REACT",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 4.0,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "JKY",
+   "name": "수비 밀착 압박(자키)",
+   "change": "수비수가 공 가진 선수에게 붙을 때 마킹·집중력에 따라 붙는 정도가 달라집니다. 평균은 원래 엔진과 같습니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.FB00",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "JKY_W"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [
+    "CROWD"
+   ],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "FB00=0. (v9: the caves also hold the CROWD correction cells 3F800/3F840.)",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "JKY_W"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_JKY",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 3.8,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "DUEL",
+   "name": "1대1 태클 승부",
+   "change": "태클 능력치가 태클 닿는 범위·속도·성공에 반영됩니다. 태클이 좋은 수비수일수록 더 잘 걷어냅니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3C000",
+     "op": "set",
+     "value": 0,
+     "on_value": 31
+    }
+   ],
+   "sites": [
+    "DUEL_W3",
+    "DUEL_S3",
+    "DUEL_W2",
+    "DUEL_S2",
+    "DUEL_R3"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "3C000=0(비트 1 W3, 2 S3, 4 W2, 8 S2, 16 R3를 한꺼번에). 비트별로 따로 끌 수도 있다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "DUEL_W3",
+     "DUEL_S3",
+     "DUEL_W2",
+     "DUEL_S2",
+     "DUEL_R3"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_DUEL",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 3.0,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "PHY",
+   "name": "능력치 환산(속도·가속·점프·수비 예측)",
+   "change": "속도·가속의 격차가 더 크게 드러나고, 점프 높이에 힘·민첩이 섞이며, 수비 때 예측력·집중력이 능력치에 더 반영됩니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3A000",
+     "op": "set",
+     "value": 0,
+     "on_value": 11
+    }
+   ],
+   "sites": [
+    "PHYPACE_FILL",
+    "PHYACC_FILL",
+    "PHYJUMP_FILL",
+    "PHYANT_FILL",
+    "PHYCONC_FILL",
+    "PHYPACE_4F7",
+    "PHYPACE_436",
+    "PHYACC_436",
+    "PHYPACE_437A",
+    "PHYPACE_437B",
+    "PHYPACE_437C",
+    "PHYPACE_4393",
+    "PHYJUMP_4437",
+    "PHYPACE_4437",
+    "PHYPACE_4438",
+    "PHYPACE_452A",
+    "PHYPACE_452B"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "3A000=0(비트 1 속도·가속, 2 점프, 8 수비 예측·집중). 비트별로 따로 끌 수도 있다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "PHYPACE_FILL",
+     "PHYACC_FILL",
+     "PHYJUMP_FILL",
+     "PHYANT_FILL",
+     "PHYCONC_FILL",
+     "PHYPACE_4F7",
+     "PHYPACE_436",
+     "PHYACC_436",
+     "PHYPACE_437A",
+     "PHYPACE_437B",
+     "PHYPACE_437C",
+     "PHYPACE_4393",
+     "PHYJUMP_4437",
+     "PHYPACE_4437",
+     "PHYPACE_4438",
+     "PHYPACE_452A",
+     "PHYPACE_452B"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_PHY",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 4.2,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "CAP",
+   "name": "체력 한계(지쳤을 때 속도·롤 제한)",
+   "change": "체력이 바닥난 선수는 롤·듀티에 맞는 위치와 속도를 유지하지 못하고 느려집니다(전환 시 체력 한계 포함).",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3C800",
+     "op": "set",
+     "value": 0,
+     "on_value": 61
+    }
+   ],
+   "sites": [
+    "HOLD_H_DEF",
+    "HOLD_CAP_SPD1",
+    "HOLD_CAP_SPD2"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [
+    "HOLD_H_PUSH"
+   ],
+   "note": "3C800=0. 비트 1은 HOLD_H_DEF와 HOLD_H_PUSH, 비트 4는 HOLD_CAP_SPD1/2다. HOLD_H_PUSH는 롤 위치(ROLE)의 3B000도 읽으므로 두 묶음이 한 사이트를 나눠 쓴다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "HOLD_H_DEF",
+     "HOLD_CAP_SPD1",
+     "HOLD_CAP_SPD2"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_CAP",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 2.8,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "B1",
+   "name": "베컴형 얼리 크로서(특수 유형)",
+   "change": "크로스·테크닉·패스·시야가 높은 측면 미드필더는 깊은 측면에서 일찍 크로스를 올립니다(크로스 오차 절반, 공격 때 높이 상한).",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.38000",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.38004",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.38008",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.38018",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.3801C",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.38020",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "B1_EVAL",
+    "B1_ZONE",
+    "B1_ERR",
+    "B1_ANCHOR",
+    "B1_GA",
+    "B1_GB",
+    "B1_GC",
+    "B1_ZS1",
+    "B1_ZS2",
+    "B1_ZS3",
+    "B1_ZS4",
+    "B1_ZS5"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "6개 칸(38000 평가, 38004 오차, 38008 기준점, 38018 구역 보조, 3801C 구역, 38020 높이 상한)을 모두 0으로 한다. 한 칸만 0으로 하면 그 조각만 꺼진다.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "B1_EVAL",
+     "B1_ZONE",
+     "B1_ERR",
+     "B1_ANCHOR",
+     "B1_GA",
+     "B1_GB",
+     "B1_GC",
+     "B1_ZS1",
+     "B1_ZS2",
+     "B1_ZS3",
+     "B1_ZS4",
+     "B1_ZS5"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_B1",
+    "matches": 5,
+    "differs_from_on": 0,
+    "goals_per_match": 3.0,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "ROLE",
+   "name": "롤 위치(H 표) - 다른 에이전트 튜닝 중",
+   "change": "(튜닝 중) 롤·듀티에 따라 지공 때 줄 높이와 간격이 정해집니다.",
+   "default_on": true,
+   "placeholder": true,
+   "off_cells": [
+    {
+     "key": "patch.i.3B000",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "HOLD_H_MAIN",
+    "HOLD_H_PUSH"
+   ],
+   "shared_sites_with_other_groups": [
+    "HOLD_H_PUSH"
+   ],
+   "other_groups_in_same_caves": [
+    "CAP"
+   ],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "(다른 에이전트 튜닝 중, 자리표시) 3B000=0이면 H 표 본체(HOLD_H_MAIN)가 꺼진다. HOLD_H_PUSH는 CAP의 3C800 비트 1도 읽어 한 칸으로 끌 수 없다(분리 불가, 아래 제안).",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "HOLD_H_MAIN"
+    ],
+    "declared_only_off_leaves_other_group_part": [
+     "HOLD_H_PUSH"
+    ],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_ROLE",
+    "matches": 5,
+    "differs_from_on": 5,
+    "goals_per_match": 2.8,
+    "ok_fail": [
+     5,
+     0
+    ]
+   }
+  },
+  {
+   "id": "MID",
+   "name": "중거리 판단(다음에 생길 자리)",
+   "change": "(예정) 박스 밖 슈팅 선택을 수비 블록·거리로 판단합니다.",
+   "default_on": null,
+   "placeholder": true,
+   "off_cells": [],
+   "sites": [],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "(다음에 생길 자리, 사이트 없음)",
+   "static_check": {
+    "declared_only_off_equals_original": [],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   },
+   "lab": {
+    "arm": "off_MID",
+    "ok_fail": null
+   }
+  },
+  {
+   "id": "RB1",
+   "name": "빈자리 침투",
+   "change": "스트라이커가 내려와 비운 자리를 2선(공격형 미드·윙) 선수가 침투 목표로 더 잘 고르게 합니다. 오프 더 볼·예측이 좋은 선수일수록 더 잘 씁니다. 끄면 원래 엔진.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3EC00",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "RB1_VAC"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "RB1 = run piece b1 (27.2 site 0x45837C8). 3EC00 = 0 -> the cave executes the stolen instruction only. d1 (3EC04) has no group and is never written.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "RB1_VAC"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "TFAM",
+   "name": "이해도 완화",
+   "change": "전술 이해도가 낮아도 기술(퍼스트 터치·테크닉·침착성·태클)은 안 깎이고, 팀워크·판단력이 좋은 선수는 정신 쪽도 덜 흔들립니다. 이해도 높을 때 보너스는 그대로. 끄면 원래 엔진.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3F100",
+     "op": "set",
+     "value": 0,
+     "on_value": 3
+    }
+   ],
+   "sites": [
+    "TF_ROLL"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "TFAM = tactical familiarity hybrid (27.2 site 0x30770, cave TfRollCode, cfg 0x3F100..0x3F1FF). EN 3 = skill slots (bit0) + mental slots (bit1); 0 = the cave executes the original 5 bytes only. Tuning cells (wT 3F108, wD 3F10C, Kmax 3F110) are not in the window.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "TF_ROLL"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "CARD",
+   "name": "카드 계수",
+   "change": "심판이 몸싸움에 너그러워져 파울당 카드가 줄어듭니다(옐로·레드 모두 약 0.63배, 파울 수는 그대로). 끄면 원래 엔진.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3F200",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "CARD1"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "CARD = referee card coefficient (27.2 site 0x62438F3, cave Card1Code, cfg 0x3F200..0x3F2FF). EN 1 = keep a yellow/red verdict with probability C_PM/1000 (630), CRED_PM -1 = same as C_PM; 0 = the cave executes the stolen instruction only.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "CARD1"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "CROWD",
+   "name": "관중 보정",
+   "change": "관중 효과(홈 팬 수에 따라 선수 능력에 더해지던 값)를 다듬습니다. 수비 반응·밀착 압박 조각이 홈 팀에만 더 세게 걸리던 쏠림을 두 팀 평균으로 바로잡고, 엔진의 관중 효과 세기를 0.85배로 줄여 실제 EPL의 홈 이점 수준에 맞추며, 결정력·중거리·헤딩·침착성에는 관중 효과를 주지 않습니다. 끄면 원래 엔진.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3F800",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.3F840",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "HC_ACC",
+    "HC_B1",
+    "HC_B2",
+    "HC_B3",
+    "HC_T1",
+    "HC_T2",
+    "HC_G1",
+    "HC_FX",
+    "RCT1",
+    "RCT2",
+    "JKY_W"
+   ],
+   "shared_sites_with_other_groups": [
+    "RCT1",
+    "RCT2",
+    "JKY_W"
+   ],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "CROWD = crowd-term correction (cfg 0x3F800: RCT1/RCT2/JKY_W caves hold the side-mean correction, EN 1) + crowd strength s at seven engine sites and the cache-builder exit (cfg 0x3F840: EN 1, s 0x3F844 = 0.85, KFX 0x3F870 = 0). Both cells 0 = the original (v8) code in every one of these sites. RCT1/RCT2 belong to REACT and JKY_W to JKY too (shared caves).",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "HC_ACC",
+     "HC_B1",
+     "HC_B2",
+     "HC_B3",
+     "HC_T1",
+     "HC_T2",
+     "HC_G1",
+     "HC_FX",
+     "RCT1",
+     "RCT2",
+     "JKY_W"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "AERC",
+   "name": "공중볼 컨트롤",
+   "change": "근처에 상대가 없을 때 수비수가 높은 공을 머리로 걷어내지 않고 가슴 높이까지 기다려 받아 이어갑니다. 상대가 멀수록 더 그렇게 하고, 압박이 있으면 원래 엔진 그대로입니다. 자기 박스 밖에서만, GK 제외. 끄면 원래 엔진.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3FB00",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "RCH"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "AERC = aerial-ball contact-height cap (27.2 site 0x45B6E33 in the per-tick reach test f45B6A90, cave RchCode, cfg 0x3FB00..0x3FBFF). EN 1 = pull the reach height toward ZCAP by w = STR x pressure ramp (distance from the contact point to the nearest opponent, D0 5 m -> D1 9 m). Attribute-ramp cells (heading 0x2248 + composure 0x22B4 + decisions 0x229C, ATTK) exist but default to ATTK=0 (not used); 0 = the cave executes the stolen instruction only. v9.1: FLT cell 0x3FB38 = 3 (bit 1 goalkeeper excluded, bit 2 own penalty box excluded: 16.5 m x 20.15 m half width, 1.5 m ramp, ball position at the contact tick); FLT 0 = the v9 L1 behaviour; the cave is gen9/gen_rchy.py (hdclear RCHY).",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "RCH"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "PKN",
+   "name": "파넨카 차단",
+   "change": "엔진이 페널티킥에서 가운데로 살짝 띄워 차는 방식(파넨카, 종류 0x48)은 거의 들어가지 않아(강제 시험 3.9%) 이 방식을 고르지 않게 막고, 다른 페널티 방식은 그대로 두며, 끄면 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3D600",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "PKN"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "PKN = Panenka block (27.2 site 0x131A6, jne to the kind-0x48 stub in the penalty kind selector, cfg 0x3D600..0x3D60F). EN 1 + SCALE 0 = the engine never chooses kind 0x48; 3D600 = 0 -> the cave executes the original branch only (= v9.2).",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "PKN"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "GKB",
+   "name": "키퍼 선방·쳐내기 묶음",
+   "change": "키퍼가 슛을 막는 방식을 한꺼번에 바꿉니다: 쳐낸 공이 가운데로 튀지 않고 옆으로 빠지는 방향, 잡을지 쳐낼지의 선택, 가까운 슛과 먼 슛에 대한 선방 곡선, 골문 틀 밖으로 나가는 슛 처리를 키퍼 반사신경·민첩성에 따라 조정합니다. 끄면 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.31800",
+     "op": "set",
+     "value": 0.0,
+     "on_value": 1.0
+    },
+    {
+     "key": "patch.i.39C40",
+     "op": "set",
+     "value": 0.0,
+     "on_value": 1.0
+    },
+    {
+     "key": "patch.i.39600",
+     "op": "set",
+     "value": 0.0,
+     "on_value": 3.0
+    },
+    {
+     "key": "patch.f.39620",
+     "op": "set",
+     "value": 0.6666666865348816,
+     "on_value": 0.3
+    },
+    {
+     "key": "patch.f.39630",
+     "op": "set",
+     "value": 0.25,
+     "on_value": 12.0
+    }
+   ],
+   "sites": [
+    "PY1",
+    "PY2",
+    "PNC",
+    "SHA",
+    "SHB",
+    "GK1"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "GKB = gkcal bundle (parry direction M + hold/parry SHA/SHB + two-way save curve GK1 + off-frame OW). Cells 0x31800..0x318DF, 0x39600..0x39668, 0x39C40..0x39D0B. Different sites and cells from the group GK.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "GKB"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "DRB",
+   "name": "드리블 마스터(메시급 전용)",
+   "change": "드리블·테크닉·플레어·민첩성 네 능력치의 합이 370 이상인 선수만 페인트 동작과 돌파(1대1 드리블) 시도가 늘고 성공도 쉬워집니다. 합이 370 아래인 선수는 원래 엔진과 같고, 끄면 모두 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.35850",
+     "op": "set",
+     "value": 0.0,
+     "on_value": 1.0
+    },
+    {
+     "key": "patch.i.3587C",
+     "op": "set",
+     "value": 0.0,
+     "on_value": 1.0
+    },
+    {
+     "key": "patch.f.3582C",
+     "op": "set",
+     "value": 0.0,
+     "on_value": 0.55
+    },
+    {
+     "key": "patch.i.35884",
+     "op": "set",
+     "value": 8.0,
+     "on_value": 0.0
+    }
+   ],
+   "sites": [
+    "FBT",
+    "FEXE",
+    "FCODE",
+    "DV",
+    "GR"
+   ],
+   "shared_sites_with_other_groups": [
+    "DV"
+   ],
+   "other_groups_in_same_caves": [
+    "LSF"
+   ],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "DRB = drbfreq feint3 + take-on frequency (S2). Cells 0x35800..0x358FF (own block, no overlap with v9.2.1 or GKB).",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "DRB"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "PMB",
+   "name": "패스마스터 강화(받는 쪽 반응·침투 동료)",
+   "change": "패스 마스터형 선수(시야·패스·테크닉·판단·예측이 모두 아주 높은 소수)가 공을 찬 뒤에 동료가 더 잘 반응하게 합니다: 그가 찬 패스의 받는 동료는 반응 시간이 줄고 퍼스트 터치가 평균으로 보정되며, 그가 공을 잡고 있는 동안에는 동료 공격수들이 더 적극적으로 빈 공간을 찾아 들어가고 자기 자리에 묶어 두는 힘이 풀립니다. 영향 능력치: 패스 마스터 판정(시야·패스·테크닉·판단·예측). 패스 마스터가 아닌 선수의 공에는 효과가 없고, 패스 마스터(PM) 묶음이 꺼져 있으면 함께 멈춥니다. 슬라이더 없음(켜기/끄기만). 끄면 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.37000",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.37010",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.37100",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "B8B_RX3_A",
+    "B8B_RX3_B",
+    "B8B_RX4_1A",
+    "B8B_RX4_1B",
+    "B8B_RX4_2A",
+    "B8B_RX4_2B",
+    "B8B_OTBB",
+    "B8B_KICK",
+    "KA_ANCH"
+   ],
+   "shared_sites_with_other_groups": [
+    "KA_ANCH"
+   ],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "PMB = b8bboost S2 (RX3 + RX4 W4 1.0 + OTBB floor 90 scope 2 + K-A relief R 1.0). Cells 0x37000..0x37108; sites B8B_RX3_A/B, B8B_RX4_1A/1B/2A/2B, B8B_OTBB, B8B_KICK plus the relief block inside the K-A cave (site KA_ANCH). | v9.3-pre3: default = parts A + C (receiver reaction RX3/RX4, K-A relief); part B (OTBB teammate runs, cells 0x37020 0x37024 0x37058) is not written (Defaults: enable 0) and is no longer an off cell of this group; the B site stays installed and inert.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "B8B_RX3_A",
+     "B8B_RX3_B",
+     "B8B_RX4_1A",
+     "B8B_RX4_1B",
+     "B8B_RX4_2A",
+     "B8B_RX4_2B",
+     "B8B_OTBB",
+     "B8B_KICK"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "KP",
+   "name": "키패스 가치(위험지역 패스 가치)",
+   "change": "패스 마스터형 선수가 패스를 고를 때 위험한 곳으로 가는 패스의 값을 더 높게 쳐 줍니다: 최종 3분의 1·위험지역·박스로 들어가는 패스, 반대편으로 넘기는 전환, 길게 앞으로 찔러 주는 패스. 받는 동료가 상대보다 먼저 공에 닿을 수 있는 패스만 보정을 받습니다(강도 0.5). 영향 능력치: 패스 마스터 판정(시야·패스·테크닉·판단·예측). 패스 마스터가 아닌 선수는 원래 엔진과 같고, 패스 마스터(PM) 묶음이 꺼져 있으면 함께 멈춥니다. 슬라이더 없음(켜기/끄기만). 끄면 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.37400",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "P5E"
+   ],
+   "shared_sites_with_other_groups": [
+    "P5E"
+   ],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "KP = kpport KP (7 parts in a stub appended to the EvCode cave of site P5E, KS 0.5, KMAX 12, zone 1 / danger 1.5 / box 1.5 / switch 0.5 / long 1, arrival race on). Cells 0x37400..0x3748F; no own site.",
+   "static_check": {
+    "declared_only_off_equals_original": [],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "AIR",
+   "name": "공중볼 경합 파울 제거",
+   "change": "공중볼 경합(헤딩 다툼)에서 선수끼리 부딪혀 생기던 파울이 선언되지 않습니다. 접촉 자체는 그대로 일어나고, 공을 노리는 높이가 약 1m 이상인 선수가 관련된 파울 기록만 없어집니다. 측정(리그 190경기): 경기당 파울 -15%, 경고 -20%, 헤딩·걷어내기 횟수는 그대로, 경기당 골 2.58(기준 2.61). 능력치 영향 없음. 슬라이더 없음(켜기/끄기만). 끄면 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.7E008",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "AIR"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "AIR = noflop NFD aerial part (site 0x630D560, referee record writer; record codes 0x76..0x7C with fouler or victim ball height [mp+0x1ba8] > AIR_THR 1.0 m are not written; EN_AIR 0x7E008 = 1). The EN_DOWN (code 0x7D) branch of the lab cave is not in the release code. Stateless, writes no cell.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "AIR"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "O8",
+   "name": "박스 앞 열린 공간 운반",
+   "change": "(기본 꺼짐) CTR5와 겹치고 함께 켜면 5-2-3 시험에서 실점 xG가 늘어 기본은 꺼 둡니다. 켜려면 [Groups] O8 = true. 공격 3분의 1 지역에서 앞길이 열려 있으면, 공을 가진 선수가 박스 쪽으로 드리블해 들어가는 선택을 더 자주 합니다. 앞쪽 부채꼴에 상대 수비수가 없을 때만 커지고(박스 앞 1.5~5m 이상 비어 있어야 최대), 상대가 약 3.5m 안에 있으면 꺼집니다. 박스 안쪽 깊은 곳에서는 점점 약해집니다. 영향 능력치: 드리블링·판단력·민첩성(운반 판정), 속력·가속력(달리는 정도). 평균 선수는 보정값 그대로, 능력이 높은 선수일수록 더 많이 들어갑니다. 측정(같은 시드 짝지음, 리그 60경기): 경기당 박스로 드리블해 들어간 횟수 3.5 → 5.2, 중앙 박스 슛 6.0 → 6.8, 패스로 박스에 들어간 횟수 -3.1. 리그 190경기 골 2.57, 맨시티 171경기 홀란 xG 0.97배. 슬라이더 없음(켜기/끄기만). 끄면 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3BE00",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "CX1",
+    "CX2"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "O8 = opencarry final arm o8 (CX1 site 0x4359daa: risk relief of carry candidates; CX2 site 0x4365b91: score multiplier at the mode-7 argmax; forward-cone openness x position blend x attribute ramps). Cells 0x3BE00..0x3BEFC (EN 0x3BE00). Stateless, writes no cell (the lab counters are not in the release code).",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "CX1",
+     "CX2"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "OTB",
+   "name": "오프더볼 대 포지셔닝 (시야 뒤쪽 침투)",
+   "change": "수비수가 시야 뒤쪽(몸이 향한 방향 기준 90~150도 뒤)에서 달려드는 공격수를 쫓을 때, 공격수의 오프더볼이 수비수의 포지셔닝보다 높으면 수비수의 반응이 늦어집니다(움직임이 느려짐). 이번 판부터 공격수 자신의 오프더볼 수준이 효과 크기에 직접 곱해집니다: 오프더볼 70대 중반 이하는 이전보다 덜, 85 이상 최상급 침투형 공격수는 더 크게 수비수를 늦추고(90대는 80대보다 뚜렷이 큼), 포지셔닝이 좋은 수비수는 여전히 훨씬 덜 늦어집니다. 수비수를 더 빠르게 만드는 일은 없고, 두 능력치가 비슷하면 원래 엔진과 같습니다. 영향 능력치: 공격수의 오프더볼, 수비수의 포지셔닝. 슬라이더 없음(켜기/끄기만). 끄면 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3BFC4",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "BLE"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "OTB = blindrun2 D4 (site BLE 0x44F55CC) + elite weight (otbelite): per attacker b = q * (zO' - zP - GOFF) * W, zO' = clamp((OTB - 72)/20, -1, ZMAX), W = clamp(1 + KW*(OTB - OCW)/20, WMIN, WMAX); S = max b; S >= 0: f = max(1 - KE*S, EMIN), S < 0: unchanged. Cells GOFF 0.3, KE 2.14, ZMAX 1.3, KW 0.8, OCW 76, WMIN 0.1, WMAX 3 (KW 0 and ZMAX 1 = previous D4 cave bit for bit). Cells 0x3BF40..0x3BFFF (enable 0x3BFC4; new: 0x3BF5C WMIN, 0x3BF60 WMAX, 0x3BFF4 ZMAX, 0x3BFF8 KW, 0x3BFFC OCW). Stateless, writes no cell; reads the MATCH_PLAYER vtable cell 0x3A430.",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "BLE"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "DOWN",
+   "name": "누워 있기 단축",
+   "change": "접촉 뒤에 쓰러져 있는 선수(상태 49·50·51)가 바로 일어납니다. 접촉·파울 판정은 그대로이고 누워 있는 시간만 줄어듭니다(경기당 누워 있는 시간 약 23초 → 약 5초). 능력치 영향 없음. 슬라이더 없음(켜기/끄기만). 끄면 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.7E200",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "DOWN"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "DOWN = noflop2 delivery (site 0x43DA250 = match step entry: once per tick the on-pitch players in action state 49/50/51 get their state deadline [player+0x210] / mirror [+0x231c] clamped to tick + K). Cells 0x7E200 (EN), 0x7E204 (K = 0), 0x7E208 (mask 7). Contact / foul decisions are not touched. Writes only the two deadline fields of players (no cfg cell, no counters in the release code).",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "DOWN"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "LSF",
+   "name": "중거리 판단",
+   "change": "공을 가진 선수가 골대에서 13m보다 멀리서 슛을 고를 때, 엔진이 보는 슛 성공 가능성이 낮으면 그 슛을 덜 고릅니다. 가능성은 거리, 슛 각도, 슈터에게 붙은 압박, 수비수가 슛길을 막은 정도로 계산하고, 롱슛·테크닉·침착성이 높은 선수는 가능성이 올라가서 중거리를 더 자주 고릅니다. 13m 안쪽 슛과 슛을 차는 동작·결과 판정은 그대로입니다. 측정(같은 시드 짝지음, 리그 180경기): 박스 밖 슛 -23%(11.5 -> 8.9회/경기), 경기당 골은 그대로(2.71 -> 2.73), 박스 밖 슛의 득점 전환율 3.4% -> 4.6%. 슬라이더 없음(켜기/끄기만). 끄면 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.7E400",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "DV"
+   ],
+   "shared_sites_with_other_groups": [
+    "DV"
+   ],
+   "other_groups_in_same_caves": [
+    "DRB"
+   ],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "LSF = lsdec variant B (site 0x4365A66, the argmax candidate score multiply, shot class candidates farther than DW0 = 13 m; p_hat = ability x distance x angle x pressure x lane burden; f = clamp(1 - K*wd*(1-p_hat), FMIN, 1), K and FMIN of variant B). The site is SHARED with DRB (site DV: take-on frequency for class 3 candidates): the DV cave is the old DRB cave followed by the LSF body, each guarded by its own enable cell. Cells 0x7E400..0x7E4FC (enable 0x7E400). Stateless, writes no cell (the lab counters are not in the release code).",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "DV"
+    ],
+    "declared_only_off_leaves_other_group_part": [
+     "DV"
+    ],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "CTR5",
+   "name": "열린 공간 드리블",
+   "change": "공을 가진 선수가 드리블(운반)을 고른 뒤, 앞길이 열려 있으면 공을 더 멀리 밀고(터치 1.35m -> 3m) 더 빨리 달립니다(2.5 -> 4.5m/s). 어슬렁거리듯 짧게 운반하는 판단이 15.6% -> 6.7%로 줄어듭니다. 운반과 패스 중 무엇을 고를지는 바꾸지 않고(운반 비율 74.3% -> 73.2%), 이미 고른 운반의 길이와 속도만 키웁니다. 영향 능력치: 속력·가속력·드리블링·민첩성(높을수록 크게 작용, 평균 선수는 보정값 그대로). 박스 앞 열린 공간 운반(O8)과 같은 운반 판정을 다루므로 겹치는 부분이 있고, 이 판에서는 O8을 기본으로 꺼 둡니다. 둘 다 켜도 되고 따로 끌 수도 있습니다. 슬라이더 없음(켜기/끄기만). 끄면 원래 엔진입니다.",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.7E100",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "CLN"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "CTR5 = ctr5 final arm c4 (site CLN 0x4365795 right after the mode-7 argmax: when the winner is a carry candidate it is replaced by the carry candidate of the same decision with the best length-weighted, openness-weighted score; KL 3, LA 2, LB 5, LC 8, LD 12). Cells 0x7E100..0x7E198 (enable 0x7E100). Stateless, writes no cell (no lab counters in the cave).",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "CLN"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  },
+  {
+   "id": "OFK",
+   "name": "공 없는 몸싸움 파울 없애기",
+   "change": "공에서 4m 넘게 떨어진 선수를 밀거나 다리를 거는 동작이 나오지 않습니다(파울 기록만 지우는 것이 아니라 동작 자체를 막습니다).",
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.7E900",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "OFK1",
+    "OFK2",
+    "OFK3",
+    "OFK4"
+   ],
+   "shared_sites_with_other_groups": [],
+   "other_groups_in_same_caves": [],
+   "sites_of_other_groups_that_contain_this_groups_cells": [],
+   "note": "OFK = offball knob K4 (decision function 0x45DC2D0 \"use body-contact approach?\", 4 callers: at `test al,al; jne GEN` after each call; when the contacted opponent is farther than 4 m (dist^2 16 m^2, cell 0x7E904) from the ball the candidate is dropped as if the function had returned false). Cells 0x7E900 (enable) and 0x7E904. Stateless, writes no cell (no lab counters, no probe ring in the release code).",
+   "static_check": {
+    "declared_only_off_equals_original": [
+     "OFK1",
+     "OFK2",
+     "OFK3",
+     "OFK4"
+    ],
+    "declared_only_off_leaves_other_group_part": [],
+    "all_influencing_off_equals_original": true
+   }
+  }
+ ],
+ "inseparable": [
+  {
+   "id": "HOLD_H_PUSH",
+   "groups": [
+    "ROLE",
+    "CAP"
+   ],
+   "why": "사이트 HOLD_H_PUSH가 롤 위치(3B000)와 체력 한계(3C800 비트 1)를 동시에 읽는다. 롤 위치 묶음만 끄면(3B000=0) 이 사이트는 체력 한계 쪽 몫이 남고, 체력 한계 묶음만 끄면 롤 위치 몫이 남는다. 두 칸을 모두 꺼야 원래 코드.",
+   "proposal": "3C800에 PUSH 전용 비트(예: 0x20)를 새로 두고 HOLD_H_PUSH가 그 비트와 3B000만 읽게 하거나, 사용자 화면에서 이 사이트를 ROLE 묶음 하나로 묶고 3C800 비트 1은 HOLD_H_DEF 전용으로 둔다."
+  },
+  {
+   "id": "PM 7칸",
+   "groups": [
+    "PM"
+   ],
+   "why": "패스 마스터는 7개 칸을 함께 0으로 해야 완전히 꺼진다(36000 하나는 C6 게이트 일부만 끔). 사용자 화면에서는 한 체크로 7칸을 한꺼번에 쓰면 되므로 사실상 분리 가능하지만, 칸 하나로는 안 된다.",
+   "proposal": "UI가 7칸을 묶음 단위로 쓰거나, 36000을 모든 PM 사이트의 마스터 게이트로 하나 더 두는 것(동굴 수정이 필요해 지금은 제안만)."
+  },
+  {
+   "id": "patch.bits 공유",
+   "groups": [
+    "FT",
+    "VIS"
+   ],
+   "why": "FT(0x38)와 VIS(0x900)와 (이식본에 사이트가 없는) P2L 비트 0x4가 한 칸 patch.bits를 비트로 나눠 쓴다. 칸 이름이 하나라서 UI가 비트 단위 지우기(읽고-지우고-쓰기)를 해야 한다. 값을 통째로 덮어쓰면 다른 묶음이 같이 바뀐다.",
+   "proposal": "UI는 patch.bits를 직접 쓰지 말고 묶음별 마스크를 합성해서 쓴다(groups_272.json의 mask). 칸을 나누고 싶으면 FT·VIS용 별도 칸을 새로 두는 것이 최소 변경."
+  },
+  {
+   "id": "XK 구질 선택",
+   "groups": [
+    "XK"
+   ],
+   "why": "P18E/V/X 동굴에는 XK(2040)·PM(36580)·FL(B800)이 같이 들어 있다. 각 칸은 따로 끌 수 있으나 세 묶음 모두 꺼야 사이트가 원래 코드다.",
+   "proposal": "변경 불필요. 사용자 화면에서는 세 체크의 조합으로 충분."
+  }
+ ],
+ "sites": [
+  {
+   "site": "P3R",
+   "group": "FT",
+   "kind": "받기 판정: 공 속도 항",
+   "enabling": [
+    "patch.bits=0(전체)",
+    "patch.bits 비트 0x8",
+    "0x3D008=0",
+    "0x3D00C=0",
+    "0x3D020=0",
+    "0x3D024=0"
+   ],
+   "rva": "0x183e76",
+   "influenced_by": [
+    "FT",
+    "PM"
+   ],
+   "static_cells": {
+    "PM": [
+     "0x36000",
+     "0x36300"
+    ]
+   },
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": false
+  },
+  {
+   "site": "P3B",
+   "group": "FT",
+   "kind": "받기 판정: 공 튕김 항",
+   "enabling": [
+    "patch.bits=0(전체)"
+   ],
+   "rva": "0x1842c7",
+   "influenced_by": [
+    "FT",
+    "PM"
+   ],
+   "static_cells": {
+    "PM": [
+     "0x36000",
+     "0x36300"
+    ]
+   },
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": false
+  },
+  {
+   "site": "P3T",
+   "group": "FT",
+   "kind": "받기 판정: 몸 방향/터치 항",
+   "enabling": [
+    "patch.bits=0(전체)",
+    "patch.bits 비트 0x20"
+   ],
+   "rva": "0x3ee470c",
+   "influenced_by": [
+    "FT",
+    "PM"
+   ],
+   "static_cells": {
+    "PM": [
+     "0x36000",
+     "0x36300"
+    ]
+   },
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": false
+  },
+  {
+   "site": "P5E",
+   "group": "VIS",
+   "kind": "패스 가치 평가",
+   "enabling": [
+    "patch.bits=0(전체)"
+   ],
+   "rva": "0x43658cc",
+   "influenced_by": [
+    "PM",
+    "VIS"
+   ],
+   "static_cells": {
+    "PM": [
+     "0x36000",
+     "0x36100"
+    ]
+   },
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": false
+  },
+  {
+   "site": "SA",
+   "group": "SHOT",
+   "kind": "슈팅 실행 오차",
+   "enabling": [
+    "0x4B40=기본값",
+    "0x4B44=0"
+   ],
+   "rva": "0xe659",
+   "influenced_by": [
+    "SHOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "P18E",
+   "group": "XK",
+   "kind": "크로스 구질 선택·실행",
+   "enabling": [
+    "0xB800=기본값"
+   ],
+   "rva": "0x43d3333",
+   "influenced_by": [
+    "FL",
+    "PM",
+    "XK"
+   ],
+   "static_cells": {
+    "PM": [
+     "0x36000",
+     "0x36580"
+    ],
+    "FL": [
+     "0xb800",
+     "0xbba0"
+    ]
+   },
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": false
+  },
+  {
+   "site": "P18V",
+   "group": "XK",
+   "kind": "크로스 구질 선택·실행",
+   "enabling": [
+    "0xB800=기본값"
+   ],
+   "rva": "0x43a818a",
+   "influenced_by": [
+    "FL",
+    "PM",
+    "XK"
+   ],
+   "static_cells": {
+    "PM": [
+     "0x36000",
+     "0x36580"
+    ],
+    "FL": [
+     "0xb800",
+     "0xbba0"
+    ]
+   },
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": false
+  },
+  {
+   "site": "P18X",
+   "group": "XK",
+   "kind": "크로스 구질 선택·실행",
+   "enabling": [
+    "0xB800=기본값"
+   ],
+   "rva": "0x6870",
+   "influenced_by": [
+    "FL",
+    "PM",
+    "XK"
+   ],
+   "static_cells": {
+    "PM": [
+     "0x36000",
+     "0x36580"
+    ],
+    "FL": [
+     "0xb800",
+     "0xbba0"
+    ]
+   },
+   "all_off_equal_orig": false,
+   "forced_diff": 0,
+   "decl_only_equal_orig": false
+  },
+  {
+   "site": "P18B0",
+   "group": "XK",
+   "kind": "크로스 구질 경계값",
+   "enabling": [
+    "0x2054=0",
+    "0x2088=기본값",
+    "0x2090=0",
+    "0x2098=0"
+   ],
+   "rva": "0x7bbd",
+   "influenced_by": [
+    "XK"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "P18B1",
+   "group": "XK",
+   "kind": "크로스 구질 경계값",
+   "enabling": [
+    "0x2054=0",
+    "0x2088=기본값",
+    "0x2090=0",
+    "0x2098=0"
+   ],
+   "rva": "0x43941c9",
+   "influenced_by": [
+    "XK"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "P6D",
+   "group": "VIS",
+   "kind": "패스 시야 거리",
+   "enabling": [
+    "patch.bits=0(전체)",
+    "patch.bits 비트 0x800",
+    "0x1F4=0"
+   ],
+   "rva": "0x4372469",
+   "influenced_by": [
+    "VIS"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "RCT1",
+   "group": "REACT",
+   "kind": "반응 지연",
+   "enabling": [
+    "0x4020=기본값"
+   ],
+   "rva": "0x432a659",
+   "influenced_by": [
+    "PM",
+    "REACT",
+    "CROWD"
+   ],
+   "static_cells": {
+    "PM": [
+     "0x36000",
+     "0x36300"
+    ]
+   },
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "RCT2",
+   "group": "REACT",
+   "kind": "반응 지연",
+   "enabling": [
+    "0x4020=기본값"
+   ],
+   "rva": "0x43e3346",
+   "influenced_by": [
+    "PM",
+    "REACT",
+    "CROWD"
+   ],
+   "static_cells": {
+    "PM": [
+     "0x36000",
+     "0x36300"
+    ]
+   },
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "JKY_W",
+   "group": "JKY",
+   "kind": "수비 밀착(자키)",
+   "enabling": [
+    "0xFB00=기본값",
+    "0xFB3C=0"
+   ],
+   "rva": "0x45077db",
+   "influenced_by": [
+    "JKY",
+    "CROWD"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PK",
+   "group": "PK",
+   "kind": "페널티킥",
+   "enabling": [
+    "0x9C00=기본값"
+   ],
+   "rva": "0x1ac33",
+   "influenced_by": [
+    "PK"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW1",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x43ccf47",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW2",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x66b1",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW3",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x43456fa",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW4",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x4356a3c",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW5",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x4358926",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW6",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x435cc60",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW7",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x43640ab",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW8",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x436c460",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW9",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x436d438",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW10",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x4372211",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW11_Y",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x4378dcc",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW11_Z",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x4388763",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FW12",
+   "group": "FOOT",
+   "kind": "약발 처리",
+   "enabling": [
+    "0x7F50=기본값",
+    "0x7F54=0"
+   ],
+   "rva": "0x43b877b",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "GKKA",
+   "group": "GK",
+   "kind": "키퍼 킥/배급",
+   "enabling": [
+    "0x4B00=기본값"
+   ],
+   "rva": "0x6906",
+   "influenced_by": [
+    "FL",
+    "GK"
+   ],
+   "static_cells": {
+    "FL": [
+     "0xbba0"
+    ]
+   },
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "GKKB",
+   "group": "GK",
+   "kind": "키퍼 킥/배급",
+   "enabling": [
+    "0x4B00=기본값"
+   ],
+   "rva": "0x68a5",
+   "influenced_by": [
+    "GK"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "GKKC",
+   "group": "GK",
+   "kind": "키퍼 킥/배급",
+   "enabling": [
+    "0x4B00=기본값"
+   ],
+   "rva": "0x444bef5",
+   "influenced_by": [
+    "GK"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "GKV",
+   "group": "GK",
+   "kind": "키퍼 발리/빠른 배급",
+   "enabling": [
+    "0x9520=기본값",
+    "0x952C=0"
+   ],
+   "rva": "0x439aa10",
+   "influenced_by": [
+    "GK"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "SIM",
+   "group": "SHOT",
+   "kind": "슈팅 구석 조준",
+   "enabling": [
+    "0x9100=기본값"
+   ],
+   "rva": "0x1acf8",
+   "influenced_by": [
+    "SHOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "RAB",
+   "group": "FL",
+   "kind": "휘어 감는 크로스 보정",
+   "enabling": [
+    "0xDF00=기본값"
+   ],
+   "rva": "0x844c",
+   "influenced_by": [
+    "FL"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "OUTF",
+   "group": "FL",
+   "kind": "아웃프런트 선택",
+   "enabling": [
+    "0xDF04=기본값"
+   ],
+   "rva": "0x86a9",
+   "influenced_by": [
+    "FL"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "XSG",
+   "group": "FL",
+   "kind": "크로스 옆회전·탑스핀",
+   "enabling": [
+    "0xBBA0=기본값",
+    "0xBBA0 비트 0x2"
+   ],
+   "rva": "0x847d",
+   "influenced_by": [
+    "FL"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_FILL",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x446e1d1",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYACC_FILL",
+   "group": "PHY",
+   "kind": "가속 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x446e26d",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYJUMP_FILL",
+   "group": "PHY",
+   "kind": "점프 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x2"
+   ],
+   "rva": "0x446df57",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYANT_FILL",
+   "group": "PHY",
+   "kind": "수비 예측 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x8"
+   ],
+   "rva": "0x446dc69",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYCONC_FILL",
+   "group": "PHY",
+   "kind": "수비 집중 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x8"
+   ],
+   "rva": "0x446ef31",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_4F7",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x923b9",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_436",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x43c177e",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYACC_436",
+   "group": "PHY",
+   "kind": "가속 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x43c17f7",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_437A",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x43cd2bd",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_437B",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x43cd300",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_437C",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x43cd433",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_4393",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x440f552",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYJUMP_4437",
+   "group": "PHY",
+   "kind": "점프 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x2"
+   ],
+   "rva": "0x45f56c7",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_4437",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x45f56ed",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_4438",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x45f6e2a",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_452A",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x45d0416",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PHYPACE_452B",
+   "group": "PHY",
+   "kind": "속도 환산",
+   "enabling": [
+    "0x3A000=기본값",
+    "0x3A000 비트 0x1"
+   ],
+   "rva": "0x45d0461",
+   "influenced_by": [
+    "PHY"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FLM",
+   "group": "FL",
+   "kind": "플레어 선택",
+   "enabling": [
+    "0xB800=기본값",
+    "0xB800 비트 0x8",
+    "0xB808=0"
+   ],
+   "rva": "0x838c",
+   "influenced_by": [
+    "FL"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FLC",
+   "group": "FL",
+   "kind": "플레어 선택",
+   "enabling": [
+    "0xB800=기본값"
+   ],
+   "rva": "0x839a",
+   "influenced_by": [
+    "FL"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FLSEL",
+   "group": "FOOT",
+   "kind": "발 선택(주발 창)",
+   "enabling": [
+    "0xF400=기본값",
+    "0xF404=0"
+   ],
+   "rva": "0x43a0799",
+   "influenced_by": [
+    "FOOT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C1_B8C_FIN",
+   "group": "PM",
+   "kind": "패스마스터 패스 평가(C1)",
+   "enabling": [
+    "0x36100=기본값"
+   ],
+   "rva": "0x439aad7",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C1_B8C_PRE",
+   "group": "PM",
+   "kind": "패스마스터 패스 평가(C1)",
+   "enabling": [
+    "0x36100=기본값"
+   ],
+   "rva": "0x439acfb",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C1_POST",
+   "group": "PM",
+   "kind": "패스마스터 패스 평가(C1)",
+   "enabling": [
+    "0x36100"
+   ],
+   "rva": "0x439a9ce",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C1_B9BA",
+   "group": "PM",
+   "kind": "패스마스터 패스 평가(C1)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36020=0",
+    "0x36100=기본값",
+    "0x36134=0",
+    "0x36804=0"
+   ],
+   "rva": "0x437f5cb",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C2_P3R_2",
+   "group": "PM",
+   "kind": "패스마스터 받기 판정 보조(C2)",
+   "enabling": [
+    "0x36804"
+   ],
+   "rva": "0x1834a7",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C2_P3B_2",
+   "group": "PM",
+   "kind": "패스마스터 받기 판정 보조(C2)",
+   "enabling": [
+    "0x36308"
+   ],
+   "rva": "0x183763",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C2_P3T_2",
+   "group": "PM",
+   "kind": "패스마스터 받기 판정 보조(C2)",
+   "enabling": [
+    "0x3630C"
+   ],
+   "rva": "0x3ee5110",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C2_RX4_1",
+   "group": "PM",
+   "kind": "패스마스터 받기·몸 돌리기(C2)",
+   "enabling": [
+    "0x36300=기본값"
+   ],
+   "rva": "0x3ee3e74",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C2_RX4_2",
+   "group": "PM",
+   "kind": "패스마스터 받기·몸 돌리기(C2)",
+   "enabling": [
+    "0x36300=기본값"
+   ],
+   "rva": "0x3ee48ac",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C2_TURN_27",
+   "group": "PM",
+   "kind": "패스마스터 받기·몸 돌리기(C2)",
+   "enabling": [
+    "0x36300=기본값",
+    "0x3680C=0"
+   ],
+   "rva": "0x3ee4ad6",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C2_ANG1",
+   "group": "PM",
+   "kind": "패스마스터 받기·몸 돌리기(C2)",
+   "enabling": [
+    "0x36300=기본값"
+   ],
+   "rva": "0x3ee4085",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C2_ANG2",
+   "group": "PM",
+   "kind": "패스마스터 받기·몸 돌리기(C2)",
+   "enabling": [
+    "0x36300=기본값"
+   ],
+   "rva": "0x3ee4bfe",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C2_PACE_27",
+   "group": "PM",
+   "kind": "패스마스터 받기·몸 돌리기(C2)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36008=0",
+    "0x36010=0",
+    "0x36014=0",
+    "0x36018=0",
+    "0x36020=0",
+    "0x36300=기본값",
+    "0x3631C=0"
+   ],
+   "rva": "0x3264a4d",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C4_SDV",
+   "group": "PM",
+   "kind": "패스마스터 압박 탈출(C4)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36020=0",
+    "0x36480=기본값",
+    "0x36484=0",
+    "0x36804=0"
+   ],
+   "rva": "0x450db1b",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C4_TK",
+   "group": "PM",
+   "kind": "패스마스터 압박 탈출(C4)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36008=0",
+    "0x36020=0",
+    "0x36480=기본값",
+    "0x36488=0",
+    "0x36804=0"
+   ],
+   "rva": "0x44a372d",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C4_FT",
+   "group": "PM",
+   "kind": "패스마스터 압박 탈출(C4)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36008=0",
+    "0x36020=0",
+    "0x36480=기본값",
+    "0x3648C=0",
+    "0x36804=0"
+   ],
+   "rva": "0x3ee3e02",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C4_TA",
+   "group": "PM",
+   "kind": "패스마스터 압박 탈출(C4)",
+   "enabling": [
+    "0x36480=기본값",
+    "0x3680C=0"
+   ],
+   "rva": "0x446585d",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C4_TB",
+   "group": "PM",
+   "kind": "패스마스터 압박 탈출(C4)",
+   "enabling": [
+    "0x36480=기본값",
+    "0x3680C=0"
+   ],
+   "rva": "0x446691c",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C4_W8",
+   "group": "PM",
+   "kind": "패스마스터 압박 탈출(C4)",
+   "enabling": [
+    "0x36480=기본값"
+   ],
+   "rva": "0x434a71c",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C4_DW",
+   "group": "PM",
+   "kind": "패스마스터 압박 탈출(C4)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36008=0",
+    "0x36020=0",
+    "0x36480=기본값",
+    "0x36498=0",
+    "0x36804=0"
+   ],
+   "rva": "0x434e187",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C4_1T",
+   "group": "PM",
+   "kind": "패스마스터 압박 탈출(C4)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36008=0",
+    "0x36020=0",
+    "0x36480=기본값",
+    "0x3649C=0"
+   ],
+   "rva": "0x43a3ebe",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C5_BYPASS",
+   "group": "PM",
+   "kind": "패스마스터 패스 실행 오차(C5)",
+   "enabling": [
+    "0x36580=기본값"
+   ],
+   "rva": "0x43d615d",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C5_P2S",
+   "group": "PM",
+   "kind": "패스마스터 패스 실행 오차(C5)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36008=0",
+    "0x36020=0",
+    "0x36580=기본값",
+    "0x36588=0",
+    "0x36804=0"
+   ],
+   "rva": "0x43d6148",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C5_TERMB",
+   "group": "PM",
+   "kind": "패스마스터 패스 실행 오차(C5)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36020=0",
+    "0x36580=기본값",
+    "0x3658C=0",
+    "0x36804=0"
+   ],
+   "rva": "0x43af771",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C5_ERRB",
+   "group": "PM",
+   "kind": "패스마스터 패스 실행 오차(C5)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36008=0",
+    "0x36020=0",
+    "0x36580=기본값",
+    "0x36590=0"
+   ],
+   "rva": "0xe62b",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C5_ERRA",
+   "group": "PM",
+   "kind": "패스마스터 패스 실행 오차(C5)",
+   "enabling": [
+    "0x36000=기본값",
+    "0x36020=0",
+    "0x36580=기본값",
+    "0x36594=0"
+   ],
+   "rva": "0xea77",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C7A_TICK",
+   "group": "PM",
+   "kind": "패스마스터 상태 기록(C7a)",
+   "enabling": [
+    "0x36780=기본값"
+   ],
+   "rva": "0x43f797c",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "C7A_COPY",
+   "group": "PM",
+   "kind": "패스마스터 상태 기록(C7a)",
+   "enabling": [
+    "0x36780=기본값"
+   ],
+   "rva": "0x93726",
+   "influenced_by": [
+    "PM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_EVAL",
+   "group": "B1",
+   "kind": "베컴형 크로스 판단",
+   "enabling": [
+    "0x38000=기본값"
+   ],
+   "rva": "0x439aa33",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_ZONE",
+   "group": "B1",
+   "kind": "베컴형 크로스 판단",
+   "enabling": [
+    "0x3801C=기본값"
+   ],
+   "rva": "0x121dc",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_ERR",
+   "group": "B1",
+   "kind": "베컴형 크로스 판단",
+   "enabling": [
+    "0x38004=기본값"
+   ],
+   "rva": "0xe633",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_ANCHOR",
+   "group": "B1",
+   "kind": "베컴형 크로스 판단",
+   "enabling": [
+    "0x38008=기본값"
+   ],
+   "rva": "0x452c091",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_GA",
+   "group": "B1",
+   "kind": "베컴형 높이 상한",
+   "enabling": [
+    "0x38020=기본값"
+   ],
+   "rva": "0x437c0bd",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_GB",
+   "group": "B1",
+   "kind": "베컴형 높이 상한",
+   "enabling": [
+    "0x38020=기본값"
+   ],
+   "rva": "0x4372a79",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_GC",
+   "group": "B1",
+   "kind": "베컴형 높이 상한",
+   "enabling": [
+    "0x38020=기본값"
+   ],
+   "rva": "0x437c216",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_ZS1",
+   "group": "B1",
+   "kind": "베컴형 구역 보조",
+   "enabling": [
+    "0x38018=기본값",
+    "0x38550=0"
+   ],
+   "rva": "0x4b4bf",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_ZS2",
+   "group": "B1",
+   "kind": "베컴형 구역 보조",
+   "enabling": [
+    "0x38018=기본값",
+    "0x38550=0"
+   ],
+   "rva": "0x434a7ec",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_ZS3",
+   "group": "B1",
+   "kind": "베컴형 구역 보조",
+   "enabling": [
+    "0x38018=기본값",
+    "0x38550=0"
+   ],
+   "rva": "0x434d3f8",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_ZS4",
+   "group": "B1",
+   "kind": "베컴형 구역 보조",
+   "enabling": [
+    "0x38018=기본값",
+    "0x38550=0"
+   ],
+   "rva": "0x4351026",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B1_ZS5",
+   "group": "B1",
+   "kind": "베컴형 구역 보조",
+   "enabling": [
+    "0x38018=기본값",
+    "0x38550=0"
+   ],
+   "rva": "0x4351c03",
+   "influenced_by": [
+    "B1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HOLD_H_MAIN",
+   "group": "ROLE",
+   "kind": "롤 위치 H 표(본체)",
+   "enabling": [
+    "0x3B000=기본값"
+   ],
+   "rva": "0x44f468e",
+   "influenced_by": [
+    "ROLE"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HOLD_H_PUSH",
+   "group": "ROLE",
+   "kind": "롤 위치 H 표(PUSH)",
+   "enabling": [
+    "0x3C800=기본값",
+    "0x3C800 비트 0x1"
+   ],
+   "rva": "0x44f3684",
+   "influenced_by": [
+    "CAP",
+    "ROLE"
+   ],
+   "static_cells": {
+    "CAP": [
+     "0x3c800"
+    ]
+   },
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": false
+  },
+  {
+   "site": "HOLD_H_DEF",
+   "group": "CAP",
+   "kind": "체력 한계 수비 위치",
+   "enabling": [
+    "0x3C800=기본값",
+    "0x3C800 비트 0x1"
+   ],
+   "rva": "0x44f42f7",
+   "influenced_by": [
+    "CAP"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HOLD_CAP_SPD1",
+   "group": "CAP",
+   "kind": "체력 한계 속도 제한",
+   "enabling": [
+    "0x3C800=기본값",
+    "0x3C800 비트 0x4",
+    "0x3C80C=0",
+    "0x3C8D8=0"
+   ],
+   "rva": "0x44f430f",
+   "influenced_by": [
+    "CAP"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HOLD_CAP_SPD2",
+   "group": "CAP",
+   "kind": "체력 한계 속도 제한",
+   "enabling": [
+    "0x3C800=기본값",
+    "0x3C800 비트 0x4",
+    "0x3C80C=0",
+    "0x3C8D8=0"
+   ],
+   "rva": "0x44f3860",
+   "influenced_by": [
+    "CAP"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "DUEL_W3",
+   "group": "DUEL",
+   "kind": "1대1 태클 승부 보정",
+   "enabling": [
+    "0x3C000=기본값",
+    "0x3C000 비트 0x1"
+   ],
+   "rva": "0x5a221",
+   "influenced_by": [
+    "DUEL"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "DUEL_S3",
+   "group": "DUEL",
+   "kind": "1대1 태클 승부 보정",
+   "enabling": [
+    "0x3C000=기본값",
+    "0x3C000 비트 0x2",
+    "0x3C010=0",
+    "0x3C020=0"
+   ],
+   "rva": "0x5a425",
+   "influenced_by": [
+    "DUEL"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "DUEL_W2",
+   "group": "DUEL",
+   "kind": "1대1 태클 승부 보정",
+   "enabling": [
+    "0x3C000=기본값",
+    "0x3C000 비트 0x4",
+    "0x3C00C=0",
+    "0x3C020=0"
+   ],
+   "rva": "0x69c4c",
+   "influenced_by": [
+    "DUEL"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "DUEL_S2",
+   "group": "DUEL",
+   "kind": "1대1 태클 승부 보정",
+   "enabling": [
+    "0x3C000=기본값",
+    "0x3C000 비트 0x8",
+    "0x3C010=0",
+    "0x3C020=0"
+   ],
+   "rva": "0x69ddc",
+   "influenced_by": [
+    "DUEL"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "DUEL_R3",
+   "group": "DUEL",
+   "kind": "1대1 태클 승부 보정",
+   "enabling": [
+    "0x3C000=기본값",
+    "0x3C000 비트 0x10",
+    "0x3C014=0",
+    "0x3C020=0"
+   ],
+   "rva": "0x59d3c",
+   "influenced_by": [
+    "DUEL"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "XRAMP_E",
+   "group": "XR",
+   "kind": "크로스 정확도 램프",
+   "enabling": [
+    "0x3F400=기본값",
+    "0x3F408=0"
+   ],
+   "rva": "0xe667",
+   "influenced_by": [
+    "XR"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "XRAMP_V",
+   "group": "XR",
+   "kind": "크로스 속도 램프",
+   "enabling": [
+    "0x3F440=기본값"
+   ],
+   "rva": "0x43d6750",
+   "influenced_by": [
+    "XR"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "RB1_VAC",
+   "group": "RB1",
+   "kind": "b1 vacated-space run target bonus",
+   "enabling": [
+    "0x3EC00=1"
+   ],
+   "rva": "0x45837c8",
+   "influenced_by": [
+    "RB1"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "TF_ROLL",
+   "group": "TFAM",
+   "kind": "familiarity roll shift (0x30770 entry)",
+   "enabling": [
+    "0x3F100 != 0 (bit0 skill, bit1 mental)"
+   ],
+   "rva": "0x30770",
+   "influenced_by": [
+    "TFAM"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "CARD1",
+   "group": "CARD",
+   "kind": "referee card verdict byte write (0x62438F3)",
+   "enabling": [
+    "0x3F200 != 0"
+   ],
+   "rva": "0x62438f3",
+   "influenced_by": [
+    "CARD"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "P2L",
+   "group": "FT",
+   "kind": "패스 속도: 능력치 배수 (받기 타이밍 루프 W)",
+   "enabling": [
+    "patch.bits 비트 0x4",
+    "0xDF08 != 0"
+   ],
+   "rva": "0x438271b",
+   "influenced_by": [
+    "FT"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HC_ACC",
+   "group": "CROWD",
+   "kind": "crowd term accessor (0x4328A6C)",
+   "enabling": [
+    "0x3F840 != 0"
+   ],
+   "rva": "0x4328a6c",
+   "influenced_by": [
+    "CROWD"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HC_B1",
+   "group": "CROWD",
+   "kind": "cache builder crowd term (B1)",
+   "enabling": [
+    "0x3F840 != 0"
+   ],
+   "rva": "0x446dba6",
+   "influenced_by": [
+    "CROWD"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HC_B2",
+   "group": "CROWD",
+   "kind": "cache builder crowd term (B2)",
+   "enabling": [
+    "0x3F840 != 0"
+   ],
+   "rva": "0x446f003",
+   "influenced_by": [
+    "CROWD"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HC_B3",
+   "group": "CROWD",
+   "kind": "cache builder crowd term (B3)",
+   "enabling": [
+    "0x3F840 != 0"
+   ],
+   "rva": "0x446f2e6",
+   "influenced_by": [
+    "CROWD"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HC_T1",
+   "group": "CROWD",
+   "kind": "crowd term (T1)",
+   "enabling": [
+    "0x3F840 != 0"
+   ],
+   "rva": "0x436a5bc",
+   "influenced_by": [
+    "CROWD"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HC_T2",
+   "group": "CROWD",
+   "kind": "crowd term (T2)",
+   "enabling": [
+    "0x3F840 != 0"
+   ],
+   "rva": "0x436b8b8",
+   "influenced_by": [
+    "CROWD"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HC_G1",
+   "group": "CROWD",
+   "kind": "crowd term (G1)",
+   "enabling": [
+    "0x3F840 != 0"
+   ],
+   "rva": "0x43c13c3",
+   "influenced_by": [
+    "CROWD"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "HC_FX",
+   "group": "CROWD",
+   "kind": "cache builder exit: finishing group crowd factor KFX",
+   "enabling": [
+    "0x3F840 != 0"
+   ],
+   "rva": "0x446fba7",
+   "influenced_by": [
+    "CROWD"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "RCH",
+   "group": "AERC",
+   "kind": "reach height test (contact height cap, 0x45B6E33)",
+   "enabling": [
+    "0x3FB00 != 0"
+   ],
+   "rva": "0x45b6e33",
+   "influenced_by": [
+    "AERC"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "F9F_PASS",
+   "group": "ROLE",
+   "kind": "false-nine anchor release: pass-event hook (0x4483965)",
+   "enabling": [
+    "0x3AC00 != 0",
+    "0x3A400 != 0"
+   ],
+   "rva": "0x4483965",
+   "influenced_by": [
+    "ROLE"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "LSD_L",
+   "group": "MID",
+   "kind": "shot re-choice at the argmax return (0x43645CF)",
+   "enabling": [
+    "0x3F300 != 0"
+   ],
+   "rva": "0x43645cf",
+   "influenced_by": [
+    "MID"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PKN",
+   "group": "PKN",
+   "kind": "penalty kind selector: Panenka (0x48) choice block",
+   "enabling": [
+    "0x3D600=1"
+   ],
+   "rva": "0x131a6",
+   "influenced_by": [
+    "PKN"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PY1",
+   "group": "GKB",
+   "kind": "keeper save / parry bundle (gkcal)",
+   "enabling": [
+    "patch.i.31800 (on 1.0)",
+    "patch.i.39C40 (on 1.0)",
+    "patch.i.39600 (on 3.0)",
+    "patch.f.39620 (on 0.3)",
+    "patch.f.39630 (on 12.0)"
+   ],
+   "rva": "0x16baab",
+   "influenced_by": [
+    "GKB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PY2",
+   "group": "GKB",
+   "kind": "keeper save / parry bundle (gkcal)",
+   "enabling": [
+    "patch.i.31800 (on 1.0)",
+    "patch.i.39C40 (on 1.0)",
+    "patch.i.39600 (on 3.0)",
+    "patch.f.39620 (on 0.3)",
+    "patch.f.39630 (on 12.0)"
+   ],
+   "rva": "0x16bf69",
+   "influenced_by": [
+    "GKB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "PNC",
+   "group": "GKB",
+   "kind": "keeper save / parry bundle (gkcal)",
+   "enabling": [
+    "patch.i.31800 (on 1.0)",
+    "patch.i.39C40 (on 1.0)",
+    "patch.i.39600 (on 3.0)",
+    "patch.f.39620 (on 0.3)",
+    "patch.f.39630 (on 12.0)"
+   ],
+   "rva": "0x48b6d83",
+   "influenced_by": [
+    "GKB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "SHA",
+   "group": "GKB",
+   "kind": "keeper save / parry bundle (gkcal)",
+   "enabling": [
+    "patch.i.31800 (on 1.0)",
+    "patch.i.39C40 (on 1.0)",
+    "patch.i.39600 (on 3.0)",
+    "patch.f.39620 (on 0.3)",
+    "patch.f.39630 (on 12.0)"
+   ],
+   "rva": "0x43fee4a",
+   "influenced_by": [
+    "GKB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "SHB",
+   "group": "GKB",
+   "kind": "keeper save / parry bundle (gkcal)",
+   "enabling": [
+    "patch.i.31800 (on 1.0)",
+    "patch.i.39C40 (on 1.0)",
+    "patch.i.39600 (on 3.0)",
+    "patch.f.39620 (on 0.3)",
+    "patch.f.39630 (on 12.0)"
+   ],
+   "rva": "0x4400bca",
+   "influenced_by": [
+    "GKB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "GK1",
+   "group": "GKB",
+   "kind": "keeper save / parry bundle (gkcal)",
+   "enabling": [
+    "patch.i.31800 (on 1.0)",
+    "patch.i.39C40 (on 1.0)",
+    "patch.i.39600 (on 3.0)",
+    "patch.f.39620 (on 0.3)",
+    "patch.f.39630 (on 12.0)"
+   ],
+   "rva": "0x4629f02",
+   "influenced_by": [
+    "GKB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FBT",
+   "group": "DRB",
+   "kind": "feint3 + take-on frequency (drbfreq S2)",
+   "enabling": [
+    "patch.i.35850 (on 1.0)",
+    "patch.i.3587C (on 1.0)",
+    "patch.f.3582C (on 0.55)"
+   ],
+   "rva": "0x44ba6d3",
+   "influenced_by": [
+    "DRB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FEXE",
+   "group": "DRB",
+   "kind": "feint3 + take-on frequency (drbfreq S2)",
+   "enabling": [
+    "patch.i.35850 (on 1.0)",
+    "patch.i.3587C (on 1.0)",
+    "patch.f.3582C (on 0.55)"
+   ],
+   "rva": "0x43f7cd5",
+   "influenced_by": [
+    "DRB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "FCODE",
+   "group": "DRB",
+   "kind": "feint3 + take-on frequency (drbfreq S2)",
+   "enabling": [
+    "patch.i.35850 (on 1.0)",
+    "patch.i.3587C (on 1.0)",
+    "patch.f.3582C (on 0.55)"
+   ],
+   "rva": "0x44bac2f",
+   "influenced_by": [
+    "DRB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "DV",
+   "group": "DRB",
+   "kind": "feint3 + take-on frequency (drbfreq S2)",
+   "enabling": [
+    "patch.i.35850 (on 1.0)",
+    "patch.i.3587C (on 1.0)",
+    "patch.f.3582C (on 0.55)"
+   ],
+   "rva": "0x4364896",
+   "influenced_by": [
+    "DRB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "GR",
+   "group": "DRB",
+   "kind": "feint3 + take-on frequency (drbfreq S2)",
+   "enabling": [
+    "patch.i.35850 (on 1.0)",
+    "patch.i.3587C (on 1.0)",
+    "patch.f.3582C (on 0.55)"
+   ],
+   "rva": "0x43b8564",
+   "influenced_by": [
+    "DRB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B8B_RX3_A",
+   "group": "PMB",
+   "kind": "b8bboost S2",
+   "enabling": [
+    "patch.i.37000 (on 1)",
+    "patch.i.37010 (on 1)",
+    "patch.i.37020 (on 1)",
+    "patch.i.37100 (on 1)"
+   ],
+   "rva": "0x432b830",
+   "influenced_by": [
+    "PMB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B8B_RX3_B",
+   "group": "PMB",
+   "kind": "b8bboost S2",
+   "enabling": [
+    "patch.i.37000 (on 1)",
+    "patch.i.37010 (on 1)",
+    "patch.i.37020 (on 1)",
+    "patch.i.37100 (on 1)"
+   ],
+   "rva": "0x43e45fd",
+   "influenced_by": [
+    "PMB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B8B_RX4_1A",
+   "group": "PMB",
+   "kind": "b8bboost S2",
+   "enabling": [
+    "patch.i.37000 (on 1)",
+    "patch.i.37010 (on 1)",
+    "patch.i.37020 (on 1)",
+    "patch.i.37100 (on 1)"
+   ],
+   "rva": "0x3ee506b",
+   "influenced_by": [
+    "PMB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B8B_RX4_1B",
+   "group": "PMB",
+   "kind": "b8bboost S2",
+   "enabling": [
+    "patch.i.37000 (on 1)",
+    "patch.i.37010 (on 1)",
+    "patch.i.37020 (on 1)",
+    "patch.i.37100 (on 1)"
+   ],
+   "rva": "0x3ee50a6",
+   "influenced_by": [
+    "PMB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B8B_RX4_2A",
+   "group": "PMB",
+   "kind": "b8bboost S2",
+   "enabling": [
+    "patch.i.37000 (on 1)",
+    "patch.i.37010 (on 1)",
+    "patch.i.37020 (on 1)",
+    "patch.i.37100 (on 1)"
+   ],
+   "rva": "0x3ee5aa3",
+   "influenced_by": [
+    "PMB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B8B_RX4_2B",
+   "group": "PMB",
+   "kind": "b8bboost S2",
+   "enabling": [
+    "patch.i.37000 (on 1)",
+    "patch.i.37010 (on 1)",
+    "patch.i.37020 (on 1)",
+    "patch.i.37100 (on 1)"
+   ],
+   "rva": "0x3ee5ad7",
+   "influenced_by": [
+    "PMB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B8B_OTBB",
+   "group": "PMB",
+   "kind": "b8bboost S2",
+   "enabling": [
+    "patch.i.37000 (on 1)",
+    "patch.i.37010 (on 1)",
+    "patch.i.37020 (on 1)",
+    "patch.i.37100 (on 1)"
+   ],
+   "rva": "0x4569771",
+   "influenced_by": [
+    "PMB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "B8B_KICK",
+   "group": "PMB",
+   "kind": "b8bboost S2",
+   "enabling": [
+    "patch.i.37000 (on 1)",
+    "patch.i.37010 (on 1)",
+    "patch.i.37020 (on 1)",
+    "patch.i.37100 (on 1)"
+   ],
+   "rva": "0x68e1",
+   "influenced_by": [
+    "PMB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "AIR",
+   "group": "AIR",
+   "kind": "referee record writer (aerial foul block)",
+   "enabling": [
+    "patch.i.7E008 (on 1)"
+   ],
+   "rva": "0x630d560",
+   "influenced_by": [
+    "AIR"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "CX1",
+   "group": "O8",
+   "kind": "carry candidate risk hook (risk relief)",
+   "enabling": [
+    "patch.i.3BE00 (on 1)"
+   ],
+   "rva": "0x4359daa",
+   "influenced_by": [
+    "O8"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "CX2",
+   "group": "O8",
+   "kind": "mode-7 argmax score multiplier",
+   "enabling": [
+    "patch.i.3BE00 (on 1)"
+   ],
+   "rva": "0x4365b91",
+   "influenced_by": [
+    "O8"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "BLE",
+   "group": "OTB",
+   "kind": "defender speed factor at the move planner (blind-side runner)",
+   "enabling": [
+    "patch.i.3BFC4 (on 1)"
+   ],
+   "rva": "0x44f55cc",
+   "influenced_by": [
+    "OTB"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "DOWN",
+   "group": "DOWN",
+   "kind": "match step entry: end the post-contact down states early",
+   "enabling": [
+    "patch.i.7E200 (on 1)"
+   ],
+   "rva": "0x43da250",
+   "influenced_by": [
+    "DOWN"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "DV",
+   "group": "LSF",
+   "kind": "candidate score multiply at the mode-7 argmax (shot class, long shots)",
+   "enabling": [
+    "patch.i.7E400 (on 1)"
+   ],
+   "rva": "0x4365a66",
+   "influenced_by": [
+    "LSF"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "CLN",
+   "group": "CTR5",
+   "kind": "post-argmax re-rank of carry candidates (open-lane length)",
+   "enabling": [
+    "patch.i.7E100 (on 1)"
+   ],
+   "rva": "0x4365795",
+   "influenced_by": [
+    "CTR5"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "OFK1",
+   "group": "OFK",
+   "kind": "contact decision result (body-contact approach candidate)",
+   "enabling": [
+    "patch.i.7E900 (on 1)"
+   ],
+   "rva": "0xdf0c3",
+   "influenced_by": [
+    "OFK"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "OFK2",
+   "group": "OFK",
+   "kind": "contact decision result (body-contact approach candidate)",
+   "enabling": [
+    "patch.i.7E900 (on 1)"
+   ],
+   "rva": "0x44edff2",
+   "influenced_by": [
+    "OFK"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "OFK3",
+   "group": "OFK",
+   "kind": "contact decision result (body-contact approach candidate)",
+   "enabling": [
+    "patch.i.7E900 (on 1)"
+   ],
+   "rva": "0x4510ed9",
+   "influenced_by": [
+    "OFK"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  },
+  {
+   "site": "OFK4",
+   "group": "OFK",
+   "kind": "contact decision result (body-contact approach candidate)",
+   "enabling": [
+    "patch.i.7E900 (on 1)"
+   ],
+   "rva": "0x45d0603",
+   "influenced_by": [
+    "OFK"
+   ],
+   "static_cells": {},
+   "all_off_equal_orig": true,
+   "forced_diff": 0,
+   "decl_only_equal_orig": true
+  }
+ ]
+}

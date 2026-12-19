@@ -1,0 +1,350 @@
+{
+ "_comment": "Text and the few table facts that groups_272.json does not carry. Read by gen_groups_cs.py. 'ko' overrides replace the Korean name/change of groups_272.json (used for the groups whose json text is a placeholder or says 'currently off'). 'en' gives the English UI text for every group. 'cells_override' fills a placeholder group with real cells (MID = the installed A1 long-shot piece, patch.i.3E000). 'inseparable_notes' is attached to every group listed in the json 'inseparable' entry with that id. ROLE is a plain check group (v6): on = new method (3A400=1, 3A404=1), off = both 0. 3B000 (the old H table) stays 0 in every state; no option can switch it on.",
+ "ko": {
+  "FT": {
+   "name": "공 받기 (퍼스트 터치)",
+   "change": "경기에서 보이는 변화: 빠른 패스를 받을 때 퍼스트 터치가 나쁜 선수는 공이 발에서 멀리 튕기고, 좋은 선수는 공이 발에 붙습니다.\n언제 작동: 선수가 공을 받는 순간.\n능력치: 퍼스트 터치(12가 기준, 높을수록 안정). 패스가 빠를수록 받기 어렵습니다.\n측정: 퍼스트 터치 20과 10인 팀의 공 잃은 횟수 차이는 이번 측정(96경기)에서 오차 안이라 확인하지 못했습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "VIS": {
+   "name": "패스 시야",
+   "change": "경기에서 보이는 변화: 시야가 좋은 선수는 더 먼 곳의 패스 선택지까지 보고, 판단력에 따라 패스의 가치를 다르게 매깁니다.\n언제 작동: 공을 가진 선수가 패스할 곳을 고를 때.\n능력치: 시야(높을수록 더 멀리 봄), 판단력.\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "PM": {
+   "name": "패스 마스터 선수",
+   "change": "경기에서 보이는 변화: 시야·패스·테크닉·판단력·예측력이 모두 아주 높은 소수의 선수가 좋은 패스를 더 잘 찾고, 공을 받을 때 몸을 잘 돌리고, 압박에서 빠져나옵니다. 패스 실수도 줄어듭니다.\n언제 작동: 그런 선수가 공을 받거나 패스를 고를 때. 평균 선수는 원래 엔진과 같습니다.\n능력치: 시야·패스·테크닉·판단력·예측력이 모두 높아야 합니다.\n측정: 시야·패스·테크닉 20과 10인 팀의 기대 득점(xG) 차이가 경기당 +0.44(원래)에서 +0.29(이 묶음)로 나왔지만 오차(±0.28) 안이라 확인하지 못했습니다(96경기).\n끄면: 원래 엔진과 같아집니다. 27번 패스 마스터의 동료 반응 묶음과 28번 패스 마스터의 위험 지역 패스 묶음도 함께 멈춥니다."
+  },
+  "SHOT": {
+   "name": "슈팅 정확도",
+   "change": "경기에서 보이는 변화: 골 결정력과 침착성이 높은 선수의 슛이 골대 구석으로 더 정확히 갑니다. 원래 엔진이 정중앙으로 차던 슛을 구석 쪽으로 바로잡습니다.\n언제 작동: 주로 페널티 박스 안에서 슛을 찰 때(직접 프리킥·페널티킥 제외).\n능력치: 골 결정력, 침착성.\n측정: 결정력·침착성 20과 10인 팀의 골 전환율 차이가 +1.8%p에서 +4.7%p로 나왔지만 오차 안이라 확인하지 못했습니다(96경기).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "GK": {
+   "name": "골키퍼 빠른 배급",
+   "change": "경기에서 보이는 변화: 골키퍼가 손으로 던지거나 발로 찰 때 사이드 발리와 빠른 배급 방식을 씁니다.\n언제 작동: 골키퍼가 공을 잡은 뒤 배급할 때.\n능력치: 없음(배급 방식 자체가 바뀝니다).\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "PK": {
+   "name": "페널티킥",
+   "change": "경기에서 보이는 변화: 페널티킥의 공 속도·조준·오차가 키커의 페널티킥 능력치를 따릅니다.\n언제 작동: 페널티킥을 찰 때.\n능력치: 페널티킥.\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "XK": {
+   "name": "크로스 구질 선택",
+   "change": "경기에서 보이는 변화: 크로스가 좋은 선수는 날카로운 구질의 크로스를 더 자주 차고, 크로스 실행 정확도도 능력치를 따릅니다.\n언제 작동: 크로스를 올릴 때.\n능력치: 크로스.\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "XR": {
+   "name": "크로스 정확도·속도",
+   "change": "경기에서 보이는 변화: 크로스 능력치가 높을수록 크로스가 더 정확하고 빠릅니다. 능력치 12~20 구간에서 부드럽게 변합니다.\n언제 작동: 크로스를 올릴 때.\n능력치: 크로스.\n측정: 크로스 20과 10인 팀의 크로스 성공률 차이는 오차 안이라 확인하지 못했습니다(96경기).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "FL": {
+   "name": "플레어·감아차기",
+   "change": "경기에서 보이는 변화: 플레어·테크닉이 높은 선수만 바깥발 킥과 감아차기가 조금 늘어납니다. 평균 선수와 짧은 패스는 거의 원래와 같습니다.\n언제 작동: 킥을 찰 때.\n능력치: 플레어, 테크닉.\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "FOOT": {
+   "name": "약발 처리",
+   "change": "경기에서 보이는 변화: 선수가 주발을 더 선호하고, 약발 상황이면 주발로 처리할 길을 고릅니다. 약발 능력치 차이가 더 드러납니다.\n언제 작동: 공을 차거나 처리하는데 약발이 걸리는 상황일 때.\n능력치: 왼발·오른발(약발 쪽 능력치).\n측정: 약한 발 100과 50인 팀의 유효 슈팅 비율 차이는 오차 안이라 확인하지 못했습니다(96경기).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "REACT": {
+   "name": "수비 반응 속도",
+   "change": "경기에서 보이는 변화: 킥이나 바운스 같은 공의 움직임에 필드 선수가 더 빨리 반응합니다. 예측력·판단력·집중력이 높을수록 더 빠릅니다.\n언제 작동: 공이 차이거나 튀는 순간, 모든 필드 선수.\n능력치: 예측력, 판단력, 집중력.\n측정: 세 능력치 20과 10인 팀의 허용 기대 실점(xG) 차이가 경기당 -0.40(원래)에서 -1.03(이 묶음)으로 커졌습니다(96경기, 확인됨).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "JKY": {
+   "name": "수비 압박 붙기",
+   "change": "경기에서 보이는 변화: 수비수가 공 가진 선수에게 붙을 때 마킹·집중력에 따라 붙는 정도가 달라집니다. 평균 선수는 원래 엔진과 같습니다.\n언제 작동: 수비수가 공 가진 선수를 압박하러 붙을 때.\n능력치: 마킹, 집중력.\n측정: 마킹 20과 10인 팀의 허용 기대 실점(xG) 차이는 오차 안이라 확인하지 못했습니다(96경기).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "DUEL": {
+   "name": "1대1 태클",
+   "change": "경기에서 보이는 변화: 태클이 좋은 수비수일수록 태클이 닿는 범위와 속도, 성공률이 올라가 공을 더 잘 따냅니다.\n언제 작동: 수비수가 태클을 시도할 때.\n능력치: 태클.\n측정: 태클 20과 10인 팀의 태클 성공률 차이는 오차 안이라 확인하지 못했습니다(96경기).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "PHY": {
+   "name": "속력·가속·점프 반영",
+   "change": "경기에서 보이는 변화: 속력·가속력 차이가 경기에서 더 크게 드러나고, 점프 높이에 힘·민첩성이 섞이며, 수비할 때 예측력·집중력이 더 반영됩니다.\n언제 작동: 경기 내내.\n능력치: 주력·가속력·점프력·힘·민첩성·예측력·집중력.\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "CAP": {
+   "name": "체력 바닥 때 느려짐",
+   "change": "경기에서 보이는 변화: 체력이 바닥난 선수는 롤에 맞는 위치와 속도를 유지하지 못하고 느려집니다.\n언제 작동: 체력이 크게 떨어졌을 때.\n능력치: 경기 중 체력(컨디션).\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "B1": {
+   "name": "베컴형 얼리 크로스",
+   "change": "경기에서 보이는 변화: 크로스·테크닉·패스·시야가 높은 측면 미드필더는 깊은 측면에서도 일찍 크로스를 올립니다. 크로스 오차가 절반으로 줄고 공격 때 공 높이에 상한이 생깁니다.\n언제 작동: 그런 측면 미드필더가 측면 깊은 곳에서 공을 가졌을 때.\n능력치: 크로스·테크닉·패스·시야.\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "ROLE": {
+   "name": "역할별 서는 위치",
+   "change": "경기에서 보이는 변화: 롤·듀티에 따라 선수가 서는 기준 위치(높이·폭)가 달라지고, 공 받으러 가는 움직임과 마킹도 따라갑니다. 가짜 9번은 패스 뒤 12초 동안 내려가 있던 기준점이 풀려 다시 앞으로 올라갈 수 있습니다.\n언제 작동: 경기 내내.\n능력치: 없음(전술의 롤·듀티).\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "MID": {
+   "name": "미드필더 중거리 자제",
+   "change": "경기에서 보이는 변화: 박스 밖 슛을 고른 장면에서 앞이 비어 있으면 슛 대신 공을 몰고 갑니다. 중앙 미드필더와 윙백은 슛길에 상대가 많을수록 슛 대신 패스·크로스·드리블을 다시 고릅니다. 윙어·스트라이커·풀백·센터백은 그대로입니다.\n언제 작동: 박스 밖에서 슛을 고르려 할 때. 33번 먼 거리 슈팅 덜 고르기 묶음도 같은 종류의 장면을 다룹니다.\n능력치: 없음(상황 판단).\n측정: 따로 잰 수치는 없습니다. 박스 밖 슈팅이 줄어듭니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "RB1": {
+   "name": "빈자리 침투",
+   "change": "경기에서 보이는 변화: 스트라이커가 내려와서 비운 자리를 2선(공격형 미드필더·윙) 선수가 침투 목표로 더 자주 고릅니다.\n언제 작동: 스트라이커가 내려와 앞이 비었을 때.\n능력치: 오프더볼, 예측력(높을수록 더 잘 씁니다).\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "TFAM": {
+   "name": "전술 이해도 부담 완화",
+   "change": "경기에서 보이는 변화: 전술 이해도가 낮아도 퍼스트 터치·테크닉·침착성·태클 같은 기술은 깎이지 않습니다. 팀워크·판단력이 좋은 선수는 정신 쪽도 덜 흔들립니다. 이해도가 높을 때의 보너스는 그대로입니다.\n언제 작동: 전술 이해도가 낮은 선수가 뛸 때.\n능력치: 팀워크, 판단력(그리고 전술 이해도).\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "CARD": {
+   "name": "카드 수",
+   "change": "경기에서 보이는 변화: 심판이 몸싸움에 너그러워져 파울당 카드가 줄어듭니다. 옐로·레드 모두 약 0.63배이고 파울 수는 그대로입니다.\n언제 작동: 파울이 선언된 뒤 카드를 줄지 정할 때, 모든 경기.\n능력치: 없음(리그 전체 심판 기준).\n측정: 경기당 카드(경고+퇴장)가 원래 3.07장에서 2.03장으로 줄었습니다(380경기). 35번 공 없는 몸싸움 파울 없애기 묶음과 함께 쓰는 기본 설정에서 옐로는 팀당 약 0.49장입니다. 이 묶음을 끄면 약 0.86장으로 이전 시험판(r4)과 비슷해집니다(35번 공 없는 몸싸움 파울 없애기 묶음이 공 없는 파울을 없애므로 남은 파울에 원래 카드 확률이 적용됩니다).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "CROWD": {
+   "name": "홈 관중 효과",
+   "change": "경기에서 보이는 변화: 홈 팬 효과를 홈·원정 두 팀 평균으로 바로잡고 세기를 0.85배로 줄여 실제 EPL의 홈 이점에 맞춥니다. 결정력·중거리·헤딩·침착성에는 관중 효과를 주지 않습니다.\n언제 작동: 홈 경기 내내(다음 경기부터 적용).\n능력치: 없음(리그 전체 관중 기준).\n측정: 홈팀이 원정팀보다 경기당 넣는 골이 원래 -0.04골에서 +0.41골로 바뀌었습니다(380경기).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "AERC": {
+   "name": "수비수 공중볼 받아내기",
+   "change": "경기에서 보이는 변화: 가까이 상대가 없으면 수비수가 높은 공을 머리로 걷어내지 않고 가슴 높이까지 기다려 받아 이어갑니다.\n언제 작동: 자기 박스 밖에서만(골키퍼 제외). 상대가 멀수록 더 그렇게 하고, 압박이 있으면 원래 엔진 그대로입니다.\n능력치: 없음(상황 판단).\n측정: 따로 잰 수치는 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "PKN": {
+   "name": "파넨카 막기",
+   "change": "경기에서 보이는 변화: 엔진이 가운데로 살짝 띄워 차는 페널티킥(파넨카)은 거의 들어가지 않아서(강제 시험 3.9%) 이 방식을 고르지 않게 막습니다. 다른 페널티 방식은 그대로입니다.\n언제 작동: 페널티킥 방식을 고를 때.\n능력치: 없음(능력치와 무관).\n측정: 페널티가 경기당 약 0.1개뿐이라 경기 결과로는 잴 수 없습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "GKB": {
+   "name": "골키퍼 선방·쳐내기",
+   "change": "경기에서 보이는 변화: 쳐낸 공이 가운데로 튀지 않고 옆으로 빠지고, 잡을지 쳐낼지의 선택, 가까운 슛과 먼 슛에 대한 선방 곡선, 골문 틀 밖으로 나가는 슛 처리를 키퍼 능력치에 따라 바꿉니다.\n언제 작동: 골키퍼가 슛을 막을 때. 경기 중에도 바로 바뀝니다.\n능력치: 키퍼 반사신경, 민첩성.\n측정: 경기당 코너킥이 꺼짐 14.3개에서 켜짐 12.6개로 줄었습니다(100경기).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "DRB": {
+   "name": "드리블 마스터 (메시급)",
+   "change": "경기에서 보이는 변화: 드리블·테크닉·플레어·민첩성의 합이 370 이상인 선수만 페인트와 돌파(1대1 드리블) 시도가 늘고 성공도 쉬워집니다. 합이 370 아래인 선수는 원래 엔진과 같습니다. 제친 뒤 수비수가 잠깐 속는 동작은 원래 엔진과 같고 더 붙잡아 두지 않습니다.\n언제 작동: 그런 선수가 1대1 드리블(돌파)을 할 때. 다음 경기부터 적용됩니다.\n능력치: 드리블·테크닉·플레어·민첩성(합 370 이상).\n측정: 최상위 드리블러 돌파 성공률 62.8%, 일반 선수 50.2%(100경기). 제친 뒤 수비수가 느려지는 시간 2.01초로 원래 엔진 수준(원래 엔진 2.06초). 돌파 시도 3.59 -> 5.34회(20경기).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "PMB": {
+   "name": "패스 마스터의 동료 반응",
+   "change": "경기에서 보이는 변화: 패스 마스터가 찬 패스를 받는 동료가 더 빨리 반응하고 퍼스트 터치가 평균으로 보정됩니다. 그가 공을 잡고 있는 동안 동료 공격수를 자기 자리에 묶던 힘도 풀립니다. 동료가 침투를 더 하게 만들지는 않습니다.\n언제 작동: 패스 마스터(시야·패스·테크닉·판단력·예측력이 모두 아주 높은 선수)가 공을 찰 때.\n능력치: 패스 마스터 판정에 쓰는 다섯 능력치. 패스 마스터가 아닌 선수의 공에는 효과가 없습니다.\n측정: 패스 마스터 팀의 기대 득점(xG)이 꺼짐 1.56에서 켜짐 1.54로 오차 안이라 효과를 확인하지 못했습니다(152경기).\n끄면: 원래 엔진과 같아집니다. 3번 패스 마스터 선수 묶음을 끄면 이 묶음도 멈춥니다."
+  },
+  "KP": {
+   "name": "패스 마스터의 위험 지역 패스",
+   "change": "경기에서 보이는 변화: 패스 마스터가 패스를 고를 때 위험한 곳으로 가는 패스(마지막 3분의 1, 박스 안, 반대편 전환, 길게 앞으로 찔러 주는 패스)의 값을 더 높게 칩니다. 받는 동료가 상대보다 먼저 공에 닿을 수 있는 패스만 해당합니다.\n언제 작동: 패스 마스터가 패스할 곳을 고를 때.\n능력치: 패스 마스터 판정에 쓰는 다섯 능력치. 패스 마스터가 아닌 선수는 원래와 같습니다.\n측정: 패스 마스터의 키패스가 경기당 꺼짐 2.22개에서 켜짐 2.33개로 늘었지만 오차 안이라 확인하지 못했습니다(152경기).\n끄면: 원래 엔진과 같아집니다. 3번 패스 마스터 선수 묶음을 끄면 이 묶음도 멈춥니다."
+  },
+  "AIR": {
+   "name": "공중볼 경합 파울 제거",
+   "change": "경기에서 보이는 변화: 헤딩 경합에서 팔·몸싸움 파울이 불리지 않습니다. 선수끼리 부딪히는 접촉은 그대로 일어납니다.\n언제 작동: 공을 노리는 높이가 약 1m 이상인 선수가 낀 공중볼 경합.\n능력치: 없음.\n측정: 파울 -15%(10.85 -> 9.17), 경고 -20%(2.05 -> 1.64), 헤딩·걷어내기 횟수는 그대로, 골은 경기당 2.61 -> 2.58(리그 190경기).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "O8": {
+   "name": "박스 앞 열린 공간 몰고 가기",
+   "change": "경기에서 보이는 변화: 공격 지역에서 앞이 열려 있으면 박스 안으로 공을 몰고 들어가는 선택을 더 자주 합니다.\n언제 작동: 공격 3분의 1 지역에서 앞쪽에 상대가 없을 때. 상대가 3.5m 안에 있으면 꺼지고, 박스 깊숙한 곳에서는 점점 약해집니다.\n능력치: 드리블링·판단력·민첩성(몰고 갈지 판단), 속력·가속력(달리는 정도). 능력이 높을수록 더 자주 들어갑니다.\n측정: 박스로 몰고 들어간 횟수가 경기당 3.5 -> 5.2회(리그 60경기). 참고: 34번 열린 공간 드리블 묶음과 일부 겹칩니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "OTB": {
+   "name": "오프더볼 침투",
+   "change": "경기에서 보이는 변화: 오프더볼이 뛰어난 공격수가 수비수 등 뒤로 빠져 들어가면 수비수가 한 박자 늦게 반응합니다. 수비수를 더 빠르게 만드는 일은 없습니다.\n언제 작동: 공격수가 수비수 시야 뒤쪽(등 뒤 90~150도), 10m 안에 있을 때.\n능력치: 공격수 오프더볼이 높을수록, 특히 85 이상이면 커집니다. 수비수 포지셔닝이 높으면 거의 통하지 않습니다.\n측정: 오프더볼 95 공격수는 포지셔닝 75 수비수를 상대로도 반응 지연이 이 수정 전의 약 1.6배로 커졌고, 홀란의 경기당 슈팅은 수정 전 2.9회에서 3.6회로 늘었습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "DOWN": {
+   "name": "누워 있기 단축",
+   "change": "경기에서 보이는 변화: 몸싸움 뒤 쓰러진 선수가 바로 일어납니다. 파울 판정은 그대로입니다.\n언제 작동: 접촉 뒤 선수가 쓰러졌을 때.\n능력치: 없음.\n측정: 경기당 누워 있는 시간이 약 23초에서 5초로 줄었습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "LSF": {
+   "name": "먼 거리 슈팅 덜 고르기",
+   "change": "경기에서 보이는 변화: 가망 없는 먼 거리 슛을 덜 고르고 드리블이나 패스로 이어갑니다. 슛을 차는 동작과 정확도는 그대로입니다.\n언제 작동: 골대에서 약 13m 밖에서 슛을 고르려 할 때. 거리, 각도, 압박, 슈팅 길을 막은 수비수 수를 봅니다.\n능력치: 중거리 슛·테크닉·침착성이 높으면 덜 줄어듭니다.\n측정: 박스 밖 슈팅 약 23% 감소(11.5 -> 8.9회), 골 수는 그대로, 박스 밖 슈팅 성공률 3.4% -> 4.6%(리그 180경기).\n끄면: 원래 엔진과 같아집니다."
+  },
+  "CTR5": {
+   "name": "열린 공간 드리블",
+   "change": "경기에서 보이는 변화: 앞이 열려 있으면 공을 툭툭 치지 않고 길게 밀고 달립니다(터치 약 1.4m -> 3m). 드리블과 패스 중 무엇을 고를지는 그대로입니다.\n언제 작동: 공을 가진 선수가 드리블을 고른 뒤 앞길이 열려 있을 때.\n능력치: 속력·가속력·드리블링·민첩성이 클수록 커집니다.\n측정: 짧게 툭툭 치며 머뭇거리는 장면이 15.6% -> 6.7%로 줄었습니다.\n끄면: 원래 엔진과 같아집니다."
+  },
+  "OFK": {
+   "name": "공 없는 몸싸움 파울 없애기",
+   "change": "경기에서 보이는 변화: 공에서 4m 넘게 떨어진 선수를 밀거나 다리를 거는 동작이 나오지 않습니다(파울 기록만 지우는 것이 아니라 동작 자체를 막습니다).\n언제 작동: 수비수가 몸으로 부딪혀 막으려는 판단을 할 때, 부딪힐 상대가 공에서 4m보다 멀리 있을 때. 공 근처의 몸싸움과 공을 노린 태클은 그대로입니다.\n능력치: 없음.\n측정: 실험실 리그 120경기, 팀당 경기 평균: 공 없는 파울 1.50 -> 0.02, 전체 파울 4.42 -> 3.23, 옐로 0.82 -> 0.49(21번 카드 수 묶음을 켠 기본 설정), 골과 xG는 변화 없음, 공을 노린 태클 +8%.\n끄면: 원래 엔진과 같아집니다."
+  }
+ },
+ "en": {
+  "FT": {
+   "name": "Receiving the ball (first touch)",
+   "change": "What you see: Players with a poor first touch let fast passes bounce away from their feet; good ones keep the ball close.\nWhen: The moment a player receives the ball.\nAttributes: First Touch (12 is neutral); faster passes are harder to control.\nMeasured: The possessions-lost gap between First Touch 20 and 10 teams was inside the measurement error (96 matches), so it is not confirmed.\nOff: Back to the original engine."
+  },
+  "VIS": {
+   "name": "Passing vision",
+   "change": "What you see: Players with good vision see more distant passing options and value passes differently by their Decisions.\nWhen: When the ball carrier picks a pass.\nAttributes: Vision (higher = sees farther), Decisions.\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "PM": {
+   "name": "Pass-master players",
+   "change": "What you see: The few players with very high Vision, Passing, Technique, Decisions and Anticipation find good passes more often, turn better when receiving and escape pressure. Their pass errors shrink.\nWhen: When such a player receives the ball or picks a pass. Average players are unchanged.\nAttributes: All five attributes must be high.\nMeasured: xG gap between Vision/Passing/Technique 20 and 10 teams: +0.44 per match (original) vs +0.29 (this group), inside the error (+/-0.28), so not confirmed (96 matches).\nOff: Original engine. #27 Pass-master teammate reaction and #28 Pass-master danger-zone passes stop with it."
+  },
+  "SHOT": {
+   "name": "Shooting accuracy",
+   "change": "What you see: Shots by players with high Finishing and Composure go to the corners more precisely; the original engine tended to hit the dead centre.\nWhen: Mainly shots taken inside the penalty box (not direct free kicks or penalties).\nAttributes: Finishing, Composure.\nMeasured: Goal-conversion gap between Finishing/Composure 20 and 10 teams: +1.8 pts to +4.7 pts, inside the error, so not confirmed (96 matches).\nOff: Back to the original engine."
+  },
+  "GK": {
+   "name": "Goalkeeper quick distribution",
+   "change": "What you see: The keeper uses side volleys and quick throws or kicks when distributing.\nWhen: When the keeper distributes after holding the ball.\nAttributes: None (the distribution style itself changes).\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "PK": {
+   "name": "Penalty kicks",
+   "change": "What you see: Penalty speed, aim and error follow the taker's Penalty Taking.\nWhen: On penalty kicks.\nAttributes: Penalty Taking.\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "XK": {
+   "name": "Cross delivery choice",
+   "change": "What you see: Good crossers hit sharper deliveries more often and their execution accuracy follows the attribute.\nWhen: When crossing.\nAttributes: Crossing.\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "XR": {
+   "name": "Cross accuracy and speed",
+   "change": "What you see: The higher the Crossing, the more accurate and faster the cross. Changes smoothly over Crossing 12-20.\nWhen: When crossing.\nAttributes: Crossing.\nMeasured: The cross-success gap between Crossing 20 and 10 teams was inside the error, so not confirmed (96 matches).\nOff: Back to the original engine."
+  },
+  "FL": {
+   "name": "Flair and curled kicks",
+   "change": "What you see: Only players with high Flair and Technique use the outside of the boot and curl the ball a little more. Average players and short passes are almost unchanged.\nWhen: When kicking.\nAttributes: Flair, Technique.\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "FOOT": {
+   "name": "Weak-foot handling",
+   "change": "What you see: Players prefer their strong foot more and pick options that let them use it; weak-foot differences show more.\nWhen: When kicking or playing the ball in a situation where the weak foot is involved.\nAttributes: Left foot / right foot (the weaker side).\nMeasured: The shots-on-target gap between weak foot 100 and 50 teams was inside the error, so not confirmed (96 matches).\nOff: Back to the original engine."
+  },
+  "REACT": {
+   "name": "Defensive reaction speed",
+   "change": "What you see: Field players react faster to kicks and bounces; the higher Anticipation, Decisions and Concentration, the faster.\nWhen: Whenever the ball is kicked or bounces, for every outfield player.\nAttributes: Anticipation, Decisions, Concentration.\nMeasured: xG conceded gap between teams with these attributes at 20 and 10: -0.40 per match (original) -> -1.03 (this group), confirmed (96 matches).\nOff: Back to the original engine."
+  },
+  "JKY": {
+   "name": "Defender close-down",
+   "change": "What you see: How closely a defender closes down the ball carrier depends on Marking and Concentration. Average players are unchanged.\nWhen: When a defender closes down the ball carrier.\nAttributes: Marking, Concentration.\nMeasured: The xG-conceded gap between Marking 20 and 10 teams was inside the error, so not confirmed (96 matches).\nOff: Back to the original engine."
+  },
+  "DUEL": {
+   "name": "One-on-one tackles",
+   "change": "What you see: Better tacklers reach farther, tackle faster and win the ball more often.\nWhen: When a defender attempts a tackle.\nAttributes: Tackling.\nMeasured: The tackle-success gap between Tackling 20 and 10 teams was inside the error, so not confirmed (96 matches).\nOff: Back to the original engine."
+  },
+  "PHY": {
+   "name": "Pace, acceleration and jump",
+   "change": "What you see: Pace and acceleration differences show more, jump height blends in Strength and Agility, and Anticipation/Concentration count more when defending.\nWhen: Throughout the match.\nAttributes: Pace, Acceleration, Jumping, Strength, Agility, Anticipation, Concentration.\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "CAP": {
+   "name": "Slowing down when exhausted",
+   "change": "What you see: Exhausted players cannot hold their role position and speed and slow down.\nWhen: When stamina is very low.\nAttributes: Stamina during the match.\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "B1": {
+   "name": "Beckham-type early cross",
+   "change": "What you see: Wide midfielders with high Crossing, Technique, Passing and Vision cross early from deep wide positions; cross error is halved and the cross height is capped in attack.\nWhen: When such a wide midfielder has the ball deep on the flank.\nAttributes: Crossing, Technique, Passing, Vision.\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "ROLE": {
+   "name": "Role positions",
+   "change": "What you see: Role and duty decide where players stand (height and width); receiving runs and marking follow. A false nine's dropped anchor is released 12 s after a pass so he can step up again.\nWhen: Throughout the match.\nAttributes: None (tactical role and duty).\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "MID": {
+   "name": "Midfielders hold back long shots",
+   "change": "What you see: When a shot from outside the box is chosen and the space ahead is empty, the player carries instead. Central midfielders and wing-backs re-pick a pass, cross or dribble when many opponents block the shot. Wingers, strikers, full-backs and centre-backs are unchanged.\nWhen: When picking a shot from outside the box. #33 Fewer hopeless long shots handles the same kind of scene.\nAttributes: None (situational).\nMeasured: No separate number; shots from outside the box go down.\nOff: Back to the original engine."
+  },
+  "RB1": {
+   "name": "Runs into vacated space",
+   "change": "What you see: Second-line players (attacking midfielders, wingers) pick the space a dropping striker left behind as a running target more often.\nWhen: When the striker drops deep and leaves space ahead.\nAttributes: Off the Ball, Anticipation.\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "TFAM": {
+   "name": "Tactical familiarity relief",
+   "change": "What you see: Low tactical familiarity no longer cuts technical skills (First Touch, Technique, Composure, Tackling). Players with good Teamwork and Decisions are also less shaken mentally. The bonus at high familiarity is unchanged.\nWhen: When a player with low tactical familiarity plays.\nAttributes: Teamwork, Decisions (and tactical familiarity).\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "CARD": {
+   "name": "Number of cards",
+   "change": "What you see: Referees are more lenient on physical play, so fewer cards per foul: about 0.63x for yellows and reds; the number of fouls is unchanged.\nWhen: Whenever a foul is called, in every match.\nAttributes: None (league-wide referee setting).\nMeasured: Cards (yellow + red) per match: 3.07 originally -> 2.03 (380 matches). In the default setting together with group #35 No off-ball body fouls, yellow cards are about 0.49 per team per match. With this group off it is about 0.86, similar to the previous test build (r4), because group #35 No off-ball body fouls removes the off-ball fouls so the original card chance applies to the remaining fouls.\nOff: Back to the original engine."
+  },
+  "CROWD": {
+   "name": "Home crowd effect",
+   "change": "What you see: The home-crowd effect is averaged over both teams and scaled to 0.85x to match real EPL home advantage; Finishing, Long Shots, Heading and Composure get no crowd bonus.\nWhen: Throughout home matches (applies from the next match).\nAttributes: None (league-wide setting).\nMeasured: Home goals minus away goals per match: -0.04 originally -> +0.41 (380 matches).\nOff: Back to the original engine."
+  },
+  "AERC": {
+   "name": "Defenders settle high balls",
+   "change": "What you see: With no opponent nearby, a defender waits for a high ball to drop to chest height and controls it instead of heading it away.\nWhen: Only outside his own box (not goalkeepers). The farther the opponent, the more often; under pressure it is the original behaviour.\nAttributes: None (situational).\nMeasured: No separate number.\nOff: Back to the original engine."
+  },
+  "PKN": {
+   "name": "No Panenka penalties",
+   "change": "What you see: The engine almost never scores with the chipped-centre Panenka (3.9% in a forced test), so it is no longer chosen. Other penalty styles are unchanged.\nWhen: When the penalty style is picked.\nAttributes: None.\nMeasured: Not measurable in match results (about 0.1 penalties per match).\nOff: Back to the original engine."
+  },
+  "GKB": {
+   "name": "Goalkeeper saves and parries",
+   "change": "What you see: Parried balls go to the side instead of back into the middle; the catch-or-parry choice, the save curves for near and far shots and shots going wide are tuned by keeper attributes.\nWhen: When the keeper stops a shot. Takes effect immediately, even mid-match.\nAttributes: Goalkeeper Reflexes, Agility.\nMeasured: Corners per match: 14.3 off -> 12.6 on (100 matches).\nOff: Back to the original engine."
+  },
+  "DRB": {
+   "name": "Dribble master (Messi-level)",
+   "change": "What you see: Only players whose Dribbling + Technique + Flair + Agility total 370 or more try feints and take-ons more often and succeed more easily. Others are unchanged. A beaten defender's 'fooled' reaction is the original engine's; he is not held longer.\nWhen: When such a player goes for a one-on-one dribble. Applies from the next match.\nAttributes: Dribbling, Technique, Flair, Agility (sum 370+).\nMeasured: Take-on success: top dribblers 62.8%, others 50.2% (100 matches). A beaten defender stays slow 2.01 s, as in the original engine (2.06 s). Attempts 3.59 -> 5.34 (20 matches).\nOff: Back to the original engine."
+  },
+  "PMB": {
+   "name": "Pass-master teammate reaction",
+   "change": "What you see: Teammates receiving a pass from a pass master react faster and their first touch is corrected to average; forwards are also released from their anchor while he holds the ball. Teammates do not make extra runs.\nWhen: When a pass master (very high Vision, Passing, Technique, Decisions and Anticipation) kicks the ball.\nAttributes: The five pass-master attributes. No effect on other players' passes.\nMeasured: Pass-master team xG: 1.56 off -> 1.54 on, inside the error, so not confirmed (152 matches).\nOff: Original engine. Switching #3 Pass-master players off stops this one too."
+  },
+  "KP": {
+   "name": "Pass-master danger-zone passes",
+   "change": "What you see: When a pass master picks a pass, passes into dangerous areas (final third, box, switches, long forward passes) are valued higher; only passes the receiver can reach before the opponent count.\nWhen: When a pass master chooses where to pass.\nAttributes: The five pass-master attributes. Other players are unchanged.\nMeasured: Pass-master key passes per match: 2.22 off -> 2.33 on, inside the error, so not confirmed (152 matches).\nOff: Original engine. Switching #3 Pass-master players off stops this one too."
+  },
+  "AIR": {
+   "name": "No aerial-duel fouls",
+   "change": "What you see: No arm or body fouls are called in aerial duels. The contact itself still happens.\nWhen: Aerial duels where a player is going for a ball about 1 m or higher.\nAttributes: None.\nMeasured: Fouls -15% (10.85 -> 9.17), cards -20% (2.05 -> 1.64), headers and clearances unchanged, goals 2.61 -> 2.58 per match (190 league matches).\nOff: Back to the original engine."
+  },
+  "O8": {
+   "name": "Open-lane box carry",
+   "change": "What you see: In the attacking area, when the lane ahead is open, the ball carrier drives into the box more often.\nWhen: In the attacking third with no opponent ahead. Switched off when an opponent is within 3.5 m; fades out deep inside the box.\nAttributes: Dribbling, Decisions, Agility (carry decision), Pace, Acceleration (running). Higher attributes drive in more often.\nMeasured: Box carry entries per match 3.5 -> 5.2 (60 league matches). Note: partly overlaps #34 Open-field carry.\nOff: Back to the original engine."
+  },
+  "OTB": {
+   "name": "Blind-side runs (Off the Ball)",
+   "change": "What you see: A striker with excellent Off the Ball who slips behind a defender makes him react a beat late. Defenders are never made faster.\nWhen: When the attacker is behind the defender's field of view (90-150 degrees behind his back) and within 10 m.\nAttributes: Bigger with the attacker's Off the Ball, especially 85+. A defender with high Positioning is hardly affected.\nMeasured: An Off the Ball 95 attacker delays even a Positioning 75 defender about 1.6x as much as before this change; Haaland shots per match 2.9 -> 3.6 (before vs after this change).\nOff: Back to the original engine."
+  },
+  "DOWN": {
+   "name": "Shorter lie-down",
+   "change": "What you see: A player who goes down after a challenge gets up straight away. Foul decisions are unchanged.\nWhen: When a player goes down after contact.\nAttributes: None.\nMeasured: Time spent lying down per match: about 23 s -> 5 s.\nOff: Back to the original engine."
+  },
+  "LSF": {
+   "name": "Fewer hopeless long shots",
+   "change": "What you see: Hopeless long shots are chosen less often; the player dribbles or passes on instead. The shooting action and accuracy are unchanged.\nWhen: When picking a shot from more than about 13 m. Looks at distance, angle, pressure and the number of defenders blocking the shot.\nAttributes: High Long Shots, Technique and Composure reduce the cut.\nMeasured: Shots from outside the box about -23% (11.5 -> 8.9), goals unchanged, conversion of those shots 3.4% -> 4.6% (180 league matches).\nOff: Back to the original engine."
+  },
+  "CTR5": {
+   "name": "Open-field carry",
+   "change": "What you see: With the lane open, the carrier pushes the ball far ahead and runs instead of dawdling (touch about 1.4 m -> 3 m). The choice between dribbling and passing is unchanged.\nWhen: After the ball carrier has chosen to dribble and the lane ahead is open.\nAttributes: Bigger with Pace, Acceleration, Dribbling and Agility.\nMeasured: Short dawdling touches 15.6% -> 6.7%.\nOff: Back to the original engine."
+  },
+  "OFK": {
+   "name": "No off-ball body fouls",
+   "change": "What you see: Players are no longer pushed or tripped when they are more than 4 m from the ball (the action itself is prevented, not only the foul record).\nWhen: When a defender decides to stop an opponent with body contact and the opponent is farther than 4 m from the ball. Contact near the ball and tackles aimed at the ball are unchanged.\nAttributes: None.\nMeasured: Offline test bench, 120 league matches, per team per match: off-ball fouls 1.50 -> 0.02, all fouls 4.42 -> 3.23, yellow cards 0.82 -> 0.49 (default setting with group #21 Number of cards on), goals and xG unchanged, tackles aimed at the ball +8%.\nOff: Back to the original engine."
+  }
+ },
+ "cells_override": {
+  "MID": {
+   "default_on": true,
+   "placeholder": false,
+   "sites": [
+    "LSA_A",
+    "LSB_B",
+    "LSD_L"
+   ],
+   "off_cells": [
+    {
+     "key": "patch.i.3E000",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.3F300",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ]
+  },
+  "ROLE": {
+   "default_on": true,
+   "placeholder": false,
+   "off_cells": [
+    {
+     "key": "patch.i.3A400",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    },
+    {
+     "key": "patch.i.3A404",
+     "op": "set",
+     "value": 0,
+     "on_value": 1
+    }
+   ],
+   "sites": [
+    "HOLD_H_MAIN",
+    "HOLD_H_PUSH",
+    "KA_ANCH",
+    "H1_PULL",
+    "F9F_PASS"
+   ]
+  }
+ },
+ "inseparable_notes": {
+  "HOLD_H_PUSH": {
+   "ko": "롤 위치와 체력 한계 묶음이 같은 자리(앞으로 밀어올리는 부분)를 같이 씁니다. 체력 한계를 끄면 그 자리가 완전히 꺼집니다.",
+   "en": "Role positions and Stamina limit share the same spot (the push-forward section). Turning Stamina limit off switches that spot off completely."
+  }
+ },
+ "_ui_texts_sha256_16": "e7cc1d35b23304b5",
+ "conflict": {
+  "title_ko": "다른 모드와 겹쳐 꺼짐",
+  "title_en": "disabled: conflicts with another mod",
+  "note_ko": "다른 모드가 이 묶음이 쓰는 게임 코드 자리를 이미 바꿔 놓았습니다. 겹친 이 묶음만 꺼져 있고 켤 수 없습니다. 나머지 묶음은 정상으로 작동합니다. 자세한 내용은 BepInEx 폴더의 LogOutput.log에 있습니다.",
+  "note_en": "Another mod has already changed a place in the game code that this group uses. Only this group is off and it cannot be turned on; all other groups work normally. Details are in LogOutput.log in the BepInEx folder."
+ }
+}

@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <AssemblyName>FM27Meta</AssemblyName>
+    <RootNamespace>FM27Meta</RootNamespace>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <CopyLocalLockFileAssemblies>false</CopyLocalLockFileAssemblies>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Plugin.cs;CfgCompat.cs;Tuning.cs;PatchKit.cs;GroupLogic.cs;Groups.g.cs;SiteGroups.g.cs;StateLogic.cs;MenuState.cs;SceneNames.g.cs;UiSettings.cs;ToggleUi.cs;UitkFont.cs;UitkView.cs;ImguiView.cs" />
+  </ItemGroup>
+  <!-- Reference assemblies are NOT in this repo. Set one of:
+         dotnet build -p:FM27GameDir="<...>\Football Manager 27\Content"            (BepInEx\core and BepInEx\interop below it)
+       or set BepInExDir (the BepInEx core folder) and InteropDir (the generated IL2CPP interop assemblies folder) separately. See docs/BUILD.md. -->
+  <PropertyGroup>
+    <FM27GameDir Condition="'$(FM27GameDir)' == ''"></FM27GameDir>
+    <BepInExDir Condition="'$(BepInExDir)' == ''">$(FM27GameDir)\BepInEx\core</BepInExDir>
+    <InteropDir Condition="'$(InteropDir)' == ''">$(FM27GameDir)\BepInEx\interop</InteropDir>
+    <BepCore>$(BepInExDir)</BepCore>
+    <Interop>$(InteropDir)</Interop>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="$(BepCore)\BepInEx.Core.dll" Private="false" />
+    <Reference Include="$(BepCore)\BepInEx.Unity.IL2CPP.dll" Private="false" />
+    <Reference Include="$(BepCore)\0Harmony.dll" Private="false" />
+    <Reference Include="$(BepCore)\Il2CppInterop.Runtime.dll" Private="false" />
+    <Reference Include="$(BepCore)\Il2CppInterop.Common.dll" Private="false" />
+    <Reference Include="$(Interop)\Il2Cppmscorlib.dll" Private="false" />
+    <Reference Include="$(Interop)\FM.GamePlugin.dll" Private="false" />
+    <Reference Include="$(Interop)\SI.Interop.dll" Private="false" />
+    <Reference Include="$(Interop)\SI.Core.dll" Private="false" />
+    <!-- 1.3.0 window: IMGUI, scene list, key codes, new Input System keyboard, UI Toolkit event system (click-through block) -->
+    <Reference Include="$(Interop)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.IMGUIModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.TextRenderingModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.InputLegacyModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.UIElementsModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.TextCoreTextEngineModule.dll" Private="false" />
+    <Reference Include="$(Interop)\UnityEngine.TextCoreFontEngineModule.dll" Private="false" />
+    <Reference Include="$(Interop)\Unity.InputSystem.dll" Private="false" />
+  </ItemGroup>
+</Project>

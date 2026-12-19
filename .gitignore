@@ -1,0 +1,15 @@
+# build output
+bin/
+obj/
+out/
+*.pdb
+# game and release binaries are never part of this repo (the plugin DLL goes to the release page)
+*.dll
+# intermediate files of the port tools (big)
+*.pkl
+*.log
+__pycache__/
+*.pyc
+# work folders
+work/
+tmp/

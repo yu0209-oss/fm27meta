@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup><OutputType>Exe</OutputType><TargetFramework>net8.0</TargetFramework><Nullable>disable</Nullable><ImplicitUsings>disable</ImplicitUsings><LangVersion>latest</LangVersion><EnableDefaultCompileItems>false</EnableDefaultCompileItems><RootNamespace>FM27MetaTest</RootNamespace></PropertyGroup>
+  <ItemGroup>
+    <Compile Include="Program.cs" />
+    <Compile Include="..\src\Tuning.cs" />
+    <Compile Include="..\src\GroupLogic.cs" />
+    <Compile Include="..\src\Groups.g.cs" />
+    <Compile Include="..\src\SiteGroups.g.cs" />
+  </ItemGroup>
+</Project>

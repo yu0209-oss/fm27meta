@@ -1,0 +1,993 @@
+{
+ "owners": {
+  "P3R": [
+   "FT",
+   "PM"
+  ],
+  "P3B": [
+   "FT",
+   "PM"
+  ],
+  "P2L": [
+   "FT"
+  ],
+  "P3T": [
+   "FT",
+   "PM"
+  ],
+  "P5E": [
+   "VIS",
+   "PM",
+   "KP"
+  ],
+  "SA": [
+   "SHOT"
+  ],
+  "P18E": [
+   "FT",
+   "VIS",
+   "PM",
+   "XK",
+   "FL"
+  ],
+  "P18V": [
+   "PM",
+   "XK",
+   "FL"
+  ],
+  "P18X": [
+   "FT",
+   "VIS",
+   "PM",
+   "XK",
+   "FL"
+  ],
+  "P18B0": [
+   "XK"
+  ],
+  "P18B1": [
+   "XK"
+  ],
+  "P6D": [
+   "VIS"
+  ],
+  "RCT1": [
+   "PM",
+   "REACT",
+   "CROWD"
+  ],
+  "RCT2": [
+   "PM",
+   "REACT",
+   "CROWD"
+  ],
+  "JKY_W": [
+   "JKY",
+   "CROWD"
+  ],
+  "PK": [
+   "PK"
+  ],
+  "FW1": [
+   "FOOT"
+  ],
+  "FW2": [
+   "FOOT"
+  ],
+  "FW3": [
+   "FOOT"
+  ],
+  "FW4": [
+   "FOOT"
+  ],
+  "FW5": [
+   "FOOT"
+  ],
+  "FW6": [
+   "FOOT"
+  ],
+  "FW7": [
+   "FOOT"
+  ],
+  "FW8": [
+   "FOOT"
+  ],
+  "FW9": [
+   "FOOT"
+  ],
+  "FW10": [
+   "FOOT"
+  ],
+  "FW11_Y": [
+   "FOOT"
+  ],
+  "FW11_Z": [
+   "FOOT"
+  ],
+  "FW12": [
+   "FOOT"
+  ],
+  "GKKA": [
+   "GK",
+   "FL"
+  ],
+  "GKKB": [
+   "GK"
+  ],
+  "GKKC": [
+   "GK"
+  ],
+  "GKV": [
+   "GK"
+  ],
+  "SIM": [
+   "SHOT"
+  ],
+  "RAB": [
+   "FL"
+  ],
+  "OUTF": [
+   "FL"
+  ],
+  "XSG": [
+   "FL"
+  ],
+  "PHYPACE_FILL": [
+   "PHY"
+  ],
+  "PHYACC_FILL": [
+   "PHY"
+  ],
+  "PHYJUMP_FILL": [
+   "PHY"
+  ],
+  "PHYANT_FILL": [
+   "PHY"
+  ],
+  "PHYCONC_FILL": [
+   "PHY"
+  ],
+  "PHYPACE_4F7": [
+   "PHY"
+  ],
+  "PHYPACE_436": [
+   "PHY"
+  ],
+  "PHYACC_436": [
+   "PHY"
+  ],
+  "PHYPACE_437A": [
+   "PHY"
+  ],
+  "PHYPACE_437B": [
+   "PHY"
+  ],
+  "PHYPACE_437C": [
+   "PHY"
+  ],
+  "PHYPACE_4393": [
+   "PHY"
+  ],
+  "PHYJUMP_4437": [
+   "PHY"
+  ],
+  "PHYPACE_4437": [
+   "PHY"
+  ],
+  "PHYPACE_4438": [
+   "PHY"
+  ],
+  "PHYPACE_452A": [
+   "PHY"
+  ],
+  "PHYPACE_452B": [
+   "PHY"
+  ],
+  "FLM": [
+   "FT",
+   "VIS",
+   "FL"
+  ],
+  "FLC": [
+   "FL"
+  ],
+  "FLSEL": [
+   "FOOT"
+  ],
+  "C1_B8C_FIN": [
+   "PM"
+  ],
+  "C1_B8C_PRE": [
+   "PM"
+  ],
+  "C1_POST": [
+   "PM"
+  ],
+  "C1_B9BA": [
+   "PM"
+  ],
+  "C2_P3R_2": [
+   "PM"
+  ],
+  "C2_P3B_2": [
+   "PM"
+  ],
+  "C2_P3T_2": [
+   "PM"
+  ],
+  "C2_RX4_1": [
+   "PM"
+  ],
+  "C2_RX4_2": [
+   "PM"
+  ],
+  "C2_TURN_27": [
+   "PM"
+  ],
+  "C2_ANG1": [
+   "PM"
+  ],
+  "C2_ANG2": [
+   "PM"
+  ],
+  "C2_PACE_27": [
+   "PM"
+  ],
+  "C4_SDV": [
+   "PM"
+  ],
+  "C4_TK": [
+   "PM"
+  ],
+  "C4_FT": [
+   "PM"
+  ],
+  "C4_TA": [
+   "PM"
+  ],
+  "C4_TB": [
+   "PM"
+  ],
+  "C4_W8": [
+   "PM"
+  ],
+  "C4_DW": [
+   "PM"
+  ],
+  "C4_1T": [
+   "PM"
+  ],
+  "C5_BYPASS": [
+   "PM"
+  ],
+  "C5_P2S": [
+   "PM"
+  ],
+  "C5_TERMB": [
+   "PM"
+  ],
+  "C5_ERRB": [
+   "PM"
+  ],
+  "C5_ERRA": [
+   "PM"
+  ],
+  "C7A_TICK": [
+   "PM"
+  ],
+  "C7A_COPY": [
+   "PM"
+  ],
+  "B1_EVAL": [
+   "B1"
+  ],
+  "B1_ZONE": [
+   "B1"
+  ],
+  "B1_ERR": [
+   "B1"
+  ],
+  "B1_ANCHOR": [
+   "B1"
+  ],
+  "B1_GA": [
+   "B1"
+  ],
+  "B1_GB": [
+   "B1"
+  ],
+  "B1_GC": [
+   "B1"
+  ],
+  "B1_ZS1": [
+   "B1"
+  ],
+  "B1_ZS2": [
+   "B1"
+  ],
+  "B1_ZS3": [
+   "B1"
+  ],
+  "B1_ZS4": [
+   "B1"
+  ],
+  "B1_ZS5": [
+   "B1"
+  ],
+  "HOLD_H_MAIN": [
+   "ROLE"
+  ],
+  "HOLD_H_PUSH": [
+   "CAP",
+   "ROLE"
+  ],
+  "HOLD_H_DEF": [
+   "CAP"
+  ],
+  "HOLD_CAP_SPD1": [
+   "CAP"
+  ],
+  "HOLD_CAP_SPD2": [
+   "CAP"
+  ],
+  "DUEL_W3": [
+   "DUEL"
+  ],
+  "DUEL_S3": [
+   "DUEL"
+  ],
+  "DUEL_W2": [
+   "DUEL"
+  ],
+  "DUEL_S2": [
+   "DUEL"
+  ],
+  "DUEL_R3": [
+   "DUEL"
+  ],
+  "XRAMP_E": [
+   "XR"
+  ],
+  "XRAMP_V": [
+   "XR"
+  ],
+  "LSA_A": [
+   "MID"
+  ],
+  "LSB_B": [
+   "MID"
+  ],
+  "KA_ANCH": [
+   "PM",
+   "ROLE",
+   "PMB"
+  ],
+  "H1_PULL": [
+   "ROLE"
+  ],
+  "RB1_VAC": [
+   "RB1"
+  ],
+  "RD1_LADA": [],
+  "RD1_LADB": [],
+  "TF_ROLL": [
+   "TFAM"
+  ],
+  "CARD1": [
+   "CARD"
+  ],
+  "F9F_PASS": [
+   "ROLE"
+  ],
+  "HC_ACC": [
+   "CROWD"
+  ],
+  "HC_B1": [
+   "CROWD"
+  ],
+  "HC_B2": [
+   "CROWD"
+  ],
+  "HC_B3": [
+   "CROWD"
+  ],
+  "HC_T1": [
+   "CROWD"
+  ],
+  "HC_T2": [
+   "CROWD"
+  ],
+  "HC_G1": [
+   "CROWD"
+  ],
+  "HC_FX": [
+   "CROWD"
+  ],
+  "LSD_L": [
+   "MID"
+  ],
+  "RCH": [
+   "AERC"
+  ],
+  "PKN": [
+   "PKN"
+  ],
+  "PY1": [
+   "GKB"
+  ],
+  "PY2": [
+   "GKB"
+  ],
+  "PNC": [
+   "FT",
+   "VIS",
+   "GKB"
+  ],
+  "SHA": [
+   "GKB"
+  ],
+  "SHB": [
+   "GKB"
+  ],
+  "GK1": [
+   "GKB"
+  ],
+  "FBT": [
+   "DRB"
+  ],
+  "FEXE": [
+   "DRB"
+  ],
+  "FCODE": [
+   "DRB"
+  ],
+  "DV": [
+   "DRB",
+   "LSF"
+  ],
+  "GR": [
+   "DRB"
+  ],
+  "B8B_RX3_A": [
+   "PMB"
+  ],
+  "B8B_RX3_B": [
+   "PMB"
+  ],
+  "B8B_RX4_1A": [
+   "PM",
+   "PMB"
+  ],
+  "B8B_RX4_1B": [
+   "PM",
+   "PMB"
+  ],
+  "B8B_RX4_2A": [
+   "PM",
+   "PMB"
+  ],
+  "B8B_RX4_2B": [
+   "PM",
+   "PMB"
+  ],
+  "B8B_OTBB": [
+   "PM",
+   "PMB"
+  ],
+  "B8B_KICK": [
+   "PM",
+   "PMB"
+  ],
+  "AIR": [
+   "AIR"
+  ],
+  "CX1": [
+   "O8"
+  ],
+  "CX2": [
+   "O8"
+  ],
+  "BLE": [
+   "OTB"
+  ],
+  "DOWN": [
+   "DOWN"
+  ],
+  "CLN": [
+   "CTR5"
+  ],
+  "OFK1": [
+   "OFK"
+  ],
+  "OFK2": [
+   "OFK"
+  ],
+  "OFK3": [
+   "OFK"
+  ],
+  "OFK4": [
+   "OFK"
+  ]
+ },
+ "groups": {
+  "FT": {
+   "sites": [
+    "P3R",
+    "P3B",
+    "P2L",
+    "P3T",
+    "P18E",
+    "P18X",
+    "FLM",
+    "PNC"
+   ],
+   "skippable": false,
+   "reason": "shares site P3R with PM",
+   "why": [
+    "shares site(s) with another group: P3R(PM),P3B(PM),P3T(PM),P18E(VIS+PM+XK+FL),P18X(VIS+PM+XK+FL),FLM(VIS+FL),PNC(VIS+GKB)"
+   ]
+  },
+  "VIS": {
+   "sites": [
+    "P5E",
+    "P18E",
+    "P18X",
+    "P6D",
+    "FLM",
+    "PNC"
+   ],
+   "skippable": false,
+   "reason": "shares site P5E with PM+KP",
+   "why": [
+    "shares site(s) with another group: P5E(PM+KP),P18E(FT+PM+XK+FL),P18X(FT+PM+XK+FL),FLM(FT+FL),PNC(FT+GKB)"
+   ]
+  },
+  "PM": {
+   "sites": [
+    "P3R",
+    "P3B",
+    "P3T",
+    "P5E",
+    "P18E",
+    "P18V",
+    "P18X",
+    "RCT1",
+    "RCT2",
+    "C1_B8C_FIN",
+    "C1_B8C_PRE",
+    "C1_POST",
+    "C1_B9BA",
+    "C2_P3R_2",
+    "C2_P3B_2",
+    "C2_P3T_2",
+    "C2_RX4_1",
+    "C2_RX4_2",
+    "C2_TURN_27",
+    "C2_ANG1",
+    "C2_ANG2",
+    "C2_PACE_27",
+    "C4_SDV",
+    "C4_TK",
+    "C4_FT",
+    "C4_TA",
+    "C4_TB",
+    "C4_W8",
+    "C4_DW",
+    "C4_1T",
+    "C5_BYPASS",
+    "C5_P2S",
+    "C5_TERMB",
+    "C5_ERRB",
+    "C5_ERRA",
+    "C7A_TICK",
+    "C7A_COPY",
+    "KA_ANCH",
+    "B8B_RX4_1A",
+    "B8B_RX4_1B",
+    "B8B_RX4_2A",
+    "B8B_RX4_2B",
+    "B8B_OTBB",
+    "B8B_KICK"
+   ],
+   "skippable": false,
+   "reason": "shares site P3R with FT",
+   "why": [
+    "shares site(s) with another group: P3R(FT),P3B(FT),P3T(FT),P5E(VIS+KP),P18E(FT+VIS+XK+FL),P18V(XK+FL),P18X(FT+VIS+XK+FL),RCT1(REACT+CROWD),RCT2(REACT+CROWD),KA_ANCH(ROLE+PMB),B8B_RX4_1A(PMB),B8B_RX4_1B(PMB),B8B_RX4_2A(PMB),B8B_RX4_2B(PMB),B8B_OTBB(PMB),B8B_KICK(PMB)",
+    "game-field overlap (heuristic): C7A_TICK writes game field ['0x12f8'] read by B1_EVAL['B1']; C7A_TICK writes game field ['0x12f8'] read by B1_ZONE['B1']; C7A_TICK writes game field ['0x12f8'] read by B1_ERR['B1']"
+   ]
+  },
+  "SHOT": {
+   "sites": [
+    "SA",
+    "SIM"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "GK": {
+   "sites": [
+    "GKKA",
+    "GKKB",
+    "GKKC",
+    "GKV"
+   ],
+   "skippable": false,
+   "reason": "shares site GKKA with FL",
+   "why": [
+    "shares site(s) with another group: GKKA(FL)"
+   ]
+  },
+  "PK": {
+   "sites": [
+    "PK"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "XK": {
+   "sites": [
+    "P18E",
+    "P18V",
+    "P18X",
+    "P18B0",
+    "P18B1"
+   ],
+   "skippable": false,
+   "reason": "shares site P18E with FT+VIS+PM+FL",
+   "why": [
+    "shares site(s) with another group: P18E(FT+VIS+PM+FL),P18V(PM+FL),P18X(FT+VIS+PM+FL)"
+   ]
+  },
+  "XR": {
+   "sites": [
+    "XRAMP_E",
+    "XRAMP_V"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "FL": {
+   "sites": [
+    "P18E",
+    "P18V",
+    "P18X",
+    "GKKA",
+    "RAB",
+    "OUTF",
+    "XSG",
+    "FLM",
+    "FLC"
+   ],
+   "skippable": false,
+   "reason": "shares site P18E with FT+VIS+PM+XK",
+   "why": [
+    "shares site(s) with another group: P18E(FT+VIS+PM+XK),P18V(PM+XK),P18X(FT+VIS+PM+XK),GKKA(GK),FLM(FT+VIS)"
+   ]
+  },
+  "FOOT": {
+   "sites": [
+    "FW1",
+    "FW2",
+    "FW3",
+    "FW4",
+    "FW5",
+    "FW6",
+    "FW7",
+    "FW8",
+    "FW9",
+    "FW10",
+    "FW11_Y",
+    "FW11_Z",
+    "FW12",
+    "FLSEL"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "REACT": {
+   "sites": [
+    "RCT1",
+    "RCT2"
+   ],
+   "skippable": false,
+   "reason": "shares site RCT1 with PM+CROWD",
+   "why": [
+    "shares site(s) with another group: RCT1(PM+CROWD),RCT2(PM+CROWD)",
+    "game-field overlap (heuristic): RCT1 writes game field ['0x1e30'] read by C2_RX4_1['PM']; RCT1 writes game field ['0x1e30'] read by C2_RX4_2['PM']; RCT2 writes game field ['0x1e30'] read by C2_RX4_1['PM']"
+   ]
+  },
+  "JKY": {
+   "sites": [
+    "JKY_W"
+   ],
+   "skippable": false,
+   "reason": "shares site JKY_W with CROWD",
+   "why": [
+    "shares site(s) with another group: JKY_W(CROWD)"
+   ]
+  },
+  "DUEL": {
+   "sites": [
+    "DUEL_W3",
+    "DUEL_S3",
+    "DUEL_W2",
+    "DUEL_S2",
+    "DUEL_R3"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "PHY": {
+   "sites": [
+    "PHYPACE_FILL",
+    "PHYACC_FILL",
+    "PHYJUMP_FILL",
+    "PHYANT_FILL",
+    "PHYCONC_FILL",
+    "PHYPACE_4F7",
+    "PHYPACE_436",
+    "PHYACC_436",
+    "PHYPACE_437A",
+    "PHYPACE_437B",
+    "PHYPACE_437C",
+    "PHYPACE_4393",
+    "PHYJUMP_4437",
+    "PHYPACE_4437",
+    "PHYPACE_4438",
+    "PHYPACE_452A",
+    "PHYPACE_452B"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "CAP": {
+   "sites": [
+    "HOLD_H_PUSH",
+    "HOLD_H_DEF",
+    "HOLD_CAP_SPD1",
+    "HOLD_CAP_SPD2"
+   ],
+   "skippable": false,
+   "reason": "shares site HOLD_H_PUSH with ROLE",
+   "why": [
+    "shares site(s) with another group: HOLD_H_PUSH(ROLE)"
+   ]
+  },
+  "B1": {
+   "sites": [
+    "B1_EVAL",
+    "B1_ZONE",
+    "B1_ERR",
+    "B1_ANCHOR",
+    "B1_GA",
+    "B1_GB",
+    "B1_GC",
+    "B1_ZS1",
+    "B1_ZS2",
+    "B1_ZS3",
+    "B1_ZS4",
+    "B1_ZS5"
+   ],
+   "skippable": false,
+   "reason": "a cave of this group writes a game field that another group reads",
+   "why": [
+    "game-field overlap (heuristic): B1_ZS1 writes game field ['0x14a24'] read by HOLD_H_MAIN['ROLE']; B1_ZS1 writes game field ['0x14a14', '0x14a24'] read by HOLD_H_PUSH['CAP', 'ROLE']; B1_ZS1 writes game field ['0x14a24'] read by HOLD_H_DEF['CAP']"
+   ]
+  },
+  "ROLE": {
+   "sites": [
+    "HOLD_H_MAIN",
+    "HOLD_H_PUSH",
+    "KA_ANCH",
+    "H1_PULL",
+    "F9F_PASS"
+   ],
+   "skippable": false,
+   "reason": "shares site HOLD_H_PUSH with CAP",
+   "why": [
+    "shares site(s) with another group: HOLD_H_PUSH(CAP),KA_ANCH(PM+PMB)"
+   ]
+  },
+  "MID": {
+   "sites": [
+    "LSA_A",
+    "LSB_B",
+    "LSD_L"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "RB1": {
+   "sites": [
+    "RB1_VAC"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "TFAM": {
+   "sites": [
+    "TF_ROLL"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "CARD": {
+   "sites": [
+    "CARD1"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "CROWD": {
+   "sites": [
+    "RCT1",
+    "RCT2",
+    "JKY_W",
+    "HC_ACC",
+    "HC_B1",
+    "HC_B2",
+    "HC_B3",
+    "HC_T1",
+    "HC_T2",
+    "HC_G1",
+    "HC_FX"
+   ],
+   "skippable": false,
+   "reason": "shares site RCT1 with PM+REACT",
+   "why": [
+    "shares site(s) with another group: RCT1(PM+REACT),RCT2(PM+REACT),JKY_W(JKY)",
+    "game-field overlap (heuristic): RCT1 writes game field ['0x1e30'] read by C2_RX4_1['PM']; RCT1 writes game field ['0x1e30'] read by C2_RX4_2['PM']; RCT2 writes game field ['0x1e30'] read by C2_RX4_1['PM']"
+   ]
+  },
+  "AERC": {
+   "sites": [
+    "RCH"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "PKN": {
+   "sites": [
+    "PKN"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "GKB": {
+   "sites": [
+    "PY1",
+    "PY2",
+    "PNC",
+    "SHA",
+    "SHB",
+    "GK1"
+   ],
+   "skippable": false,
+   "reason": "shares site PNC with FT+VIS",
+   "why": [
+    "shares site(s) with another group: PNC(FT+VIS)"
+   ]
+  },
+  "DRB": {
+   "sites": [
+    "FBT",
+    "FEXE",
+    "FCODE",
+    "DV",
+    "GR"
+   ],
+   "skippable": false,
+   "reason": "shares site DV with LSF",
+   "why": [
+    "shares site(s) with another group: DV(LSF)"
+   ]
+  },
+  "PMB": {
+   "sites": [
+    "KA_ANCH",
+    "B8B_RX3_A",
+    "B8B_RX3_B",
+    "B8B_RX4_1A",
+    "B8B_RX4_1B",
+    "B8B_RX4_2A",
+    "B8B_RX4_2B",
+    "B8B_OTBB",
+    "B8B_KICK"
+   ],
+   "skippable": false,
+   "reason": "shares site KA_ANCH with PM+ROLE",
+   "why": [
+    "shares site(s) with another group: KA_ANCH(PM+ROLE),B8B_RX4_1A(PM),B8B_RX4_1B(PM),B8B_RX4_2A(PM),B8B_RX4_2B(PM),B8B_OTBB(PM),B8B_KICK(PM)",
+    "game-field overlap (heuristic): B8B_KICK writes game field ['0x2154'] read by FLSEL['FOOT']; B8B_KICK writes game field ['0x2154'] read by C4_FT['PM']; B8B_KICK writes game field ['0x2148'] read by HOLD_H_PUSH['CAP', 'ROLE']"
+   ]
+  },
+  "KP": {
+   "sites": [
+    "P5E"
+   ],
+   "skippable": false,
+   "reason": "shares site P5E with VIS+PM",
+   "why": [
+    "shares site(s) with another group: P5E(VIS+PM)"
+   ]
+  },
+  "AIR": {
+   "sites": [
+    "AIR"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "O8": {
+   "sites": [
+    "CX1",
+    "CX2"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "OTB": {
+   "sites": [
+    "BLE"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "DOWN": {
+   "sites": [
+    "DOWN"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "LSF": {
+   "sites": [
+    "DV"
+   ],
+   "skippable": false,
+   "reason": "shares site DV with DRB",
+   "why": [
+    "shares site(s) with another group: DV(DRB)"
+   ]
+  },
+  "CTR5": {
+   "sites": [
+    "CLN"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  },
+  "OFK": {
+   "sites": [
+    "OFK1",
+    "OFK2",
+    "OFK3",
+    "OFK4"
+   ],
+   "skippable": true,
+   "reason": "",
+   "why": []
+  }
+ },
+ "no_group_sites": [
+  "RD1_LADA",
+  "RD1_LADB"
+ ]
+}
