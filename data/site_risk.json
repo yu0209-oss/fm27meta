@@ -1,0 +1,2964 @@
+{
+ "schema": "fm27_site_risk_v1",
+ "sites": {
+  "P3R": {
+   "tier": "C",
+   "extra_live_in": [
+    "r8",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r12",
+    "rax"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 17,
+   "len": 6,
+   "groups": [
+    "FT",
+    "PM"
+   ]
+  },
+  "P3B": {
+   "tier": "C",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r10"
+   ],
+   "host_stack_refs": 3,
+   "engine_fields": 21,
+   "len": 9,
+   "groups": [
+    "FT",
+    "PM"
+   ]
+  },
+  "P2L": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 9,
+   "len": 8,
+   "groups": [
+    "FT"
+   ]
+  },
+  "P3T": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r12",
+    "rax"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 34,
+   "len": 8,
+   "groups": [
+    "FT",
+    "PM"
+   ]
+  },
+  "P5E": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 5,
+   "engine_fields": 82,
+   "len": 5,
+   "groups": [
+    "VIS",
+    "PM",
+    "KP"
+   ]
+  },
+  "SA": {
+   "tier": "C",
+   "extra_live_in": [
+    "r15",
+    "rbx",
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r14"
+   ],
+   "host_stack_refs": 8,
+   "engine_fields": 21,
+   "len": 8,
+   "groups": [
+    "SHOT"
+   ]
+  },
+  "P18E": {
+   "tier": "C",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r12",
+    "r8",
+    "rax",
+    "rcx",
+    "rdx"
+   ],
+   "host_stack_refs": 3,
+   "engine_fields": 31,
+   "len": 53,
+   "groups": [
+    "FT",
+    "VIS",
+    "PM",
+    "XK",
+    "FL"
+   ]
+  },
+  "P18V": {
+   "tier": "C",
+   "extra_live_in": [
+    "r13"
+   ],
+   "stolen_reads": [
+    "r8",
+    "rax",
+    "rcx",
+    "rdx",
+    "rsi"
+   ],
+   "host_stack_refs": 3,
+   "engine_fields": 61,
+   "len": 57,
+   "groups": [
+    "PM",
+    "XK",
+    "FL"
+   ]
+  },
+  "P18X": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 4,
+   "engine_fields": 36,
+   "len": 8,
+   "groups": [
+    "FT",
+    "VIS",
+    "PM",
+    "XK",
+    "FL"
+   ]
+  },
+  "P18B0": {
+   "tier": "B",
+   "extra_live_in": [
+    "rcx"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 2,
+   "len": 8,
+   "groups": [
+    "XK"
+   ]
+  },
+  "P18B1": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 2,
+   "len": 8,
+   "groups": [
+    "XK"
+   ]
+  },
+  "P6D": {
+   "tier": "B",
+   "extra_live_in": [
+    "r12"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 2,
+   "len": 7,
+   "groups": [
+    "VIS"
+   ]
+  },
+  "RCT1": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 106,
+   "len": 7,
+   "groups": [
+    "PM",
+    "REACT",
+    "CROWD"
+   ]
+  },
+  "RCT2": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 106,
+   "len": 7,
+   "groups": [
+    "PM",
+    "REACT",
+    "CROWD"
+   ]
+  },
+  "JKY_W": {
+   "tier": "B",
+   "extra_live_in": [
+    "rbx"
+   ],
+   "stolen_reads": [
+    "r12"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 48,
+   "len": 7,
+   "groups": [
+    "JKY",
+    "CROWD"
+   ]
+  },
+  "PK": {
+   "tier": "C",
+   "extra_live_in": [
+    "r12",
+    "r14",
+    "r15",
+    "rbp",
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r13"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 18,
+   "len": 9,
+   "groups": [
+    "PK"
+   ]
+  },
+  "FW1": {
+   "tier": "C",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r9",
+    "rax",
+    "rdi",
+    "rdx"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 5,
+   "len": 13,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW2": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r10",
+    "r8",
+    "rdi",
+    "rdx",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 2,
+   "len": 11,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW3": {
+   "tier": "C",
+   "extra_live_in": [
+    "rax",
+    "rcx",
+    "rdx"
+   ],
+   "stolen_reads": [
+    "r10",
+    "r9"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 5,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW4": {
+   "tier": "C",
+   "extra_live_in": [
+    "r8",
+    "r9",
+    "rbx"
+   ],
+   "stolen_reads": [
+    "r12",
+    "r14"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 5,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW5": {
+   "tier": "C",
+   "extra_live_in": [
+    "rax",
+    "rbx",
+    "rdx"
+   ],
+   "stolen_reads": [
+    "r11",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 5,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW6": {
+   "tier": "C",
+   "extra_live_in": [
+    "r8",
+    "r9",
+    "rbx"
+   ],
+   "stolen_reads": [
+    "rdx",
+    "rsi",
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW7": {
+   "tier": "C",
+   "extra_live_in": [
+    "r8",
+    "rax",
+    "rdx"
+   ],
+   "stolen_reads": [
+    "r9",
+    "rdi",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW8": {
+   "tier": "C",
+   "extra_live_in": [
+    "r13",
+    "r8",
+    "rdx"
+   ],
+   "stolen_reads": [
+    "r9",
+    "rbx",
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW9": {
+   "tier": "B",
+   "extra_live_in": [
+    "r13"
+   ],
+   "stolen_reads": [
+    "r11",
+    "r8",
+    "r9",
+    "rdi",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 12,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW10": {
+   "tier": "C",
+   "extra_live_in": [
+    "r13",
+    "r8",
+    "rax"
+   ],
+   "stolen_reads": [
+    "r9",
+    "rbx",
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW11_Y": {
+   "tier": "C",
+   "extra_live_in": [
+    "r13",
+    "r8",
+    "rdx"
+   ],
+   "stolen_reads": [
+    "r9",
+    "rbx",
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW11_Z": {
+   "tier": "C",
+   "extra_live_in": [
+    "r14",
+    "r8",
+    "rdx"
+   ],
+   "stolen_reads": [
+    "r9",
+    "rdi",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "FW12": {
+   "tier": "C",
+   "extra_live_in": [
+    "r14",
+    "rcx",
+    "rdx"
+   ],
+   "stolen_reads": [
+    "r11",
+    "rbx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 5,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "GKKA": {
+   "tier": "C",
+   "extra_live_in": [
+    "r9",
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r13",
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 17,
+   "len": 5,
+   "groups": [
+    "GK",
+    "FL"
+   ]
+  },
+  "GKKB": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r15",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 17,
+   "len": 6,
+   "groups": [
+    "GK"
+   ]
+  },
+  "GKKC": {
+   "tier": "C",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r8",
+    "rax"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 4,
+   "len": 9,
+   "groups": [
+    "GK"
+   ]
+  },
+  "GKV": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 1,
+   "engine_fields": 14,
+   "len": 8,
+   "groups": [
+    "GK"
+   ]
+  },
+  "SIM": {
+   "tier": "C",
+   "extra_live_in": [
+    "r13",
+    "r14"
+   ],
+   "stolen_reads": [
+    "r15",
+    "rbp",
+    "rdi"
+   ],
+   "host_stack_refs": 10,
+   "engine_fields": 22,
+   "len": 9,
+   "groups": [
+    "SHOT"
+   ]
+  },
+  "RAB": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 1,
+   "len": 12,
+   "groups": [
+    "FL"
+   ]
+  },
+  "OUTF": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 1,
+   "len": 11,
+   "groups": [
+    "FL"
+   ]
+  },
+  "XSG": {
+   "tier": "B",
+   "extra_live_in": [
+    "rax"
+   ],
+   "stolen_reads": [
+    "rcx",
+    "rdx",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 2,
+   "len": 23,
+   "groups": [
+    "FL"
+   ]
+  },
+  "PHYPACE_FILL": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYACC_FILL": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 5,
+   "len": 7,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYJUMP_FILL": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 6,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYANT_FILL": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 13,
+   "len": 7,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYCONC_FILL": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 12,
+   "len": 7,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYPACE_4F7": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYPACE_436": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYACC_436": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 5,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYPACE_437A": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r15"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYPACE_437B": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r15"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYPACE_437C": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r15"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYPACE_4393": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r12"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 9,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYJUMP_4437": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r14"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 6,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYPACE_4437": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r14"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYPACE_4438": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 7,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYPACE_452A": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r8"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 8,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "PHYPACE_452B": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 4,
+   "len": 7,
+   "groups": [
+    "PHY"
+   ]
+  },
+  "FLM": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rax",
+    "rcx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 2,
+   "len": 14,
+   "groups": [
+    "FT",
+    "VIS",
+    "FL"
+   ]
+  },
+  "FLC": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbx",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r14"
+   ],
+   "host_stack_refs": 6,
+   "engine_fields": 17,
+   "len": 11,
+   "groups": [
+    "FL"
+   ]
+  },
+  "FLSEL": {
+   "tier": "C",
+   "extra_live_in": [
+    "r8",
+    "rbp",
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r15"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 7,
+   "len": 8,
+   "groups": [
+    "FOOT"
+   ]
+  },
+  "C1_B8C_FIN": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 16,
+   "len": 8,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C1_B8C_PRE": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 16,
+   "len": 6,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C1_POST": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 18,
+   "len": 9,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C1_B9BA": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r8"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 8,
+   "len": 7,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C2_P3R_2": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r14",
+    "rax"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 13,
+   "len": 6,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C2_P3B_2": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r10"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 14,
+   "len": 9,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C2_P3T_2": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r12",
+    "rax"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 14,
+   "len": 8,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C2_RX4_1": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 14,
+   "len": 7,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C2_RX4_2": {
+   "tier": "C",
+   "extra_live_in": [
+    "r13"
+   ],
+   "stolen_reads": [
+    "rdi"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 14,
+   "len": 7,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C2_TURN_27": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rbp"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 13,
+   "len": 7,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C2_ANG1": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rcx",
+    "rdx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 13,
+   "len": 6,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C2_ANG2": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rcx",
+    "rdx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 13,
+   "len": 6,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C2_PACE_27": {
+   "tier": "B",
+   "extra_live_in": [
+    "rcx"
+   ],
+   "stolen_reads": [
+    "rdx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 14,
+   "len": 7,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C4_SDV": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r14",
+    "r8"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 9,
+   "len": 7,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C4_TK": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rcx",
+    "rdx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 8,
+   "len": 6,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C4_FT": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 9,
+   "len": 7,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C4_TA": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbx",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r8"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 13,
+   "len": 8,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C4_TB": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbx",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r8"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 13,
+   "len": 8,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C4_W8": {
+   "tier": "B",
+   "extra_live_in": [
+    "rcx"
+   ],
+   "stolen_reads": [
+    "rbx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 8,
+   "len": 7,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C4_DW": {
+   "tier": "B",
+   "extra_live_in": [
+    "rbx"
+   ],
+   "stolen_reads": [
+    "r12",
+    "r14"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 27,
+   "len": 8,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C4_1T": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 27,
+   "len": 8,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C5_BYPASS": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbx"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rcx"
+   ],
+   "host_stack_refs": 2,
+   "engine_fields": 7,
+   "len": 8,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C5_P2S": {
+   "tier": "B",
+   "extra_live_in": [
+    "rbx"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 27,
+   "len": 8,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C5_TERMB": {
+   "tier": "B",
+   "extra_live_in": [
+    "r15"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 27,
+   "len": 8,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C5_ERRB": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 8,
+   "len": 8,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C5_ERRA": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 8,
+   "len": 11,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C7A_TICK": {
+   "tier": "C",
+   "extra_live_in": [
+    "rcx"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 20,
+   "len": 7,
+   "groups": [
+    "PM"
+   ]
+  },
+  "C7A_COPY": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rdx",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 20,
+   "len": 14,
+   "groups": [
+    "PM"
+   ]
+  },
+  "B1_EVAL": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rdi",
+    "rdx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 31,
+   "len": 6,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_ZONE": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rdi",
+    "rsp"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 18,
+   "len": 8,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_ERR": {
+   "tier": "C",
+   "extra_live_in": [
+    "r15",
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r13"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 17,
+   "len": 9,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_ANCHOR": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r14",
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 18,
+   "len": 11,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_GA": {
+   "tier": "B",
+   "extra_live_in": [
+    "rax"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 14,
+   "len": 8,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_GB": {
+   "tier": "B",
+   "extra_live_in": [
+    "rax"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 14,
+   "len": 9,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_GC": {
+   "tier": "B",
+   "extra_live_in": [
+    "rax"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 14,
+   "len": 9,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_ZS1": {
+   "tier": "C",
+   "extra_live_in": [
+    "rcx"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 5,
+   "engine_fields": 17,
+   "len": 5,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_ZS2": {
+   "tier": "C",
+   "extra_live_in": [
+    "rcx"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 5,
+   "engine_fields": 17,
+   "len": 5,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_ZS3": {
+   "tier": "C",
+   "extra_live_in": [
+    "rcx"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 5,
+   "engine_fields": 17,
+   "len": 5,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_ZS4": {
+   "tier": "C",
+   "extra_live_in": [
+    "rcx"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 5,
+   "engine_fields": 17,
+   "len": 5,
+   "groups": [
+    "B1"
+   ]
+  },
+  "B1_ZS5": {
+   "tier": "C",
+   "extra_live_in": [
+    "rcx"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 5,
+   "engine_fields": 17,
+   "len": 5,
+   "groups": [
+    "B1"
+   ]
+  },
+  "HOLD_H_MAIN": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 27,
+   "len": 11,
+   "groups": [
+    "ROLE"
+   ]
+  },
+  "HOLD_H_PUSH": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rdi",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 52,
+   "len": 13,
+   "groups": [
+    "CAP",
+    "ROLE"
+   ]
+  },
+  "HOLD_H_DEF": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbx",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rdi",
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 35,
+   "len": 11,
+   "groups": [
+    "CAP"
+   ]
+  },
+  "HOLD_CAP_SPD1": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbx",
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rsi",
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 36,
+   "len": 13,
+   "groups": [
+    "CAP"
+   ]
+  },
+  "HOLD_CAP_SPD2": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 33,
+   "len": 13,
+   "groups": [
+    "CAP"
+   ]
+  },
+  "DUEL_W3": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rbx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 17,
+   "len": 6,
+   "groups": [
+    "DUEL"
+   ]
+  },
+  "DUEL_S3": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 16,
+   "len": 7,
+   "groups": [
+    "DUEL"
+   ]
+  },
+  "DUEL_W2": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rcx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 18,
+   "len": 8,
+   "groups": [
+    "DUEL"
+   ]
+  },
+  "DUEL_S2": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 16,
+   "len": 8,
+   "groups": [
+    "DUEL"
+   ]
+  },
+  "DUEL_R3": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rcx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 17,
+   "len": 7,
+   "groups": [
+    "DUEL"
+   ]
+  },
+  "XRAMP_E": {
+   "tier": "C",
+   "extra_live_in": [
+    "r15",
+    "rdi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 1,
+   "engine_fields": 18,
+   "len": 6,
+   "groups": [
+    "XR"
+   ]
+  },
+  "XRAMP_V": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbx",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 14,
+   "len": 5,
+   "groups": [
+    "XR"
+   ]
+  },
+  "LSA_A": {
+   "tier": "C",
+   "extra_live_in": [
+    "r15",
+    "rbp"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 3,
+   "engine_fields": 48,
+   "len": 8,
+   "groups": [
+    "MID"
+   ]
+  },
+  "LSB_B": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbx",
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rcx",
+    "rdx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 17,
+   "len": 18,
+   "groups": [
+    "MID"
+   ]
+  },
+  "KA_ANCH": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 45,
+   "len": 8,
+   "groups": [
+    "PM",
+    "ROLE",
+    "PMB"
+   ]
+  },
+  "H1_PULL": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 15,
+   "len": 11,
+   "groups": [
+    "ROLE"
+   ]
+  },
+  "RB1_VAC": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 23,
+   "len": 5,
+   "groups": [
+    "RB1"
+   ]
+  },
+  "RD1_LADA": {
+   "tier": "B",
+   "extra_live_in": [
+    "r14"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 6,
+   "len": 5,
+   "groups": []
+  },
+  "RD1_LADB": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 6,
+   "len": 5,
+   "groups": []
+  },
+  "TF_ROLL": {
+   "tier": "C",
+   "extra_live_in": [
+    "r8",
+    "rdx"
+   ],
+   "stolen_reads": [
+    "rcx",
+    "rsi",
+    "rsp"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 9,
+   "len": 5,
+   "groups": [
+    "TFAM"
+   ]
+  },
+  "CARD1": {
+   "tier": "C",
+   "extra_live_in": [
+    "r10",
+    "r14",
+    "rbx",
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r11",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 6,
+   "len": 7,
+   "groups": [
+    "CARD"
+   ]
+  },
+  "F9F_PASS": {
+   "tier": "B",
+   "extra_live_in": [
+    "rbp"
+   ],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 6,
+   "len": 5,
+   "groups": [
+    "ROLE"
+   ]
+  },
+  "HC_ACC": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rax",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 1,
+   "len": 5,
+   "groups": [
+    "CROWD"
+   ]
+  },
+  "HC_B1": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rdx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 1,
+   "len": 12,
+   "groups": [
+    "CROWD"
+   ]
+  },
+  "HC_B2": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r8"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 1,
+   "len": 13,
+   "groups": [
+    "CROWD"
+   ]
+  },
+  "HC_B3": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rax",
+    "rcx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 1,
+   "len": 12,
+   "groups": [
+    "CROWD"
+   ]
+  },
+  "HC_T1": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rax"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 1,
+   "len": 11,
+   "groups": [
+    "CROWD"
+   ]
+  },
+  "HC_T2": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r9"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 1,
+   "len": 13,
+   "groups": [
+    "CROWD"
+   ]
+  },
+  "HC_G1": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 1,
+   "len": 12,
+   "groups": [
+    "CROWD"
+   ]
+  },
+  "HC_FX": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 8,
+   "len": 7,
+   "groups": [
+    "CROWD"
+   ]
+  },
+  "LSD_L": {
+   "tier": "C",
+   "extra_live_in": [
+    "r15",
+    "rbp"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 3,
+   "engine_fields": 51,
+   "len": 8,
+   "groups": [
+    "MID"
+   ]
+  },
+  "RCH": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 2,
+   "engine_fields": 24,
+   "len": 5,
+   "groups": [
+    "AERC"
+   ]
+  },
+  "PKN": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 6,
+   "len": 6,
+   "groups": [
+    "PKN"
+   ]
+  },
+  "PY1": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 2,
+   "len": 8,
+   "groups": [
+    "GKB"
+   ]
+  },
+  "PY2": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rcx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 2,
+   "len": 12,
+   "groups": [
+    "GKB"
+   ]
+  },
+  "PNC": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "r8",
+    "r9",
+    "rcx",
+    "rdx"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 1,
+   "len": 12,
+   "groups": [
+    "FT",
+    "VIS",
+    "GKB"
+   ]
+  },
+  "SHA": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r11",
+    "r14",
+    "rsp"
+   ],
+   "host_stack_refs": 12,
+   "engine_fields": 178,
+   "len": 11,
+   "groups": [
+    "GKB"
+   ]
+  },
+  "SHB": {
+   "tier": "C",
+   "extra_live_in": [
+    "r14",
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 12,
+   "engine_fields": 177,
+   "len": 8,
+   "groups": [
+    "GKB"
+   ]
+  },
+  "GK1": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbx",
+    "rdi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 19,
+   "len": 5,
+   "groups": [
+    "GKB"
+   ]
+  },
+  "FBT": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rcx",
+    "rdi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 9,
+   "len": 8,
+   "groups": [
+    "DRB"
+   ]
+  },
+  "FEXE": {
+   "tier": "C",
+   "extra_live_in": [
+    "rax",
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 3,
+   "engine_fields": 34,
+   "len": 8,
+   "groups": [
+    "DRB"
+   ]
+  },
+  "FCODE": {
+   "tier": "C",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 8,
+   "len": 8,
+   "groups": [
+    "DRB"
+   ]
+  },
+  "DV": {
+   "tier": "C",
+   "extra_live_in": [
+    "r11",
+    "r12",
+    "r13",
+    "r15",
+    "rbx",
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 22,
+   "len": 10,
+   "groups": [
+    "DRB",
+    "LSF"
+   ]
+  },
+  "GR": {
+   "tier": "C",
+   "extra_live_in": [
+    "r14"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 5,
+   "len": 9,
+   "groups": [
+    "DRB"
+   ]
+  },
+  "B8B_RX3_A": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 21,
+   "len": 10,
+   "groups": [
+    "PMB"
+   ]
+  },
+  "B8B_RX3_B": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [],
+   "host_stack_refs": 0,
+   "engine_fields": 21,
+   "len": 10,
+   "groups": [
+    "PMB"
+   ]
+  },
+  "B8B_RX4_1A": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbp",
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r13"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 14,
+   "len": 5,
+   "groups": [
+    "PM",
+    "PMB"
+   ]
+  },
+  "B8B_RX4_1B": {
+   "tier": "C",
+   "extra_live_in": [
+    "rbp",
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "r13",
+    "rax"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 14,
+   "len": 5,
+   "groups": [
+    "PM",
+    "PMB"
+   ]
+  },
+  "B8B_RX4_2A": {
+   "tier": "C",
+   "extra_live_in": [
+    "r13",
+    "rbp",
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 14,
+   "len": 5,
+   "groups": [
+    "PM",
+    "PMB"
+   ]
+  },
+  "B8B_RX4_2B": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "r13",
+    "rax",
+    "rbp",
+    "rbx"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 14,
+   "len": 7,
+   "groups": [
+    "PM",
+    "PMB"
+   ]
+  },
+  "B8B_OTBB": {
+   "tier": "A",
+   "extra_live_in": [],
+   "stolen_reads": [
+    "rax"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 20,
+   "len": 9,
+   "groups": [
+    "PM",
+    "PMB"
+   ]
+  },
+  "B8B_KICK": {
+   "tier": "C",
+   "extra_live_in": [
+    "rdi",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rcx",
+    "rsp"
+   ],
+   "host_stack_refs": 1,
+   "engine_fields": 18,
+   "len": 8,
+   "groups": [
+    "PM",
+    "PMB"
+   ]
+  },
+  "AIR": {
+   "tier": "C",
+   "extra_live_in": [
+    "r9"
+   ],
+   "stolen_reads": [
+    "r13",
+    "r14",
+    "r15",
+    "rsp"
+   ],
+   "host_stack_refs": 2,
+   "engine_fields": 3,
+   "len": 6,
+   "groups": [
+    "AIR"
+   ]
+  },
+  "CX1": {
+   "tier": "B",
+   "extra_live_in": [
+    "rbx"
+   ],
+   "stolen_reads": [
+    "rax",
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 21,
+   "len": 8,
+   "groups": [
+    "O8"
+   ]
+  },
+  "CX2": {
+   "tier": "C",
+   "extra_live_in": [
+    "r11",
+    "r12",
+    "r13",
+    "rbx"
+   ],
+   "stolen_reads": [
+    "rbp"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 22,
+   "len": 9,
+   "groups": [
+    "O8"
+   ]
+  },
+  "BLE": {
+   "tier": "B",
+   "extra_live_in": [
+    "rdi"
+   ],
+   "stolen_reads": [
+    "rsi"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 30,
+   "len": 6,
+   "groups": [
+    "OTB"
+   ]
+  },
+  "DOWN": {
+   "tier": "B",
+   "extra_live_in": [
+    "rcx"
+   ],
+   "stolen_reads": [
+    "r13",
+    "r14",
+    "r15",
+    "rsp"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 8,
+   "len": 6,
+   "groups": [
+    "DOWN"
+   ]
+  },
+  "CLN": {
+   "tier": "C",
+   "extra_live_in": [
+    "r15"
+   ],
+   "stolen_reads": [
+    "rbp",
+    "rcx",
+    "rsp"
+   ],
+   "host_stack_refs": 2,
+   "engine_fields": 27,
+   "len": 10,
+   "groups": [
+    "CTR5"
+   ]
+  },
+  "OFK1": {
+   "tier": "C",
+   "extra_live_in": [
+    "r12",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 7,
+   "len": 8,
+   "groups": [
+    "OFK"
+   ]
+  },
+  "OFK2": {
+   "tier": "C",
+   "extra_live_in": [
+    "r12",
+    "r14"
+   ],
+   "stolen_reads": [
+    "rax"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 7,
+   "len": 8,
+   "groups": [
+    "OFK"
+   ]
+  },
+  "OFK3": {
+   "tier": "C",
+   "extra_live_in": [
+    "r13",
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 7,
+   "len": 8,
+   "groups": [
+    "OFK"
+   ]
+  },
+  "OFK4": {
+   "tier": "B",
+   "extra_live_in": [
+    "rsi"
+   ],
+   "stolen_reads": [
+    "rax"
+   ],
+   "host_stack_refs": 0,
+   "engine_fields": 8,
+   "len": 8,
+   "groups": [
+    "OFK"
+   ]
+  }
+ },
+ "groups": {
+  "AERC": {
+   "tier": "C",
+   "sites": [
+    "RCH"
+   ],
+   "tiers": {
+    "C": 1
+   }
+  },
+  "AIR": {
+   "tier": "C",
+   "sites": [
+    "AIR"
+   ],
+   "tiers": {
+    "C": 1
+   }
+  },
+  "B1": {
+   "tier": "C",
+   "sites": [
+    "B1_ANCHOR",
+    "B1_ERR",
+    "B1_EVAL",
+    "B1_GA",
+    "B1_GB",
+    "B1_GC",
+    "B1_ZONE",
+    "B1_ZS1",
+    "B1_ZS2",
+    "B1_ZS3",
+    "B1_ZS4",
+    "B1_ZS5"
+   ],
+   "tiers": {
+    "B": 4,
+    "A": 1,
+    "C": 7
+   }
+  },
+  "CAP": {
+   "tier": "C",
+   "sites": [
+    "HOLD_CAP_SPD1",
+    "HOLD_CAP_SPD2",
+    "HOLD_H_DEF",
+    "HOLD_H_PUSH"
+   ],
+   "tiers": {
+    "A": 1,
+    "C": 2,
+    "B": 1
+   }
+  },
+  "CARD": {
+   "tier": "C",
+   "sites": [
+    "CARD1"
+   ],
+   "tiers": {
+    "C": 1
+   }
+  },
+  "CROWD": {
+   "tier": "C",
+   "sites": [
+    "HC_ACC",
+    "HC_B1",
+    "HC_B2",
+    "HC_B3",
+    "HC_FX",
+    "HC_G1",
+    "HC_T1",
+    "HC_T2",
+    "JKY_W",
+    "RCT1",
+    "RCT2"
+   ],
+   "tiers": {
+    "C": 2,
+    "B": 2,
+    "A": 7
+   }
+  },
+  "CTR5": {
+   "tier": "C",
+   "sites": [
+    "CLN"
+   ],
+   "tiers": {
+    "C": 1
+   }
+  },
+  "DOWN": {
+   "tier": "B",
+   "sites": [
+    "DOWN"
+   ],
+   "tiers": {
+    "B": 1
+   }
+  },
+  "DRB": {
+   "tier": "C",
+   "sites": [
+    "DV",
+    "FBT",
+    "FCODE",
+    "FEXE",
+    "GR"
+   ],
+   "tiers": {
+    "B": 1,
+    "C": 4
+   }
+  },
+  "DUEL": {
+   "tier": "B",
+   "sites": [
+    "DUEL_R3",
+    "DUEL_S2",
+    "DUEL_S3",
+    "DUEL_W2",
+    "DUEL_W3"
+   ],
+   "tiers": {
+    "B": 4,
+    "A": 1
+   }
+  },
+  "FL": {
+   "tier": "C",
+   "sites": [
+    "FLC",
+    "FLM",
+    "GKKA",
+    "OUTF",
+    "P18E",
+    "P18V",
+    "P18X",
+    "RAB",
+    "XSG"
+   ],
+   "tiers": {
+    "C": 5,
+    "A": 3,
+    "B": 1
+   }
+  },
+  "FOOT": {
+   "tier": "C",
+   "sites": [
+    "FLSEL",
+    "FW1",
+    "FW10",
+    "FW11_Y",
+    "FW11_Z",
+    "FW12",
+    "FW2",
+    "FW3",
+    "FW4",
+    "FW5",
+    "FW6",
+    "FW7",
+    "FW8",
+    "FW9"
+   ],
+   "tiers": {
+    "C": 12,
+    "A": 1,
+    "B": 1
+   }
+  },
+  "FT": {
+   "tier": "C",
+   "sites": [
+    "FLM",
+    "P18E",
+    "P18X",
+    "P2L",
+    "P3B",
+    "P3R",
+    "P3T",
+    "PNC"
+   ],
+   "tiers": {
+    "C": 4,
+    "B": 2,
+    "A": 2
+   }
+  },
+  "GK": {
+   "tier": "C",
+   "sites": [
+    "GKKA",
+    "GKKB",
+    "GKKC",
+    "GKV"
+   ],
+   "tiers": {
+    "C": 3,
+    "B": 1
+   }
+  },
+  "GKB": {
+   "tier": "C",
+   "sites": [
+    "GK1",
+    "PNC",
+    "PY1",
+    "PY2",
+    "SHA",
+    "SHB"
+   ],
+   "tiers": {
+    "B": 2,
+    "A": 1,
+    "C": 3
+   }
+  },
+  "JKY": {
+   "tier": "B",
+   "sites": [
+    "JKY_W"
+   ],
+   "tiers": {
+    "B": 1
+   }
+  },
+  "KP": {
+   "tier": "C",
+   "sites": [
+    "P5E"
+   ],
+   "tiers": {
+    "C": 1
+   }
+  },
+  "LSF": {
+   "tier": "C",
+   "sites": [
+    "DV"
+   ],
+   "tiers": {
+    "C": 1
+   }
+  },
+  "MID": {
+   "tier": "C",
+   "sites": [
+    "LSA_A",
+    "LSB_B",
+    "LSD_L"
+   ],
+   "tiers": {
+    "C": 3
+   }
+  },
+  "O8": {
+   "tier": "C",
+   "sites": [
+    "CX1",
+    "CX2"
+   ],
+   "tiers": {
+    "B": 1,
+    "C": 1
+   }
+  },
+  "OFK": {
+   "tier": "C",
+   "sites": [
+    "OFK1",
+    "OFK2",
+    "OFK3",
+    "OFK4"
+   ],
+   "tiers": {
+    "C": 3,
+    "B": 1
+   }
+  },
+  "OTB": {
+   "tier": "B",
+   "sites": [
+    "BLE"
+   ],
+   "tiers": {
+    "B": 1
+   }
+  },
+  "PHY": {
+   "tier": "A",
+   "sites": [
+    "PHYACC_436",
+    "PHYACC_FILL",
+    "PHYANT_FILL",
+    "PHYCONC_FILL",
+    "PHYJUMP_4437",
+    "PHYJUMP_FILL",
+    "PHYPACE_436",
+    "PHYPACE_437A",
+    "PHYPACE_437B",
+    "PHYPACE_437C",
+    "PHYPACE_4393",
+    "PHYPACE_4437",
+    "PHYPACE_4438",
+    "PHYPACE_452A",
+    "PHYPACE_452B",
+    "PHYPACE_4F7",
+    "PHYPACE_FILL"
+   ],
+   "tiers": {
+    "A": 17
+   }
+  },
+  "PK": {
+   "tier": "C",
+   "sites": [
+    "PK"
+   ],
+   "tiers": {
+    "C": 1
+   }
+  },
+  "PKN": {
+   "tier": "B",
+   "sites": [
+    "PKN"
+   ],
+   "tiers": {
+    "B": 1
+   }
+  },
+  "PM": {
+   "tier": "C",
+   "sites": [
+    "B8B_KICK",
+    "B8B_OTBB",
+    "B8B_RX4_1A",
+    "B8B_RX4_1B",
+    "B8B_RX4_2A",
+    "B8B_RX4_2B",
+    "C1_B8C_FIN",
+    "C1_B8C_PRE",
+    "C1_B9BA",
+    "C1_POST",
+    "C2_ANG1",
+    "C2_ANG2",
+    "C2_P3B_2",
+    "C2_P3R_2",
+    "C2_P3T_2",
+    "C2_PACE_27",
+    "C2_RX4_1",
+    "C2_RX4_2",
+    "C2_TURN_27",
+    "C4_1T",
+    "C4_DW",
+    "C4_FT",
+    "C4_SDV",
+    "C4_TA",
+    "C4_TB",
+    "C4_TK",
+    "C4_W8",
+    "C5_BYPASS",
+    "C5_ERRA",
+    "C5_ERRB",
+    "C5_P2S",
+    "C5_TERMB",
+    "C7A_COPY",
+    "C7A_TICK",
+    "KA_ANCH",
+    "P18E",
+    "P18V",
+    "P18X",
+    "P3B",
+    "P3R",
+    "P3T",
+    "P5E",
+    "RCT1",
+    "RCT2"
+   ],
+   "tiers": {
+    "C": 21,
+    "B": 19,
+    "A": 4
+   }
+  },
+  "PMB": {
+   "tier": "C",
+   "sites": [
+    "B8B_KICK",
+    "B8B_OTBB",
+    "B8B_RX3_A",
+    "B8B_RX3_B",
+    "B8B_RX4_1A",
+    "B8B_RX4_1B",
+    "B8B_RX4_2A",
+    "B8B_RX4_2B",
+    "KA_ANCH"
+   ],
+   "tiers": {
+    "C": 6,
+    "B": 2,
+    "A": 1
+   }
+  },
+  "RB1": {
+   "tier": "B",
+   "sites": [
+    "RB1_VAC"
+   ],
+   "tiers": {
+    "B": 1
+   }
+  },
+  "REACT": {
+   "tier": "C",
+   "sites": [
+    "RCT1",
+    "RCT2"
+   ],
+   "tiers": {
+    "C": 2
+   }
+  },
+  "ROLE": {
+   "tier": "C",
+   "sites": [
+    "F9F_PASS",
+    "H1_PULL",
+    "HOLD_H_MAIN",
+    "HOLD_H_PUSH",
+    "KA_ANCH"
+   ],
+   "tiers": {
+    "B": 2,
+    "A": 2,
+    "C": 1
+   }
+  },
+  "SHOT": {
+   "tier": "C",
+   "sites": [
+    "SA",
+    "SIM"
+   ],
+   "tiers": {
+    "C": 2
+   }
+  },
+  "TFAM": {
+   "tier": "C",
+   "sites": [
+    "TF_ROLL"
+   ],
+   "tiers": {
+    "C": 1
+   }
+  },
+  "VIS": {
+   "tier": "C",
+   "sites": [
+    "FLM",
+    "P18E",
+    "P18X",
+    "P5E",
+    "P6D",
+    "PNC"
+   ],
+   "tiers": {
+    "C": 3,
+    "B": 1,
+    "A": 2
+   }
+  },
+  "XK": {
+   "tier": "C",
+   "sites": [
+    "P18B0",
+    "P18B1",
+    "P18E",
+    "P18V",
+    "P18X"
+   ],
+   "tiers": {
+    "C": 3,
+    "B": 2
+   }
+  },
+  "XR": {
+   "tier": "C",
+   "sites": [
+    "XRAMP_E",
+    "XRAMP_V"
+   ],
+   "tiers": {
+    "C": 2
+   }
+  }
+ }
+}
