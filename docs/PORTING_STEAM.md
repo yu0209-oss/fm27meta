@@ -160,6 +160,16 @@ python tools/port/steam_search.py --dll NEW --sites SPEC --context data/site_con
 옛=새=GP 27.2.1 DLL로 돌린 자기 시험(159곳, 약 2분): `MATCH` 108 + `FUNC_ONLY` 1 = 109곳이 후보를 하나로 좁혔고 **모두 올바른 위치**였습니다(틀린 것 0). 나머지는 `AMBIGUOUS` 41곳(후보가 300개를 넘음 26곳, 문맥까지 통과한 후보가 여럿 15곳, 이 15곳에서는 진짜 위치가 후보 목록에 있었지만 고르지 못함)과 `SHORT` 9곳입니다.
 즉 **GP 빌드 안에서도 159곳 중 50곳(약 31%)은 이 방법으로 정할 수 없습니다.** 게다가 이것은 가장 유리한 경우입니다(사이트 주변이 하나도 안 바뀐 같은 DLL). Steam 빌드에서 함수가 바뀌었거나 문맥 명령이 다르면 `MATCH`는 더 줄어듭니다.
 
+### 컴파일이 다른 빌드에서 자리 찾기 (`data/site_hints.json` + `hint_search.py`, GP DLL 필요 없음)
+`steam_search.py`는 원래 바이트를 찾으므로, 레지스터 배정이 다른 빌드에서는 대부분 `NONE`/`AMBIGUOUS`가 됩니다. `hint_search.py`는 컴파일이 바뀌어도 잘 안 변하는 특징(함수가 쓰는 구조체 변위·상수·문자열·임포트, 호출하는/호출받는 함수의 해시, 사이트 앞뒤 명령의 니모닉 순서)으로 함수를 고르고 사이트 위치를 정렬합니다. 레지스터 이름과 코드 바이트는 저장하지 않습니다.
+```
+python tools/port/hint_search.py --dll STEAM/game_plugin.dll --hints data/site_hints.json --out W/hint_candidates.json --work W
+```
+결과는 사이트마다 상위 3 후보와 등급(`CONFIDENT`/`LIKELY`/`UNSURE`)입니다. 정직한 수치(자세히는 [SITE_HINTS.md](SITE_HINTS.md)):
+- 컴파일러가 실제로 다른 유일한 시험 쌍(GP 27.1 -> Steam 27.1.1, 옛 80곳, 정답은 게임 안 검증 없는 옛 반수동 이식): top-1 정답 75/79, `CONFIDENT` 47/47 정답. 같은 쌍에서 `steam_search`는 `MATCH` 5뿐이었습니다. **등급 임계값을 이 시험으로 골랐으므로 47/47은 표본 안 수치입니다.**
+- 실제 Steam DLL에서의 성능은 모릅니다. 대략 `CONFIDENT` 60% 안팎, 나머지는 손으로 확인해야 한다고 보십시오.
+- 결과는 **위치뿐**입니다. `Back`/`Alt`, 훔칠 길이, 원래 바이트는 자기 DLL에서 구하고 8~10단계 검증을 거치십시오. `steam_search`의 `MATCH`와 `CONFIDENT`가 일치하면 가장 강한 근거입니다.
+
 ### 무엇부터 옮길까 (`data/site_risk.json`, GP DLL 필요 없음)
 Steam 빌드가 다른 컴파일(레지스터 배정, 스택 틀이 다름)이면 동굴이 호스트 함수에 얼마나 기대는지가 이식 난이도를 정합니다. `tools/port/site_risk.py`가 스펙만으로 사이트마다 등급을 매깁니다(만드는 법은 파일 머리말).
 - **A**: 훔친 명령이 이미 읽는 레지스터 말고는 읽지 않고, 호스트 스택 칸도 안 씀. 사이트를 찾고 훔친 명령만 새로 가져오면 됨.
